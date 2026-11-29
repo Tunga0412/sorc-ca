@@ -121,7 +121,14 @@ def _resolve_site(row: dict, lookup: dict[str, str], sites: dict[str, dict]) -> 
         # AHS directory facility1000192 and the current own ED card. This is
         # not a locality match or a rule deleting 'and' from unseen site names.
         caption = _norm("Grimshaw / Berwyn and District Community Health Centre")
-    return lookup.get(caption)
+    # Exact current AHS captions joined to the same directory facilities:
+    # Tofield1000176, ColdLake1000379, Hinton1000403. No fuzzy/locality match.
+    received_captions = {
+        _norm("Tofield Healthcare Centre"): _norm("Tofield Health Centre"),
+        _norm("Cold Lake Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Cold Lake Healthcare Centre"),
+        _norm("Hinton Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Hinton Healthcare Centre"),
+    }
+    return lookup.get(received_captions.get(caption, caption))
 
 
 def _parse_date(value: object) -> pd.Timestamp | None:
@@ -182,6 +189,15 @@ def _require_unique_local_clock(value: datetime) -> datetime:
     if len(candidates) != 1:
         raise RuntimeError("Printed local clock is nonexistent or ambiguous; source offset/fold authority required")
     return next(iter(candidates.values()))
+
+
+def _calendar_year_cues(text: str) -> set[int]:
+    """Do not mistake a typed military clock such as 'at 1900' for a year."""
+    clock = r"(?:[01]\d|2[0-3])[0-5]\d"
+    masked = re.sub(rf"\bat\s+{clock}\b", " ", text, flags=re.I)
+    masked = re.sub(rf"\(\s*{clock}(?:\s*(?:[-–—]|to)\s*{clock})?\s*\)", " ", masked, flags=re.I)
+    masked = re.sub(rf"\b(?:from|closed|open)\s+(?:from\s+)?{clock}\s*(?:[-–—]|to)\s*{clock}\b", " ", masked, flags=re.I)
+    return {int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", masked)}
 
 
 def _schedule_windows(text: str, as_of: datetime, row: dict | None = None) -> list[tuple[datetime, datetime]]:
@@ -247,14 +263,18 @@ def _schedule_windows(text: str, as_of: datetime, row: dict | None = None) -> li
                 raise RuntimeError("Source calendar exceeds the supported own-year range")
             years = set(range(int(broad_start.year), int(broad_end.year) + 1))
         elif broad_start is not None:
-            # A same-year list can be anchored by its first printed onset
-            # exactly matching the card's own dated start. A retrieval clock
-            # or an unrelated older start is not a year anchor.
+            # A complete monotone same-year list inherits the OWN full start
+            # date's year. The first listed shift may follow that start date.
+            # No retrieval year, rollover, or conflicting year cue is used.
             first = matches[0]
-            anchored = (MONTHS[first.group("sm").lower()], int(first.group("sd"))) == (broad_start.month, broad_start.day)
+            anchored = (MONTHS[first.group("sm").lower()], int(first.group("sd"))) >= (broad_start.month, broad_start.day)
             same_year = all((MONTHS[m.group("sm").lower()], int(m.group("sd"))) >= (broad_start.month, broad_start.day)
                             and (m.group("same") or MONTHS[m.group("em").lower()] >= MONTHS[m.group("sm").lower()]) for m in matches)
-            if not anchored or not same_year:
+            starts = [(MONTHS[m.group("sm").lower()], int(m.group("sd"))) for m in matches]
+            year_cues = _calendar_year_cues(text)
+            if (not anchored or not same_year or starts != sorted(starts)
+                    or year_cues - {int(broad_start.year)}
+                    or re.search(r"\b(?:next|following)\s+year\b", text, re.I)):
                 raise RuntimeError("Finite source calendar lacks a bounded unique year authority")
             years = {int(broad_start.year)}
         else:
@@ -433,6 +453,25 @@ def _other_subject_family(value: str) -> str:
         return "rehabilitation"
     return token
 
+
+def _qualified_support_context(label: str, clause: str, own: str) -> bool:
+    """Known staffing/support wording is not an additional service subject.
+
+    The foreign-facility, referral, polarity, and clock guards still run on
+    the complete clause. These rules neither create a closure nor erase raw
+    text; they only avoid treating a received supporting role as a new unit.
+    """
+    label = _norm(label)
+    if own == "ob" and label == "anesthetist":
+        return bool(re.fullmatch(r"\s*No coverage for Anesthetist services[.\s]*", clause, re.I))
+    if own == "ed" and label == "locum":
+        return bool(re.search(r"\b(?:VEP|Virtual Emergency Physician) and Locum program engaged\b", clause, re.I))
+    if own == "ed" and label == "stroke":
+        return bool(re.fullmatch(
+            rf"\s*Stroke services are available during (?:VEP|Virtual Emergency Physician) coverage"
+            rf"(?: effective (?:{MONTH_PATTERN})\s+\d{{1,2}},?\s+\d{{4}})?[.\s]*", clause, re.I))
+    return False
+
 def _live_subject_scope(row: dict) -> dict:
     """Bind own assertions and clock antecedents; ambiguous scope stops release."""
     text = _text(row.get("bed_or_space_reduction_text"))
@@ -461,6 +500,8 @@ def _live_subject_scope(row: dict) -> dict:
                    "temporary", "additional", "available", "scheduled", "vep"}
         unfamiliar = []
         for label in re.findall(r"\b([A-Za-z][A-Za-z/-]*)\s+(?:unit|department|services?|program(?:me)?)\b", clause, re.I):
+            if _qualified_support_context(label, clause, own):
+                continue
             if _norm(label) in generic or any(re.search(rule, label, re.I) for rule in _SERVICE_SUBJECTS.values()):
                 continue
             if _norm(label) in _norm(programme).split():
@@ -828,7 +869,20 @@ def _classify_row(row: dict, as_of: datetime, base=None) -> str | None:
     return "active_now"
 
 
-def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[datetime, datetime]] | None = None) -> dict:
+def _interpretation_explanation(diagnostic: dict | None) -> str:
+    message = (diagnostic or {}).get("message", "")
+    if "ambiguous or invalid source years" in message:
+        return "The shift list omits years and the notice's date range allows more than one year. Current timing cannot be confirmed from these dates."
+    if "bounded unique year authority" in message or "publisher-owned year anchor" in message:
+        return "The listed shifts do not have a unique year supported by the notice's own dates. Current timing needs clarification."
+    if "named service subject" in message or "service subjects" in message:
+        return "The notice mentions another service without a clear link to this restriction. Its current service status needs clarification."
+    if "calendar" in message or "clock" in message or "structured bound" in message:
+        return "The posted schedule cannot be fully reconciled with the notice's date and time fields. Consult the source for current timing."
+    return "The posting is retained, but its current timing or service restriction needs clarification."
+
+
+def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[datetime, datetime]] | None = None, year_basis: dict | None = None) -> dict:
     service = _text(row.get("program_or_service")) or "Service disruption"
     reason = _text(row.get("reason_text"))
     reduction = _text(row.get("bed_or_space_reduction_text"))
@@ -842,6 +896,7 @@ def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[date
         "end": _text(row.get("anticipated_end_date_text")),
         "anticipated_end_date": _text(row.get("anticipated_end_date_text")) or None,
         "end_date_unknown": not bool(_text(row.get("anticipated_end_date_text"))),
+        "schedule_year_basis": year_basis,
         "status": status,
         "status_label": "Active now" if status == "active_now" else "Status unclear" if status == "unclear" else "Scheduled / recurring",
         "status_explanation": "The posting is retained, but its current timing or service restriction needs clarification." if status == "unclear" else "",
@@ -851,7 +906,7 @@ def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[date
             {"start": start.isoformat(), "end": end.isoformat()}
             for start, end in (schedule_windows or [])
         ],
-        "timing_note": ("No anticipated end date is provided. Use only the posted schedule windows; a restoration time is not known. " if not _text(row.get("anticipated_end_date_text")) else "") + ("Posted Friday–Sunday pattern; calendar-day bounds are 00:00 to Monday 00:00. Only the first December 5 onset uses the printed 07:00 clock. Future occurrences are announced schedules, not verified downtime." if _norm(row.get("facility_name")) == _norm("Hardisty Health Centre") and re.search(r"closed Fridays, Saturdays and Sundays", reduction, re.I) else "Anticipated dates are forecasts. A date-only end uses local 00:00 as an analytical boundary unless the card prints a more specific clock; it is not a verified restoration time." if _parse_date(row.get("anticipated_end_date_text")) is not None else ""),
+        "timing_note": ("No anticipated end date is provided. Use only the posted schedule windows; a restoration time is not known. " if not _text(row.get("anticipated_end_date_text")) else "") + (f"Listed shift years follow the notice's {year_basis['year']} start date. " if year_basis else "") + ("Posted Friday–Sunday pattern; calendar-day bounds are 00:00 to Monday 00:00. Only the first December 5 onset uses the printed 07:00 clock. Future occurrences are announced schedules, not verified downtime." if _norm(row.get("facility_name")) == _norm("Hardisty Health Centre") and re.search(r"closed Fridays, Saturdays and Sundays", reduction, re.I) else "Anticipated dates are forecasts. A date-only end uses local 00:00 as an analytical boundary unless the card prints a more specific clock; it is not a verified restoration time." if _parse_date(row.get("anticipated_end_date_text")) is not None else ""),
         "details": raw or "; ".join(x for x in (service, reduction, reason) if x),
         "source_url": _text(row.get("snapshot_url")) or LIVE_URL,
     }
@@ -906,6 +961,7 @@ def build_live_data(template_path: Path, base_script: Path, as_of: str | None = 
             row_id = hashlib.sha256(json.dumps(raw_fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             decision = {"source_row": number, "row_id": row_id, "raw_fields": raw_fields}
             diagnostic = None
+            year_basis = None
             try:
                 if any(len(value) > 32768 for value in raw_fields.values()):
                     raise RuntimeError("Current field exceeds the bounded interpretation size")
@@ -913,6 +969,14 @@ def build_live_data(template_path: Path, base_script: Path, as_of: str | None = 
                 decision["scope"] = scope
                 status = _classify_row(row, live_moment, base=base)
                 windows = _runtime_windows(row, live_moment, base=base) if status not in (None, "unclear") else []
+                if (windows and _parse_date(row.get("anticipated_end_date_text")) is None
+                        and _parse_date(row.get("start_date_text")) is not None):
+                    owned = _scoped_row(row, scope)
+                    if (not _calendar_year_cues(_text(owned.get("bed_or_space_reduction_text")))
+                            and _schedule_windows(_text(owned.get("bed_or_space_reduction_text")), live_moment, owned)):
+                        year_basis = {"basis": "source_start_year", "year": int(_parse_date(row.get("start_date_text")).year),
+                                      "source_start_date": _text(row.get("start_date_text"))}
+                        decision["schedule_year_basis"] = year_basis
             except Exception as exc:
                 status, windows = "unclear", []
                 diagnostic = {"type": type(exc).__name__, "message": str(exc)[:300]}
@@ -923,10 +987,11 @@ def build_live_data(template_path: Path, base_script: Path, as_of: str | None = 
                 receipt["excluded"] += 1
             else:
                 canonical = _resolve_site(row, lookup, sites)
-                if canonical is None:
-                    status = "unclear"
-                    windows = []
-                disruption = _row_to_disruption(row, status, schedule_windows=windows)
+                # Location identity does not erase independently received
+                # timing. Unmatched notices stay in the unlocated list.
+                disruption = _row_to_disruption(row, status, schedule_windows=windows, year_basis=year_basis)
+                if status == "unclear":
+                    disruption["status_explanation"] = _interpretation_explanation(diagnostic)
                 key = (canonical or raw_fields["facility_name"], disruption["service"], row_id)
                 if key in seen:
                     decision.update(fate="excluded_exact_duplicate", status=None)
@@ -942,7 +1007,8 @@ def build_live_data(template_path: Path, base_script: Path, as_of: str | None = 
                     receipt["unclear"] += int(status == "unclear")
                     if canonical is None:
                         receipt["unmapped"] += 1
-                        disruption.update(facility_name=raw_fields["facility_name"], community=raw_fields["community_heading"])
+                        disruption.update(facility_name=raw_fields["facility_name"], community=raw_fields["community_heading"],
+                                          mapping_status="unmatched", mapping_explanation="This facility is not linked to a map location. Its timing still follows the source notice.")
                         unmapped.append(disruption)
                     else:
                         site = sites[canonical]

@@ -48,7 +48,8 @@ function card(item){
   return '<div class="live-card '+esc(item.status)+'"><div class="live-status '+esc(item.status)+'">'+esc(statusLabel(item.status))+'</div><div class="service">'+esc(item.service)+'</div>'+
     (item.reduction?'<div class="details">'+esc(item.reduction)+'</div>':'')+
     (item.reason?'<div class="details">'+esc(item.reason)+'</div>':'')+
-    (item.status==='unclear'?'<div class="details">The current timing or service restriction needs clarification; consult the source notice.</div>':'')+
+    (item.status==='unclear'?'<div class="details">'+esc(item.status_explanation||'The current timing or service restriction needs clarification; consult the source notice.')+'</div>':'')+
+    (item.mapping_explanation?'<div class="details">'+esc(item.mapping_explanation)+'</div>':'')+
     (item.timing_note?'<div class="details">'+esc(item.timing_note)+'</div>':'')+
     (item.start||item.end?'<div class="details">'+esc(item.start||'current')+(item.end?' – '+esc(item.end):'')+'</div>':'')+
     '<a href="'+esc(item.source_url)+'" target="_blank" rel="noopener">Source notice</a></div>';
