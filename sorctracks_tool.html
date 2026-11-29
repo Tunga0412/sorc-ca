@@ -393,7 +393,7 @@
   .nearest-service-burden { grid-column: 2; }
 }
 </style>
-  <!-- v19: visible standalone map title removed for embedding in a larger webpage -->
+  <!-- The hosting page provides the standalone page title. -->
 <style>
       .sorc-mode-switch { display:flex; gap:.45rem; margin-left:auto; align-items:center; }
       .sorc-mode-switch a { border:1px solid #1b3a6b; border-radius:5px; padding:.35rem .6rem; color:#1b3a6b; text-decoration:none; background:#fff; font-size:.82rem; }
@@ -1917,7 +1917,7 @@ function hourBreakdownHtml(result, mode, tendency) {
     return '<div class="hour-breakdown-row"><span class="hour-breakdown-swatch" style="background:' + meta.colors[key] + '"></span><span>' + meta.labels[key] + '</span><span class="hour-breakdown-value">' + fmtHours(result.values[key]) + ' h</span>' + comparison + '</div>';
   }).join('');
   const note = mode === 'regularity'
-    ? '<p class="hour-breakdown-note">Timing is classified from each complete own-source component before reporting clips and overlaps. Scheduled means an explicit recurring restriction; sustained means a continuous finite restriction of at least seven local days; intermittent covers other known finite restrictions. Missing, conflicting, or mixed timing is shown as Unclassified.</p>'
+    ? '<p class="hour-breakdown-note">Timing is classified for each service restriction within its source, using the complete information supporting that restriction. Classification occurs before intervals are limited to the reporting period or overlaps across sources are merged. Scheduled means an explicit recurring restriction. Sustained means a continuous, bounded restriction of at least seven local days. Intermittent covers other known, bounded restrictions. Missing, conflicting or mixed timing is shown as Unclassified.</p>'
     : mode === 'time'
       ? '<p class="hour-breakdown-note">Daytime: weekdays 07:00-17:00; evening: weekdays 17:00-22:00; weekend / holiday: weekends or Alberta Employment Standards general holidays 07:00-22:00; night: 22:00-07:00 daily. Optional and observed public-service holidays are excluded.' + (tendency ? ' The ratio compares this site\'s disruption mix with the selected calendar window; values above 1x are over-represented.' : '') + '</p>'
       : '';

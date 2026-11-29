@@ -56,7 +56,7 @@ The duration histogram and median mix completed durations and elapsed censored o
 Summary metrics and charts always describe the full snapshot. Explorer filters affect table results only. Downloads contain the full dataset.
 
 Verification and reproducibility
-The source audit compares every source report identity, 40 source fields, calculated date/status rules, summary counts, all chart months and duration bins against the retained original input using a checker that does not import the production normalizer. Separate hand-specified original-report fixtures exercise source errors and changed-state chronology. This establishes transformation consistency with the captured source, not the real-world accuracy or completeness of mandatory reporting.
+The source audit compares every source report identity, 40 source fields, calculated date/status rules, summary counts, all chart months and duration bins against the retained original input using a checker that does not import the production normalizer. Separate test cases, with expected results specified from original reports, check how source errors and later report changes are handled. This establishes transformation consistency with the captured source, not the real-world accuracy or completeness of mandatory reporting.
 Every publication retains original inputs and the producer code hashes. The publication gate rejects mismatched JSON/JavaScript/CSV, missing original snapshots, failed source audits and datasets built with older producer code.
 
 Citation

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="SORCTracks is an interactive map of all publicly posted Alberta Health Services temporary service disruptions, reconstructed from archived postings into a searchable map for research and public information.">
+  <meta name="description" content="SORCTracks maps a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions for research and public information.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SORCTracks | Alberta Service Disruptions</title>
   <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -466,13 +466,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="SORCTracks | Alberta Health Service Disruption Map">
-  <meta property="og:description" content="Interactive map of publicly posted Alberta Health Services temporary service disruptions, reconstructed from archived postings across five analyzed service layers.">
+  <meta property="og:description" content="Interactive map of a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions across five analyzed service layers.">
   <meta property="og:url" content="https://sorc.ca/sorctracks.html">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SORCTracks | Alberta Service Disruptions">
-  <meta name="twitter:description" content="SORCTracks is an interactive map of all publicly posted Alberta Health Services temporary service disruptions, reconstructed from archived postings into a searchable map for research and public information.">
+  <meta name="twitter:description" content="SORCTracks maps a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions for research and public information.">
   <meta name="twitter:url" content="https://sorc.ca/sorctracks.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -481,7 +481,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "SORCTracks: Alberta Health Service Disruption Dataset",
-  "description": "A public-record reconstruction of temporary health service disruptions across Alberta, derived from publicly archived Alberta Health Services postings. Covers all analyzed service layers (Emergency Department, Obstetrics, Acute Care, Surgery/Operative Capability, and Other Services) from August 2021 through August 2026.",
+  "description": "A public-record reconstruction of temporary health service disruptions across Alberta, derived from publicly archived Alberta Health Services postings. Covers all analyzed service layers (Emergency Department, Obstetrics, Acute Care, Surgery/Operative Capability, and Other Services) from August 2021 through October 2026.",
   "creator": {
     "@type": "Organization",
     "name": "Systematic Outcomes Research Collaborative",
@@ -489,7 +489,7 @@
   },
   "url": "https://sorc.ca/sorctracks.html",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "temporalCoverage": "2021-08-01/2026-09-30",
+  "temporalCoverage": "2021-08-01/2026-10-31",
   "spatialCoverage": {
     "@type": "Place",
     "name": "Alberta, Canada"
@@ -533,8 +533,8 @@
     <div class="section-label">SORCTracks</div>
     <h1 class="page-title">SORCTracks: A Visualization of Temporary Health Service Disruptions Across Alberta</h1>
     <div class="hero-rule"></div>
-    <p class="page-intro">SORCTracks maps temporary health service disruptions reported by Alberta Health Services (AHS). Explore historical postings in the Archive or the latest daily snapshot in Live.</p>
-    <p class="page-intro" style="margin-top: 1rem;">The Archive covers emergency departments, obstetrics, acute care, surgery and other services. It is updated monthly on the first of the month. Live is refreshed daily and uses Mountain Time to distinguish active postings from scheduled restrictions.</p>
+    <p class="page-intro">SORCTracks maps temporary health service disruptions reported by Alberta Health Services (AHS). Explore historical postings in the Archive or the latest available snapshot in Live.</p>
+    <p class="page-intro" style="margin-top: 1rem;">The Archive covers emergency departments, obstetrics, acute care, surgery and other services. It is updated monthly on the first of the month. Check the timestamp in Live for the latest successful source check. Live uses Mountain Time to distinguish active postings from scheduled restrictions.</p>
 
       <div class="changelog-wrap" style="margin-top: 2rem;">
       <div class="section-label" style="margin-bottom: 0.6rem;">Version History</div>
@@ -560,7 +560,7 @@
           <tr class="changelog-history" style="display:none;">
             <td>Version 1.4</td>
             <td>Aug 9, 2026</td>
-            <td>SORCTracks Live added. Displays currently active AHS service disruption postings, updated daily</td>
+            <td>SORCTracks Live added. Displays the latest available snapshot of active AHS service disruption postings</td>
           </tr>
           <tr class="changelog-history" style="display:none;">
             <td>Version 1.3</td>
@@ -612,7 +612,7 @@
     <div class="caution-box">
       <div class="caution-box-title">Before using the map</div>
       <ul>
-        <li>These records describe public notices and may be incomplete. Live may miss changes between daily updates. Neither view confirms actual service availability.</li>
+        <li>These records describe public notices and may be incomplete. Live may miss changes between source checks. Neither view confirms actual service availability.</li>
         <li>Hours measure posted service restrictions. ED hours cover full closures or unavailable onsite physician coverage. Other service hours can include partial reductions in capacity or services. Overlaps within a facility and service are counted once. Totals across services can include simultaneous restrictions.</li>
         <li>Nearby facilities are identified from the AHS directory. Their listing does not confirm that they were open or able to provide care during a disruption.</li>
         <li>SORCTracks is independently maintained and is not affiliated with AHS. It is intended for research, not clinical or operational decisions.</li>
@@ -723,19 +723,18 @@
 
         <div class="abstract-section">
           <div class="abstract-heading">Methods</div>
-          <div class="abstract-text">We conducted a retrospective descriptive study of Alberta Health Services temporary service disruption listings and public notices from August 1, 2021 through July 31, 2026. Posted disruptions were reconstructed into site-level disruption periods, with overlapping periods combined to avoid double counting. We summarized disruption hours by site, year, time of week, timing structure, and posted reason. Road distance and estimated driving time to the nearest other listed ED were modelled, and concurrent disruption at that ED was measured.</div>
+          <div class="abstract-text">We conducted a retrospective descriptive study of Alberta Health Services temporary service disruption listings and public notices from August 1, 2021 through July 31, 2026. Posted disruptions were reconstructed into site-level disruption periods, with overlapping periods combined to avoid double counting. We summarized disruption hours by site, year, time of week, timing structure, and posted reason. Road distance and estimated driving time to the nearest other currently listed ED were modelled, and concurrent disruption at that ED was measured.</div>
         </div>
 
         <div class="abstract-section">
           <div class="abstract-heading">Results</div>
-          <div class="abstract-text">Fifty EDs had 162,721 posted disruption hours. Burden was concentrated at a small number of sites, with the ten highest-burden EDs accounting for 78.2% of all hours. Night accounted for 52.6% of disruption hours despite representing 37.5% of calendar time. Scheduled and Sustained patterns accounted for 83.9% of all disruption hours. Workforce shortages were mentioned in notices covering 69.5% of hours. The median road distance to the nearest other listed ED was 49.4 km, and 16 of 50 affected EDs had at least some concurrent disruption at that site.</div>
+          <div class="abstract-text">Fifty EDs had 162,822 hours of posted disruption. The ten EDs with the greatest cumulative disruption accounted for 78.2% of all hours. Night accounted for 52.6% of disruption hours despite representing 37.5% of calendar time. The median road distance to the nearest other listed ED was 49.4 km, and 16 of 50 affected EDs had concurrent disruption at that site.</div>
         </div>
 
         <div class="abstract-section">
           <div class="abstract-heading">Conclusions</div>
           <div class="abstract-text">Temporary ED service disruption in Alberta was concentrated at a small number of sites and frequently recurred, particularly overnight. Time-based monitoring can capture recurring service loss and concurrent disruption at the nearest listed ED that closure counts alone do not.</div>
         </div>
-
       </div>
 
       <!-- Rural Maternity -->
@@ -744,7 +743,7 @@
           <span class="badge badge-sorc">SORC</span>
           <span class="badge badge-inprogress">In Progress</span>
         </div>
-        <div class="project-title">Rural Maternity Service Instability in Alberta: An Archive-Based Analysis of Publicly Posted Hospital Service Disruptions</div>
+        <div class="project-title">Maternity service disruptions at Alberta facilities: a retrospective archive-based study of public postings</div>
         <div class="project-authors"><strong>Tung A</strong>, <strong>Zhang M</strong>, <strong>Nurmambetova E</strong>, Kornelsen J.</div>
         <div class="project-status">Original Study. In preparation.</div>
 
@@ -752,24 +751,23 @@
 
         <div class="abstract-section">
           <div class="abstract-heading">Background</div>
-          <div class="abstract-text">Temporary hospital disruptions can affect local delivery care, caesarean capability, epidural access, and maternity backup. Alberta Health Services (AHS) publicly posts these changes, but their cumulative burden is not available in a single system-level dataset. We characterized publicly documented maternity-related hospital capability disruptions across Alberta using archived records.</div>
+          <div class="abstract-text">Local maternity care depends on labour and delivery, anaesthesia, and operative-delivery backup. Alberta Health Services (AHS) publicly posts service disruptions and suspensions, but their cumulative facility-level burden has not been described.</div>
         </div>
 
         <div class="abstract-section">
           <div class="abstract-heading">Methods</div>
-          <div class="abstract-text">We conducted a retrospective descriptive reconstruction of AHS temporary service-disruption postings from August 1, 2021, through July 31, 2026. We included postings explicitly affecting maternity care, labour and delivery, caesarean or operative maternity capability, epidural access, or maternity backup. Snapshot and notice records were standardized by site, deduplicated, and reconstructed into dated intervals. Reopening notices and subsequent postings were used only when they provided source-supported evidence of a changed endpoint. Overlapping intervals at the same site were unioned to estimate unique site-level disruption hours. Capability layers overlap and are therefore not additive.</div>
+          <div class="abstract-text">We conducted a retrospective descriptive study of AHS postings from August 1, 2021 through July 31, 2026. Records were standardized, reconstructed as intervals, unioned within sites, and summarized by calendar year, site, timing structure, time of week, and affected maternity capability. Geographic context used the nearest site with a current AHS maternity or delivery listing.</div>
         </div>
 
         <div class="abstract-section">
           <div class="abstract-heading">Results</div>
-          <div class="abstract-text">Across 45 sites, 520 reconstructed disruption periods contributed 394,216.2 unioned disruption hours. Annual burden was highest in 2022 at 92,570.5 h and remained substantial in 2023 (85,798.5 h), 2024 (76,257.5 h), and 2025 (74,182.8 h). 38,536.0 h were recorded through July 31, 2026. The highest cumulative burdens occurred in Sundre, Rimbey, Three Hills, Slave Lake, and Westlock. Disruptions affecting all obstetric services and caesarean, epidural, or surgical backup capability were common, but layer-specific hours are non-additive.</div>
+          <div class="abstract-text">Forty-five sites had 394,216.2 posted disruption hours. Sustained disruption accounted for 360,718.0 hours (91.5%), intermittent disruption for 31,621.5 (8.0%), and scheduled disruption for 1,876.8 (0.5%). The ten highest-burden sites accounted for 77.8% of all hours. Among non-sustained hours, 30.1% occurred during weekend or statutory-holiday daytime or evening, compared with 19.2% of study-calendar time. The median road distance to the nearest currently listed maternity or delivery site was 76.9 km (IQR 46.1 to 88.8). Twenty-three of 45 affected sites had some concurrent maternity disruption at that nearest listed site. Capability layers included labour and delivery unavailability (266,341.8 h), operative or caesarean capability unavailability (178,919.0 h), and epidural unavailability (30,994.7 h).</div>
         </div>
 
         <div class="abstract-section">
           <div class="abstract-heading">Conclusion</div>
-          <div class="abstract-text">Publicly posted AHS records show recurrent and sustained loss of maternity-related hospital capability across Alberta. Several high-burden sites reflect long posted suspensions, including intervals already active at the archive start and therefore left-censored. Capability-specific reporting better reflects operational changes that may affect local delivery access, while these public records do not establish real-time availability, patient outcomes, or a formal rurality classification.</div>
+          <div class="abstract-text">Public AHS postings show a maternity disruption burden dominated by sustained unavailability, with additional intermittent and scheduled gaps. Timing, capability, and geographic analyses describe service instability that is not captured by simple disruption counts or current directory listings alone.</div>
         </div>
-
       </div>
 
     </div>
