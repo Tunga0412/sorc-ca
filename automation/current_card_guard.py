@@ -107,6 +107,8 @@ def require_own_current_census(rows, source_pages):
         if len(page_expected) != len(program_labels):
             raise RuntimeError("Dropped or unsupported Program labels in current source census")
         expected.extend(page_expected)
+    if not expected:
+        raise RuntimeError("No supported source units; cannot infer zero current disruptions")
     actual = [_key(row) for row in rows]
     wanted = [_key(row) for row in expected]
     if len(actual) != len(wanted) or collections.Counter(actual) != collections.Counter(wanted):

@@ -60,14 +60,52 @@ function markerStyle(items){
   const color=kinds.size>1?'#7A3E9D':kinds.has('active_now')?'#B42318':kinds.has('scheduled')?'#C8871A':'#667085';
   return {radius:Math.min(18,6+items.length*2),color:'#0F2347',fillColor:color,fillOpacity:.78,weight:2};
 }
+let operationalHealth=null;
+function receiveOperationalHealth(value){
+  if(!value||value.schema!=='SORCTRACKS_LIVE_OPERATIONAL_HEALTH_V1')throw new Error('Invalid Live health schema');
+  const attempt=value.latest_collection_attempt,last=value.last_verified_publication;
+  if(!attempt||!['ACCEPTED','HOLD'].includes(attempt.status)||!Number.isFinite(Date.parse(attempt.at))||
+     !last||!Number.isFinite(Date.parse(last.source_observed_at))||!(/^[a-f0-9]{64}$/).test(last.html_sha256)||
+     typeof value.publication_pending!=='boolean')throw new Error('Invalid Live health fields');
+  operationalHealth=value;
+}
+async function pollOperationalHealth(){
+  try{
+    const response=await fetch('sorctracks_live_health.json',{cache:'no-store',credentials:'omit'});
+    if(!response.ok)throw new Error('Live health unavailable');
+    const text=await response.text();if(text.length>4096)throw new Error('Live health oversized');
+    receiveOperationalHealth(JSON.parse(text));updateHealth(new Date());
+  }catch(_){/* Existing Source-age warnings remain authoritative. */}
+}
 function updateHealth(now){
   document.getElementById('liveClock').textContent='Current time: '+formatMt(now);
   const box=document.getElementById('liveHealth'),age=sourceAgeHours(now);
-  if(!Number.isFinite(age)||age< -1||age>=LIVE_DOWN_AFTER_HOURS){
+  const unavailable=!Number.isFinite(age)||age< -1||age>=LIVE_DOWN_AFTER_HOURS;
+  if(unavailable){
     box.hidden=false;box.className='live-health down';box.textContent='Live updates may be unavailable. Current status is unclear because the last source check is over 48 hours old or its observation time is invalid.';
   }else if(age>=LIVE_STALE_AFTER_HOURS){
     box.hidden=false;box.className='live-health warning';box.textContent='Live updates may be delayed. The map follows the last checked postings shown above.';
   }else box.hidden=true;
+  const health=operationalHealth;
+  if(health){
+    const newer=Date.parse(health.last_verified_publication.source_observed_at)>Date.parse(LIVE_DATA.source_fetched_at);
+    const failed=health.latest_collection_attempt.status==='HOLD'||health.latest_operation_failure;
+    if(newer&&!health.publication_pending){
+      const prior=box.hidden?'':box.textContent+' ';
+      const newerAge=(now-new Date(health.last_verified_publication.source_observed_at))/3600000;
+      box.hidden=false;box.className=unavailable?'live-health down':'live-health warning';
+      box.textContent=prior+'Newer verified Live data is available. '+
+        (newerAge>=LIVE_DOWN_AFTER_HOURS?'That snapshot is also over 48 hours old. ':'')+
+        (failed?'A subsequent automatic update encountered a problem. ':'');
+      const reload=document.createElement('button');reload.type='button';reload.textContent='Reload latest verified data';
+      reload.addEventListener('click',()=>location.reload());box.appendChild(reload);
+    }else if(failed||health.publication_pending){
+      const prior=box.hidden?'':box.textContent+' ';
+      box.hidden=false;box.className=unavailable?'live-health down':'live-health warning';
+      box.textContent=prior+(health.publication_pending?'A collected update is awaiting verified publication. ':'The latest automatic update encountered a problem. ')+
+        'Showing the last verified source check above; its time has not been advanced.';
+    }
+  }
 }
 function render(){
   const now=new Date();updateHealth(now);
@@ -103,4 +141,5 @@ function render(){
 LIVE_DATA.sites.forEach(site=>markers.set(site.name,L.circleMarker([site.lat,site.lng],markerStyle([])).bindPopup(popup(site,[]))));
 document.getElementById('search').addEventListener('input',render);serviceSelect.addEventListener('change',render);statusSelect.addEventListener('change',render);
 render();setInterval(render,60000);
+pollOperationalHealth();setInterval(pollOperationalHealth,300000);
 

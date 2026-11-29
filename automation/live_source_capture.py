@@ -3,7 +3,8 @@
 This module writes no public files and contains no publishing credential.
 """
 from __future__ import annotations
-import hashlib,json,re,os
+import hashlib,json,re,os,unicodedata
+from bs4 import BeautifulSoup
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -86,7 +87,19 @@ class SourceCapture:
             # Source bytes are retained before any text or structural parsing.
             write_private_json(self.directory,"Source_Receipts.json",self.pages)
             text=raw.decode("utf-8-sig",errors="strict")
-            if not re.search(r"<h1[^>]*>\s*AHS Facilities(?: Temporary Bed / Space Reductions|:\s*Temporary Service (?:Disruptions|Updates))",text,re.I):
+            # Headings are presentation, not a substitute for the independent
+            # own-modal/posted-field/pagination census required by the builder.
+            # Normalize markup/spacing/punctuation, while retaining AHS and the
+            # supported temporary-service meaning. Unrelated pages still HOLD.
+            headings = [unicodedata.normalize("NFKC", h.get_text(" ", strip=True))
+                        for h in BeautifulSoup(text, "lxml").find_all("h1")]
+            # AHS repeats its title for responsive layouts and uses H1 for
+            # community group headings. Those are not extra page identities.
+            normalized = {re.sub(r"\s+", " ", re.sub(r"[:/–—-]", " ", h)).strip().casefold()
+                          for h in headings if re.match(r"AHS\s+Facilities\b", h, re.I)}
+            if len(normalized) != 1 or not re.fullmatch(
+                    r"AHS Facilities Temporary (?:Bed Space Reductions|Service (?:Disruptions|Updates|Notices|Changes))",
+                    next(iter(normalized)), re.I):
                 raise ValueError("Current source lacks the AHS disruption page heading")
             self.source_text.append(text)
             return text
