@@ -86,7 +86,7 @@ class SourceCapture:
             # Source bytes are retained before any text or structural parsing.
             write_private_json(self.directory,"Source_Receipts.json",self.pages)
             text=raw.decode("utf-8-sig",errors="strict")
-            if not re.search(r"<h1[^>]*>\s*AHS Facilities(?: Temporary Bed / Space Reductions|:\s*Temporary Service Disruptions)",text,re.I):
+            if not re.search(r"<h1[^>]*>\s*AHS Facilities(?: Temporary Bed / Space Reductions|:\s*Temporary Service (?:Disruptions|Updates))",text,re.I):
                 raise ValueError("Current source lacks the AHS disruption page heading")
             self.source_text.append(text)
             return text

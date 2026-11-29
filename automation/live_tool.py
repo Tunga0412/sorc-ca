@@ -840,6 +840,8 @@ def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[date
         "reason": reason,
         "start": _text(row.get("start_date_text")),
         "end": _text(row.get("anticipated_end_date_text")),
+        "anticipated_end_date": _text(row.get("anticipated_end_date_text")) or None,
+        "end_date_unknown": not bool(_text(row.get("anticipated_end_date_text"))),
         "status": status,
         "status_label": "Active now" if status == "active_now" else "Status unclear" if status == "unclear" else "Scheduled / recurring",
         "status_explanation": "The posting is retained, but its current timing or service restriction needs clarification." if status == "unclear" else "",
@@ -849,7 +851,7 @@ def _row_to_disruption(row: dict, status: str, schedule_windows: list[tuple[date
             {"start": start.isoformat(), "end": end.isoformat()}
             for start, end in (schedule_windows or [])
         ],
-        "timing_note": ("Posted Friday–Sunday pattern; calendar-day bounds are 00:00 to Monday 00:00. Only the first December 5 onset uses the printed 07:00 clock. Future occurrences are announced schedules, not verified downtime." if _norm(row.get("facility_name")) == _norm("Hardisty Health Centre") and re.search(r"closed Fridays, Saturdays and Sundays", reduction, re.I) else "Anticipated dates are forecasts. A date-only end uses local 00:00 as an analytical boundary unless the card prints a more specific clock; it is not a verified restoration time." if _parse_date(row.get("anticipated_end_date_text")) is not None else ""),
+        "timing_note": ("No anticipated end date is provided. Use only the posted schedule windows; a restoration time is not known. " if not _text(row.get("anticipated_end_date_text")) else "") + ("Posted Friday–Sunday pattern; calendar-day bounds are 00:00 to Monday 00:00. Only the first December 5 onset uses the printed 07:00 clock. Future occurrences are announced schedules, not verified downtime." if _norm(row.get("facility_name")) == _norm("Hardisty Health Centre") and re.search(r"closed Fridays, Saturdays and Sundays", reduction, re.I) else "Anticipated dates are forecasts. A date-only end uses local 00:00 as an analytical boundary unless the card prints a more specific clock; it is not a verified restoration time." if _parse_date(row.get("anticipated_end_date_text")) is not None else ""),
         "details": raw or "; ".join(x for x in (service, reduction, reason) if x),
         "source_url": _text(row.get("snapshot_url")) or LIVE_URL,
     }
