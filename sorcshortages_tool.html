@@ -45,8 +45,6 @@
     .metric { background:transparent; border:0; padding:0; min-height:0; }
     .metric .value { display:block; font:600 1.55rem/1.2 'Lato',sans-serif; font-variant-numeric:tabular-nums; color:var(--navy); margin-bottom:.3rem; }
     .metric .label { display:block; font-size:.75rem; line-height:1.35; color:var(--muted); }
-    .metric-caveat { margin:-.35rem 0 .85rem; max-width:100ch; color:var(--muted); font-size:.8rem; line-height:1.5; }
-    .metric-caveat strong { color:var(--navy); font-weight:700; }
     .section-title { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; margin:1.4rem 0 .65rem; }
     h2 { font:600 1.38rem/1.15 'Cormorant Garamond',serif; letter-spacing:0; margin:0; color:var(--navy); }
     .section-note { font-size:.8rem; color:var(--muted); max-width:100ch; }
@@ -109,6 +107,8 @@
     #result-range { font-size:.75rem; }
     .pager { gap:.65rem; }
     #page-label { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .scroll-hint { display:none; }
+    @media (max-width:1149px) { .scroll-hint { display:inline; } }
     .table-help { font-size:.75rem; color:var(--muted); padding:.5rem 1rem; border-bottom:1px solid var(--rule); }
     .table-scroll { max-height:620px; }
     .report-table { min-width:1100px; table-layout:fixed; }
@@ -189,7 +189,6 @@
         <a href="sorcshortages.html" target="_top">Methods and citation</a>
       </div>
     </nav>
-    <p class="scope-note">Reports include anticipated and avoided shortages and may be revised. They do not measure local stock or patient impact.</p>
   </header>
 
   <div id="data-error" class="notice error" hidden><strong>Data unavailable:</strong> the dataset could not be loaded or has not passed source validation. Please retry later or consult the original Health Product Shortages Canada reports.</div>
@@ -197,36 +196,36 @@
   <section class="metrics" aria-label="Summary metrics">
     <div class="metric"><span class="value" id="m-shortages">—</span><span class="label">Shortage reports</span></div>
     <div class="metric"><span class="value" id="m-active">—</span><span class="label">Active at data date</span></div>
-    <div class="metric" aria-describedby="duration-median-note"><span class="value" id="m-duration">—</span><span class="label">Median observed duration (days)</span></div>
+    <div class="metric"><span class="value" id="m-duration">—</span><span class="label">Median observed duration (days)</span></div>
     <div class="metric"><span class="value" id="m-tier">—</span><span class="label">Tier 3 shortage reports</span></div>
     <div class="metric"><span class="value" id="m-disc">—</span><span class="label">Discontinuations</span></div>
   </section>
-  <p id="duration-median-note" class="metric-caveat">The median combines completed and ongoing observations. <strong>It is not median time to resolution.</strong></p>
   <details class="data-notes">
-    <summary>About the counts and dates</summary>
-    <p>A report counts as active when its status is Actual shortage and its dates include the data date. Tier 3 totals include all flagged shortage reports, including resolved reports.</p>
-    <p>Completed durations end on the reported actual end date; ongoing durations stop at the last observation. The median combines both, so it does not estimate time to resolution.</p>
+    <summary>Data notes</summary>
+    <p>Reports include anticipated and avoided shortages and may be revised. They do not measure local stock or patient impact.</p>
+    <p>Active counts use the Actual shortage status and dates covering the data date. Tier 3 totals include all statuses.</p>
+    <p>The median combines completed durations and ongoing observations, so it does not estimate time to resolution.</p>
     <p id="quality-summary"></p>
   </details>
-  <div class="section-title"><h2>Reports by month</h2><span class="section-note">Includes actual, anticipated and avoided reporting intervals from March 2017. The latest month is incomplete.</span></div>
+  <div class="section-title"><h2>Reports by month</h2><span class="section-note">Reporting intervals from March 2017. Latest month incomplete.</span></div>
   <section class="grid two">
     <div class="card"><div class="chart-caption">Reports overlapping each month</div><div class="chart-wrap"><canvas id="active-chart" aria-label="Reports overlapping each month"></canvas></div></div>
     <div class="card"><div class="chart-caption">Reported starts by month</div><div class="chart-wrap"><canvas id="new-chart" aria-label="Reported starts by month"></canvas></div></div>
   </section>
 
-  <div class="section-title"><h2>Duration</h2><span class="section-note">Completed and ongoing shortages. Ongoing durations stop at the last observation.</span></div>
+  <div class="section-title"><h2>Duration</h2></div>
   <section class="grid single">
-    <div class="card"><div class="chart-caption">Duration distribution</div><div class="chart-wrap"><canvas id="duration-chart" aria-label="Duration distribution"></canvas></div></div>
+    <div class="card"><div class="chart-caption">Observed duration distribution</div><div class="chart-wrap"><canvas id="duration-chart" aria-label="Observed duration distribution"></canvas></div></div>
   </section>
 
-  <div class="section-title"><h2>Ingredients and companies</h2><span class="section-note">Sorted by active reports, then total reports. Select an ingredient or company to filter the report table.</span></div>
+  <div class="section-title"><h2>Ingredients and companies</h2><span class="section-note">Ranked by active reports. Select a name to filter.</span></div>
   <section class="grid two">
     <div class="card"><div class="chart-caption">Active ingredients</div><div id="ingredient-signals"></div></div>
     <div class="card"><div class="chart-caption">Companies</div><div id="company-signals"></div></div>
   </section>
 
   <div id="explorer-section" class="section-title report-section-title"><div><h2>Search reports</h2></div><button id="reset-filters" class="control-button" type="button">Clear filters</button></div>
-  <p class="scope-note">Filters apply to the table below. The charts and downloads include all reports.</p>
+  <p class="scope-note">Filters affect the table only.</p>
   <section class="filters" aria-label="Report filters">
     <label>Search<input id="search" type="search" placeholder="Drug, company, ingredient, DIN or report number"></label>
     <label>Report type<select id="type-filter"><option value="all">All reports</option><option value="shortage">Shortages</option><option value="discontinuation">Discontinuations</option></select></label>
@@ -238,8 +237,8 @@
       <div class="result-summary" role="status" aria-live="polite"><span id="result-count">Loading reports…</span><span id="result-range"></span></div>
       <nav class="pager" aria-label="Report pages"><button id="prev-page" class="control-button" type="button">Previous</button><span id="page-label">Page 1</span><button id="next-page" class="control-button" type="button">Next</button></nav>
     </div>
-    <p class="table-help">Select a report number to view its details. Scroll sideways to see all columns.</p>
-    <div class="table-scroll"><table class="report-table" aria-label="Shortage and discontinuation reports"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:20%"><col style="width:7%"></colgroup><thead><tr><th scope="col">Report</th><th scope="col">Drug and company</th><th scope="col">Status</th><th scope="col">Start date</th><th scope="col">Measured through</th><th scope="col">Duration</th><th scope="col">ATC code</th></tr></thead><tbody id="report-body"></tbody></table><div id="empty" class="empty" hidden><strong>No matching reports</strong>Try a different search or use Clear filters to start again.</div></div>
+    <p class="table-help">Select a report number for details. <span class="scroll-hint">Scroll sideways for more columns.</span></p>
+    <div class="table-scroll"><table class="report-table" aria-label="Shortage and discontinuation reports"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:20%"><col style="width:7%"></colgroup><thead><tr><th scope="col">Report</th><th scope="col">Drug and company</th><th scope="col">Status</th><th scope="col">Start date</th><th scope="col">Measured through</th><th scope="col">Duration</th><th scope="col">ATC code</th></tr></thead><tbody id="report-body"></tbody></table><div id="empty" class="empty" hidden><strong>No matching reports</strong>Try another search or clear the filters.</div></div>
   </div>
 
   <section id="detail-panel" class="detail-panel" hidden aria-labelledby="detail-title">
@@ -247,7 +246,7 @@
     <div id="detail-duration" class="detail-duration"><span class="detail-label">Duration</span><p id="detail-duration-value"></p><p id="detail-duration-context"></p></div>
     <nav class="detail-source-links" aria-label="Original report"><a id="detail-source" target="_blank" rel="noreferrer">View original report</a><a id="detail-history" target="_blank" rel="noreferrer">View revision history</a></nav>
     <div id="detail-grid" class="detail-sections"></div>
-    <section class="source-notes" aria-labelledby="source-notes-title"><h3 id="source-notes-title">Comments and mitigation</h3><p id="detail-notes-empty" class="empty-note" hidden>The source report has no comments or mitigation details.</p><div id="detail-notes-content"><div class="source-note"><h4 id="detail-company-label">Company comments</h4><p id="detail-description-text"></p></div><div class="source-note"><h4 id="detail-hc-label">Health Canada comments</h4><p id="detail-hc"></p></div><div class="source-note"><h4 id="detail-mitigation-label">Supply mitigation</h4><p id="detail-mitigation"></p></div></div></section>
+    <section class="source-notes" aria-labelledby="source-notes-title"><h3 id="source-notes-title">Comments and mitigation</h3><p id="detail-notes-empty" class="empty-note" hidden>None reported.</p><div id="detail-notes-content"><div class="source-note"><h4 id="detail-company-label">Company comments</h4><p id="detail-description-text"></p></div><div class="source-note"><h4 id="detail-hc-label">Health Canada comments</h4><p id="detail-hc"></p></div><div class="source-note"><h4 id="detail-mitigation-label">Supply mitigation</h4><p id="detail-mitigation"></p></div></div></section>
   </section>
 
   <footer class="foot"><strong>SORCShortages.</strong> Source: <a href="https://healthproductshortages.ca/" target="_blank" rel="noreferrer">Health Product Shortages Canada</a> · <span id="footer-snapshot">Latest snapshot: —</span></footer>
@@ -270,7 +269,7 @@ function renderMetrics() {
   $('m-disc').textContent=fmt(s.discontinuations);
   $('snapshot-label').textContent='Data as of '+DATA.latest_snapshot;
   $('footer-snapshot').textContent='Data date: '+DATA.latest_snapshot;
-  $('quality-summary').textContent=fmt(s.duration_records)+' reports have a usable duration. '+fmt(s.right_censored_records)+' were ongoing when last recorded. '+fmt(s.date_order_issues)+' reports have an end date before their start date, '+fmt(s.date_plausibility_issues)+' contain unusable source dates, and '+fmt(s.end_after_snapshot_records)+' have a reported end after the data date. A date flag does not establish a reporting error. Withheld durations are excluded from the statistics; the reason appears in the table and report details.';
+  $('quality-summary').textContent=fmt(s.duration_records)+' reports have a usable duration. '+fmt(s.right_censored_records)+' were ongoing when last recorded. '+fmt(s.date_order_issues)+' reports have an end date before their start date, '+fmt(s.date_plausibility_issues)+' contain unusable source dates, and '+fmt(s.end_after_snapshot_records)+' have a reported end after the data date. A date flag does not establish a reporting error. Withheld durations are excluded from the statistics.';
   if(DATA.provenance&&DATA.provenance.raw_snapshot_path) {
     $('download-source').href='data/'+DATA.provenance.raw_snapshot_path;
     $('download-source').hidden=false;
@@ -321,14 +320,15 @@ function openRecord(key) {
   const note=r.duration_days==null?durationNote(r):daysLabel(r.duration_days);
   $('detail-duration-value').textContent=note;
   $('detail-duration').classList.toggle('withheld',note.startsWith('Duration Withheld:'));
-  $('detail-duration-context').textContent=endpoint?'Measured through '+endpoint+'.'+(r.censored?' The shortage was ongoing when last recorded (right-censored).':''):'';
-  $('detail-duration-context').hidden=!endpoint;
+  $('detail-duration').hidden=note.startsWith('Not applicable:');
+  $('detail-duration-context').textContent=r.censored&&endpoint?'Ongoing at last observation: '+endpoint+'.':'';
+  $('detail-duration-context').hidden=!r.censored||!endpoint;
   const product=[['Company',r.company_name],['DIN',r.din],['Active ingredient',r.active_ingredient],['Common name',r.common_name],['Strength',r.strength],['Dosage form',r.dosage_form],['Route',r.route],['Package size',r.packaging],['ATC code',r.atc_code],['ATC description',r.atc_description],['Market status at capture',r.market_status],['Product information updated',r.product_updated_date]];
   const dates=r.type==='shortage'?[['Start date used',r.start_date||'Not available'],['Start date basis',dateBasisLabel(r.start_date_source)],['Actual start',sourceDateText(r,'actual_start_date')],['Anticipated start',sourceDateText(r,'anticipated_start_date')],['Actual end reported',sourceDateText(r,'actual_end_date')],['Estimated end',sourceDateText(r,'estimated_end_date')],['Measured through',endpoint||(note.startsWith('Duration Withheld:')?'Not calculated':'Not applicable')]]:[['Discontinuation date reported',sourceDateText(r,'actual_discontinuation_date')],['Anticipated discontinuation',sourceDateText(r,'anticipated_discontinuation_date')],['Remaining supply date',sourceDateText(r,'remaining_supply_date')]];
   dates.push(['Last observed',r.last_seen_snapshot||DATA.latest_snapshot],['Latest data date',DATA.latest_snapshot]);
   const report=[['Report type',reportTypeLabel(r.type)],['Status',statusLabel(r.status)],['Tier 3',r.tier_3?'Yes':'No'],['Reason reported',r.reason],['Report created',r.created_date],['Report last updated',r.updated_date]];
   const flags=qualityFlags(r);
-  $('detail-grid').innerHTML=detailSection('product','Product',product)+detailSection('dates','Dates',dates,false,r.type==='shortage'?'Estimated end dates are not confirmed resolution dates.':'The remaining supply date comes from the report and does not indicate stock at individual locations.')+detailSection('report','Source report',report,true)+'<section class="detail-section wide" aria-labelledby="date-notes-title"><h3 id="date-notes-title">Date notes</h3>'+(flags.length?'<ul class="date-note-list">'+flags.map(flag=>'<li>'+escapeHtml(flag)+'</li>').join('')+'</ul>':'<p class="empty-note">No date flags for this report.</p>')+'</section>';
+  $('detail-grid').innerHTML=detailSection('product','Product',product)+detailSection('dates','Dates',dates)+detailSection('report','Source report',report,true)+(flags.length?'<section class="detail-section wide" aria-labelledby="date-notes-title"><h3 id="date-notes-title">Date notes</h3><ul class="date-note-list">'+flags.map(flag=>'<li>'+escapeHtml(flag)+'</li>').join('')+'</ul></section>':'');
   const notes=[
     ['detail-description-text','detail-company-label','Company comments',r.company_comments_en,r.company_comments_fr],
     ['detail-hc','detail-hc-label','Health Canada comments',r.health_canada_comments_en,r.health_canada_comments_fr],
