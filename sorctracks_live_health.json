@@ -1,18 +1,15 @@
 {
   "last_verified_publication": {
-    "html_sha256": "5a6ea42c310956ee7650d17fdd619530a65bcc7f630eb4e3801eeec98dc724cf",
-    "public_commit": "7777100bd908692a19c73b0ac5aa6fea566cb268",
-    "source_observed_at": "2026-11-29T20:36:08.391342+00:00"
+    "html_sha256": "ab8df6fb18796cb70e907bca16815f4cb78c1b2fd15f8cdd07a5cb8a85e50270",
+    "public_commit": "5818189348130465865d11608d8bb2845567cafc",
+    "source_observed_at": "2026-12-01T14:16:55.748945+00:00"
   },
   "latest_collection_attempt": {
-    "at": "2026-11-29T20:36:19.593280+00:00",
+    "at": "2026-12-01T14:17:08.886385+00:00",
     "error_code": null,
     "status": "ACCEPTED"
   },
-  "latest_operation_failure": {
-    "at": "2026-11-30T19:26:41.078532+00:00",
-    "error_code": "PREPARATION_FAILED"
-  },
+  "latest_operation_failure": null,
   "publication_pending": false,
   "schema": "SORCTRACKS_LIVE_OPERATIONAL_HEALTH_V1"
 }
