@@ -254,6 +254,7 @@ let DATA = window.SORC_DATA || null, charts = [], tablePage = 0, selectedRecordK
 const PAGE_SIZE = 50;
 const $ = id => document.getElementById(id);
 function fmt(n) { return n == null ? '—' : new Intl.NumberFormat().format(n); }
+function daysLabel(n) { return fmt(n)+(n===1?' day':' days'); }
 function chart(id, type, labels, values, color, opts={}) { if (!window.Chart) return; const doughnut=type==='doughnut'; const c = new Chart($(id), {type, data:{labels,datasets:[{data:values,backgroundColor:color,hoverBackgroundColor:color,borderColor:doughnut?'transparent':color,borderWidth:doughnut?0:2,offset:doughnut?[12,0]:0,hoverOffset:doughnut?8:0,fill:type==='line' && opts.fill!==false,tension:opts.stepped?0:.24,stepped:opts.stepped===true,pointRadius:type==='line'?0:2,pointHoverRadius:4}]}, options:{responsive:true,maintainAspectRatio:false,cutout:doughnut?'62%':undefined,interaction:{mode:'index',intersect:false},plugins:{legend:{display:doughnut,labels:{font:{family:'Lato',size:11}}},tooltip:{mode:'index',intersect:false}},scales:doughnut?{}:{x:{grid:{display:false},ticks:{font:{family:'Lato',size:10},autoSkip:true,autoSkipPadding:14,maxTicksLimit:8,maxRotation:0,minRotation:0}},y:{beginAtZero:true,grid:{color:'#D0D8E8'},ticks:{precision:0,font:{family:'Lato',size:10}}}},...opts}}); charts.push(c); }
 function renderCharts() { charts.forEach(c=>c.destroy()); charts=[]; const s=DATA.series; chart('active-chart','line',s.active_shortages.map(x=>x.month),s.active_shortages.map(x=>x.value),'#216B9E'); chart('new-chart','bar',s.new_shortages.map(x=>x.month),s.new_shortages.map(x=>x.value),'#0F2347'); chart('duration-chart','bar',s.duration_distribution.map(x=>x.label),s.duration_distribution.map(x=>x.value),'#B77A24'); }
 function escapeHtml(s) { return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
@@ -266,7 +267,7 @@ function renderMetrics() {
   $('m-disc').textContent=fmt(s.discontinuations);
   $('snapshot-label').textContent='Data as of '+DATA.latest_snapshot;
   $('footer-snapshot').textContent='Data date: '+DATA.latest_snapshot;
-  $('quality-summary').textContent=fmt(s.duration_records)+' reports have a usable duration. '+fmt(s.right_censored_records)+' were ongoing when last recorded. '+fmt(s.date_order_issues)+' reports have an end date before their start date, '+fmt(s.date_plausibility_issues)+' contain unusable source dates, and '+fmt(s.end_after_snapshot_records)+' have a reported end after the data date. A date flag does not establish a reporting error. Withheld durations are excluded from duration statistics. The reason appears beside each withheld duration.';
+  $('quality-summary').textContent=fmt(s.duration_records)+' reports have a usable duration. '+fmt(s.right_censored_records)+' were ongoing when last recorded. '+fmt(s.date_order_issues)+' reports have an end date before their start date, '+fmt(s.date_plausibility_issues)+' contain unusable source dates, and '+fmt(s.end_after_snapshot_records)+' have a reported end after the data date. A date flag does not establish a reporting error. Withheld durations are excluded from the statistics; the reason appears in the table and report details.';
   if(DATA.provenance&&DATA.provenance.raw_snapshot_path) {
     $('download-source').href='data/'+DATA.provenance.raw_snapshot_path;
     $('download-source').hidden=false;
@@ -314,7 +315,7 @@ function openRecord(key) {
   $('detail-title').textContent=r.brand_name||r.common_name||r.active_ingredient||'Name not reported';
   $('detail-meta').textContent=reportTypeLabel(r.type)+' report #'+r.report_id+' · '+statusLabel(r.status);
   const endpoint=r.duration_days==null?null:(r.censored?(r.last_seen_snapshot||DATA.latest_snapshot):r.end_date);
-  const note=r.duration_days==null?durationNote(r):fmt(r.duration_days)+' days';
+  const note=r.duration_days==null?durationNote(r):daysLabel(r.duration_days);
   $('detail-duration-value').textContent=note;
   $('detail-duration').classList.toggle('withheld',note.startsWith('Duration Withheld:'));
   $('detail-duration-context').textContent=endpoint?'Measured through '+endpoint+'.'+(r.censored?' The shortage was ongoing when last recorded (right-censored).':''):'';
@@ -376,7 +377,7 @@ function filteredRows() { const q=$('search').value.toLowerCase().trim(), type=$
 function renderTable() {
   const rows=filteredRows(), totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)); tablePage=Math.min(Math.max(0,tablePage),totalPages-1);
   const pageRows=rows.slice(tablePage*PAGE_SIZE,(tablePage+1)*PAGE_SIZE);
-  $('result-count').textContent=fmt(rows.length)+' matching reports';
+  $('result-count').textContent=fmt(rows.length)+(rows.length===1?' matching report':' matching reports');
   $('result-range').textContent=pageRows.length?'Showing '+fmt(tablePage*PAGE_SIZE+1)+'–'+fmt(tablePage*PAGE_SIZE+pageRows.length):'No reports to display';
   $('page-label').textContent='Page '+(tablePage+1)+' of '+totalPages;
   $('prev-page').disabled=tablePage===0; $('next-page').disabled=tablePage>=totalPages-1; $('empty').hidden=rows.length>0;
@@ -384,8 +385,8 @@ function renderTable() {
     const key=rowKey(r), noDuration=r.duration_days==null, note=noDuration?durationNote(r):null;
     const endpoint=noDuration?(note.startsWith('Duration Withheld:')?'Not calculated':'Not applicable'):(r.censored?(r.last_seen_snapshot||DATA.latest_snapshot):(r.end_date||'Not reported'));
     const description=[r.active_ingredient,r.dosage_form].filter(Boolean).join(' · ');
-    const badges='<span class="pill">'+reportTypeLabel(r.type)+'</span>'+(r.tier_3?'<span class="pill tier">Tier 3</span>':'')+(r.date_plausibility_issue?'<span class="pill warning">Unusable date</span>':'')+(r.date_order_issue?'<span class="pill warning">Dates out of order</span>':'')+(r.end_after_snapshot?'<span class="pill disc">Future reported end</span>':'')+(r.present_in_latest_snapshot===false?'<span class="pill disc">Not in latest data</span>':'');
-    return '<tr><td><button type="button" class="record-link" aria-controls="detail-panel" aria-expanded="false" data-record-key="'+escapeHtml(key)+'">#'+escapeHtml(r.report_id||'Not reported')+'</button><div class="report-badges">'+badges+'</div></td><td><strong class="product-name">'+escapeHtml(r.brand_name||'Name not reported')+'</strong><span class="product-company">'+escapeHtml(r.company_name||'Company not reported')+'</span>'+(description?'<span class="product-description">'+escapeHtml(description)+'</span>':'')+'</td><td><span class="status-text">'+escapeHtml(statusLabel(r.status))+'</span></td><td class="date-cell">'+escapeHtml(r.start_date||'Not available')+(r.start_date_source?'<span class="cell-note">'+escapeHtml(dateBasisLabel(r.start_date_source))+'</span>':'')+'</td><td class="date-cell">'+escapeHtml(endpoint)+(r.censored?'<span class="cell-note">Last observation</span>':'')+'</td><td>'+(noDuration?'<span class="duration-note'+(note.startsWith('Duration Withheld:')?' withheld':'')+'">'+escapeHtml(note)+'</span>':'<span class="duration-value">'+fmt(r.duration_days)+' days</span>')+(r.censored?'<span class="cell-note">Ongoing when last recorded</span>':'')+'</td><td>'+escapeHtml(r.atc_code||'Not reported')+'</td></tr>';
+    const badges='<span class="pill">'+reportTypeLabel(r.type)+'</span>'+(r.tier_3?'<span class="pill tier">Tier 3</span>':'')+(r.date_plausibility_issue?'<span class="pill warning">Unusable date</span>':'')+(r.date_order_issue?'<span class="pill warning">Dates out of order</span>':'')+(r.end_after_snapshot?'<span class="pill disc">End after data date</span>':'')+(r.present_in_latest_snapshot===false?'<span class="pill disc">Not in latest data</span>':'');
+    return '<tr><td><button type="button" class="record-link" aria-controls="detail-panel" aria-expanded="false" data-record-key="'+escapeHtml(key)+'">#'+escapeHtml(r.report_id||'Not reported')+'</button><div class="report-badges">'+badges+'</div></td><td><strong class="product-name">'+escapeHtml(r.brand_name||'Name not reported')+'</strong><span class="product-company">'+escapeHtml(r.company_name||'Company not reported')+'</span>'+(description?'<span class="product-description">'+escapeHtml(description)+'</span>':'')+'</td><td><span class="status-text">'+escapeHtml(statusLabel(r.status))+'</span></td><td class="date-cell">'+escapeHtml(r.start_date||'Not available')+(r.start_date_source?'<span class="cell-note">'+escapeHtml(dateBasisLabel(r.start_date_source))+'</span>':'')+'</td><td class="date-cell">'+escapeHtml(endpoint)+(r.censored?'<span class="cell-note">Last observation</span>':'')+'</td><td>'+(noDuration?'<span class="duration-note'+(note.startsWith('Duration Withheld:')?' withheld':'')+'">'+escapeHtml(note)+'</span>':'<span class="duration-value">'+daysLabel(r.duration_days)+'</span>')+(r.censored?'<span class="cell-note">Ongoing when last recorded</span>':'')+'</td><td>'+escapeHtml(r.atc_code||'Not reported')+'</td></tr>';
   }).join('');
   bindRecordLinks();
 }
