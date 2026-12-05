@@ -114,7 +114,8 @@ class SourceCapture:
     def publisher_updated(self):
         dates=[]
         for text in self.source_text:
-            match=re.search(r"Last Updated:\s*(?:</?[^>]+>\s*)*(?P<date>[A-Za-z]+\s+\d{1,2},\s+\d{4})",text,re.I)
+            visible_text = re.sub(r"\s+", " ", BeautifulSoup(text, "lxml").get_text(" ", strip=True))
+            match=re.search(r"\bLast Updated(?:\s*:\s*|\s+)(?P<date>[A-Za-z]+\s+\d{1,2},\s+\d{4})\b",visible_text,re.I)
             if match:
                 try:dates.append(datetime.strptime(match.group("date"),"%B %d, %Y").date().isoformat())
                 except ValueError:pass

@@ -43,6 +43,18 @@ def main():
     reject('wrong-page-heading',lambda:capture('<h1>Account sign in</h1>'))
     assert capture('<h1>AHS Facilities: Temporary Service Updates</h1><h1>AHS Facilities: Temporary Service Updates</h1><h1>Tofield</h1>')
     reject('ambiguous-heading',lambda:capture('<h1>AHS Facilities: Temporary Service Updates</h1><h1>AHS Facilities: Temporary Service Disruptions</h1>'))
+    # AHS's captured December 4 markup has no colon and uses &nbsp;.
+    publisher_capture=SourceCapture(fetch_source=lambda _: None)
+    publisher_capture.source_text=['<p class="small"><strong>Last Updated</strong>&nbsp;December 4, 2026 (Updated Tuesdays and Fridays at 5 p.m.)</p>']
+    assert publisher_capture.publisher_updated()=='2026-12-04'
+    publisher_capture.source_text.append('<p><strong>Last Updated:</strong> December 1, 2026</p>')
+    assert publisher_capture.publisher_updated()=='2026-12-04'
+    publisher_capture.source_text=['<p>Last Updated:December 1, 2026</p>']
+    assert publisher_capture.publisher_updated()=='2026-12-01'
+    publisher_capture.source_text=['<p>Last Updated: February 30, 2026</p>']
+    assert publisher_capture.publisher_updated() is None
+    publisher_capture.source_text=['<p>Updated Tuesdays and Fridays at 5 p.m.</p>']
+    assert publisher_capture.publisher_updated() is None
     row={k:v for k,v in ROWS['3'].items() if k!='raw_block_text'}
     def own_html(value,omit=()):
         return '<div class="modal" id="own"><div class="modal-header"><h4>'+escape(value['facility_name'])+'</h4></div><div class="modal-body">'+''.join('<p><strong>'+label+':</strong> '+escape(str(value.get(field) or ''))+'</p>' for label,field in FIELDS.items() if field not in omit)+'</div></div>'
