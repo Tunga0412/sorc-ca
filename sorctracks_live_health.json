@@ -9,7 +9,10 @@
     "error_code": null,
     "status": "ACCEPTED"
   },
-  "latest_operation_failure": null,
+  "latest_operation_failure": {
+    "at": "2026-12-05T14:17:35.607251+00:00",
+    "error_code": "PREPARATION_FAILED"
+  },
   "publication_pending": false,
   "schema": "SORCTRACKS_LIVE_OPERATIONAL_HEALTH_V1"
 }
