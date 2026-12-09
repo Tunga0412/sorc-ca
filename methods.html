@@ -387,16 +387,16 @@
         <div class="method-heading">Data Sources</div>
         <div class="method-body">
           <p>Data are drawn from two public Alberta Health Services (AHS) sources: archived snapshots of active temporary service disruptions and the AHS notice/news archive.</p>
-          <p>The snapshot archive provides recurring records of disruptions active on specific dates. The notice archive is used to identify additional disruptions that may be missed or underrepresented in the snapshot stream.</p>
+          <p>The snapshots show disruptions listed as active on particular dates. The notice archive helps identify disruptions that the snapshots missed or described incompletely.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Definitions</div>
         <div class="method-body">
-          <p>A raw record captures a notice from one source. Repeated descriptions of the same restriction are reconciled. Separate service restrictions and amendments retain links to their original sources.</p>
-          <p>A disruption interval is a source-supported period of posted unavailability or restriction. Unioned hours measure elapsed time after overlap is removed within each facility, service group, and reporting period. Totals across groups are service-hours.</p>
-          <p>A documented correction records its source, the reason for including it, and the evidence supporting its dates and times. Corrected intervals undergo the same overlap checks and add only time that is not already counted.</p>
+          <p>A raw record captures a notice from one source. Repeated records describing the same restriction are reconciled. Separate restrictions and amendments keep links to their original sources.</p>
+          <p>A disruption interval is a period of posted service unavailability or restriction supported by a source. To calculate unioned hours, overlapping time is counted once within each facility, service group and reporting period. Totals across service groups are service-hours.</p>
+          <p>Each documented correction records its source, why it was included, and the evidence for its dates and times. Corrections are checked for overlap and add only time that has not already been counted.</p>
         </div>
       </div>
 
@@ -404,31 +404,32 @@
         <div class="method-heading">Inclusion and Exclusion Criteria</div>
         <div class="method-body">
           <p>The ED layer includes full ED closure or unavailable onsite physician coverage. Partial ED treatment-space loss alone is excluded. Non-ED layers include posted service, physician, operative-capability, admissions, and partial-capacity restrictions during the reporting window.</p>
-          <p>Non-ED hours are elapsed facility/service-group time under restriction, not lost bed-hours or complete hospital-closure time. General shortage wording, conditional risk without a supported restriction, unrelated service loss, and events outside the reporting window do not establish counted hours.</p>
-          <p>Records with unresolved scope, years, timing or facility identity remain flagged. Hours are assigned only where the sources support them.</p>
+          <p>Non-ED hours measure how long a service group at a facility was under a posted restriction. They do not measure lost bed-hours or time when the whole hospital was closed. General shortage statements or warnings of a possible restriction do not establish countable hours without evidence of a restriction. Unrelated service losses and events outside the reporting period are also excluded.</p>
+          <p>Records remain flagged when it is unclear what a restriction covers, which year or facility it refers to, or when it applies. Hours are counted only when supported by the sources.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Interval Reconstruction</div>
         <div class="method-body">
-          <p>Intervals are reconstructed separately for each service restriction described in a source. Posted dates and times are interpreted according to what they describe. Anticipated end dates are distinguished from reports that service was restored. When only a date is given, local midnight is used as an analytical boundary. It does not establish the time of a clinical service change. Intervals include their start and exclude their end.</p>
-          <p>Recurring restrictions are expanded only when the source wording and evidence for a defined period establish that pattern. Ordinary opening hours alone do not establish disruption hours. Weekday patterns without clock times use calendar-day boundaries. A time given for the first occurrence is not automatically applied to later recurrences.</p>
+          <p>A separate interval is reconstructed for each service restriction in a source. Dates and times are interpreted according to what they describe. An expected end date is kept distinct from a report that service was restored.</p>
+          <p>When a source gives a date without a time, local midnight is used as the calculation boundary. This does not establish when the clinical service changed. Each interval includes its start but excludes its end.</p>
+          <p>Recurring restrictions are expanded only when the source establishes the pattern and the period it applies to. Ordinary opening hours alone do not establish disruption hours. Weekday patterns without clock times use calendar-day boundaries. A time given for the first occurrence is not automatically applied to later occurrences.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Overlap and Amendments</div>
         <div class="method-body">
-          <p>Repeated snapshot and notice records are reconciled using the facility, the service restriction, the wording and the dates supported by the source. A later record replaces an earlier one only when it amends the same service restriction. Different service restrictions can have different durations.</p>
-          <p>Overlapping intervals are unioned within each facility and service group before calculating reporting-period totals.</p>
+          <p>Repeated snapshots and notices are compared using the facility, service restriction, wording and source-supported dates. A later record replaces an earlier one only if it amends the same restriction. Different restrictions may have different durations.</p>
+          <p>Overlapping intervals are merged within each facility and service group before reporting-period totals are calculated.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Documented Corrections</div>
         <div class="method-body">
-          <p>Corrections retain links to the source, the interpretation, and the service restriction or dates affected. Corrected intervals are checked for overlap and arithmetic consistency. These software checks do not establish independent human validation.</p>
+          <p>Each correction links to its source and records how it was interpreted and which restriction or dates it affects. Software checks look for overlap and calculation errors. These checks do not replace independent human validation.</p>
         </div>
       </div>
 
@@ -436,7 +437,7 @@
       <div class="method-section">
         <div class="method-heading">Update Schedule</div>
         <div class="method-body">
-          <p>The dataset can be refreshed when new AHS archive snapshots or notices become available. Saved source records can be reprocessed when the parsing rules or manual interpretations change. Incorporating newly posted AHS records requires a fresh collection of source data.</p>
+          <p>The dataset can be updated when new AHS snapshots or notices become available. Saved records can be reprocessed if parsing rules or manual interpretations change. Adding new AHS records requires collecting the new source data.</p>
           <p>Each release displays its publication date and coverage period in the tool. The release history on the <a href="sorctracks.html" class="inline-link">SORCTracks page</a> records the software version and release notes.</p>
         </div>
       </div>
@@ -444,11 +445,13 @@
       <div class="method-section">
         <div class="method-heading">Hour Breakdown</div>
         <div class="method-body">
-          <p>Timing structure and time-of-week partitions reconcile to the selected facility, service, and reporting-period total. The same logic applies to supported subtype views.</p>
-          <p><strong>Timing structure</strong> is classified for each service restriction within its source, using the complete information supporting that restriction. Classification occurs before intervals are limited to the reporting window or overlaps across sources are merged. Scheduled restrictions have an explicit recurring pattern. Sustained restrictions have continuous, bounded support for at least seven local calendar days. Intermittent restrictions are other known, bounded periods with no recurring pattern identified. Incomplete or conflicting classifications remain unclassified. Overlapping time is counted once. This does not establish which source best reflects actual service availability.</p>
+          <p>The timing categories and time-of-week groups add up to the total for the selected facility, service and reporting period. The same rules apply to supported subtype views.</p>
+          <p><strong>Timing structure.</strong> Each restriction is classified using all the information that supports it. This is done before intervals are limited to the reporting period or overlaps between sources are merged.</p>
+          <p><strong>Scheduled</strong> restrictions have an explicit recurring pattern. <strong>Sustained</strong> restrictions have evidence of a continuous period with defined boundaries lasting at least seven local calendar days. <strong>Intermittent</strong> restrictions cover other known periods with defined boundaries and no identified recurring pattern. Records with incomplete or conflicting classifications remain unclassified.</p>
+          <p>Overlapping time is counted once. This classification does not establish which source best reflects actual service availability.</p>
           <p><strong>Time of week</strong> uses Alberta local dates and clocks: weekday daytime 07:00 to 17:00, weekday evening 17:00 to 22:00, weekend or statutory holiday 07:00 to 22:00, and every night 22:00 to 07:00. Holidays use Alberta Employment Standards general holidays. Optional holidays and public-service substitute days are excluded. Canada Day uses July 2 when July 1 falls on Sunday.</p>
-          <p>Disruption hours use integer elapsed seconds in UTC, retaining the actual duration across daylight-saving transitions. Calendar comparison denominators use the stated local civil-clock windows.</p>
-          <p>When all analyzed services are selected, hours are summed across service groups. Overlap between different groups at the same facility is retained, so the result is service-hours.</p>
+          <p>Disruption duration is calculated in elapsed seconds in UTC, accounting for daylight-saving changes. The calendar time used for comparisons follows the local clock windows listed above.</p>
+          <p>When all services are selected, hours are added across service groups. Simultaneous restrictions in different groups at the same facility are counted separately. The total therefore measures service-hours.</p>
         </div>
       </div>
 
@@ -457,10 +460,11 @@
         <div class="method-heading">Known Limitations</div>
         <div class="method-body">
           <p>SORCTracks is based on public notices. Public wording is inconsistent across notices, site names are not always standardized, and some real disruptions cannot be assigned reliable dates or times from the available sources.</p>
-          <p>Open-ended restrictions are limited to periods supported by accepted source evidence and are not extended indefinitely because an end date is missing. A dated statement that a restriction continues can support time within an interval without establishing when service was restored. Later time without supporting evidence remains unknown. Comparisons across releases should account for their coverage periods and the interpretation rules used in each version.</p>
-          <p>Some disruptions may not have been posted, retained, or reconstructed. Some supported programme, regional, or unresolved facility records cannot be assigned to the map. The tool presents a known, reconstructable subset. Provincial completeness and the direction of difference from actual clinical downtime are not established.</p>
-          <p>Disruption reasons are categorized from the verbatim text of source postings and reflect the stated reason as posted. They may not capture the underlying or proximate cause in all cases.</p>
-          <p>The public tool includes documentation and selected automation code for inspecting analytic logic and checking selected outputs against public source material. The full historical runtime and retained source evidence are not distributed with the public tool. Independent reproduction would require reimplementation or scoped access to additional pipeline artifacts. Researchers seeking to validate specific records or coordinate on independent re-implementation are invited to contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
+          <p>Restrictions without an end date are counted only for periods supported by accepted source evidence. They are not extended indefinitely. A dated statement that a restriction continues can support time within an interval, but does not establish when service was restored. Later periods without evidence remain unknown.</p>
+          <p>When comparing releases, account for differences in their coverage periods and the rules used to interpret the sources.</p>
+          <p>Some disruptions may not have been posted, saved or reconstructed. Some records describe programmes or regions, or cannot be assigned to a specific facility, and cannot be shown on the map. The tool includes only the disruptions that could be reconstructed. We do not know whether it captures all provincial disruptions or whether its hours overestimate or underestimate actual clinical downtime.</p>
+          <p>Reasons are categorized from the exact wording of the source postings. They describe the stated reason, which may not capture the immediate or underlying cause.</p>
+          <p>The public tool includes documentation and selected automation code. These can be used to inspect the calculations and check selected outputs against public sources. The full historical software and retained source records are not included. Independent reproduction would require rebuilding the methods or arranging access to additional parts of the pipeline. To discuss checking specific records or an independent implementation, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
         </div>
       </div>
 

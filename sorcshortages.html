@@ -436,17 +436,23 @@
         <div class="subsection-label">Methodology</div>
         <div class="subsection-title">Data and Episode Construction</div>
 
-        <p><strong>Source.</strong> The dashboard shows the report count and date of the latest source snapshot.</p>
+        <p><strong>Source.</strong> The dashboard shows the number of reports and the date of the latest source snapshot.</p>
 
-        <p><strong>Episode construction.</strong> Each report is one episode. Start dates use the actual date when available, otherwise the anticipated date. Active counts include only reports labelled as actual shortages whose dates cover the snapshot. Anticipated reports do not become actual shortages simply because their start date has passed. Durations are calculated for resolved and actual shortages with usable dates. Ongoing durations end at the snapshot. Anticipated, avoided and discontinuation reports, and reports with future starts, have no observed shortage duration. Actual end dates after the snapshot are retained and flagged. Estimated end dates are not treated as observed resolution.</p>
+        <p><strong>Episodes and start dates.</strong> Each report is kept as one episode. The start date is the actual date when available, otherwise the anticipated date.</p>
+
+        <p><strong>Active shortages.</strong> A report counts as active only if the source labels it as an actual shortage and its dates cover the snapshot date. An anticipated shortage does not become actual simply because its start date has passed.</p>
+
+        <p><strong>Duration.</strong> Duration is calculated for resolved and actual shortages with usable dates. For ongoing shortages, the calculation stops at the snapshot date. Anticipated shortages, avoided shortages, discontinuations and reports with future start dates have no observed shortage duration. Actual end dates after the snapshot are kept and flagged. Estimated end dates are not treated as confirmation that a shortage ended.</p>
 
         <p><strong>Report types.</strong> Shortages and discontinuations follow the source classifications and are counted separately.</p>
 
         <p><strong>Tier 3.</strong> Tier 3 labels come directly from the source.</p>
 
-        <p><strong>Pattern series.</strong> The chart begins in March 2017, when mandatory reporting began. Earlier records remain searchable. The chart includes valid actual, anticipated and avoided reporting intervals that overlap this period, including those that began earlier. It describes reporting rather than confirmed patient shortages. No interval extends beyond its source observation date. The duration median and histogram combine completed and ongoing observations. They do not estimate time to resolution.</p>
+        <p><strong>Charts.</strong> The chart starts in March 2017, when mandatory reporting began. Earlier records remain searchable. It includes valid reporting periods for actual, anticipated and avoided shortages that overlap the chart period, including reports that started earlier. It shows reporting activity, not confirmed shortages experienced by patients. No reporting period extends beyond its source observation date.</p>
 
-        <p><strong>Quality handling.</strong> Original dates are retained in the records or original snapshot. Invalid dates, ends before starts and actual end dates after the snapshot are flagged. The dashboard shows flag counts. Avoidance before an anticipated start is an expected reporting pattern. Missing optional fields remain missing.</p>
+        <p>The duration median and histogram include both completed and ongoing observations. They do not estimate how long a shortage will take to resolve.</p>
+
+        <p><strong>Data checks.</strong> Original dates are kept in the records or original snapshot. Invalid dates, end dates before start dates, and actual end dates after the snapshot are flagged. The dashboard shows the number of flags. A shortage avoided before its anticipated start is an expected reporting pattern. Missing optional information is not filled in.</p>
 
         <p><strong>Update schedule.</strong> A new snapshot is collected on the first of each month.</p>
 
