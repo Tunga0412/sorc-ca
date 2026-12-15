@@ -1,0 +1,15 @@
+{
+  "aggregate_export_sha256": "d890b30518a32db8328547197247e46ba453d62e6b0a021c309503875d47d66b",
+  "analysis_window": {
+    "end_exclusive": "2026-12-01",
+    "start": "2021-08-01",
+    "timezone": "America/Edmonton"
+  },
+  "data_review_date": "2026-12-15",
+  "data_revision": "source-reviewed-baseline-26",
+  "historical_page_sha256": "8eb7d8e79f2fb91316ffd7e9c229514ef7e1f3e8ab1c2d963c60c28bb0d5a5d7",
+  "measures": "Posted restriction-hours; not verified clinical downtime or a census of all disruptions.",
+  "pipeline_reproducibility_certified": false,
+  "schema": "SORCTRACKS_REVIEWED_HISTORICAL_DATA_REVISION_V1",
+  "scope": "Reviewed available retained public postings. Known source ambiguities and unavailable evidence remain explicit."
+}
