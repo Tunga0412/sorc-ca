@@ -127,6 +127,8 @@ def _resolve_site(row: dict, lookup: dict[str, str], sites: dict[str, dict]) -> 
         _norm("Tofield Healthcare Centre"): _norm("Tofield Health Centre"),
         _norm("Cold Lake Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Cold Lake Healthcare Centre"),
         _norm("Hinton Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Hinton Healthcare Centre"),
+        # Same official AHS facility1000734; exact current own caption, not locality/fuzzy matching.
+        _norm("Big Country Hospital (Rural Critical Access Site) (Oyen)"): _norm("Big Country Hospital"),
     }
     return lookup.get(received_captions.get(caption, caption))
 
@@ -1013,9 +1015,14 @@ def build_live_data(template_path: Path, base_script: Path, as_of: str | None = 
                     else:
                         site = sites[canonical]
                         if canonical not in grouped:
+                            display_name = site.get("display_name") or site.get("facility_name") or site.get("name", canonical)
+                            community = site.get("community", "")
+                            if _norm(site.get("facility_name")) == _norm("Big Country Hospital"):
+                                display_name = site["facility_name"]
+                                community = "Oyen"
                             grouped[canonical] = {"name": site.get("name", canonical),
-                                "display_name": site.get("display_name") or site.get("facility_name") or site.get("name", canonical),
-                                "facility_name": site.get("facility_name", ""), "community": site.get("community", ""),
+                                "display_name": display_name,
+                                "facility_name": site.get("facility_name", ""), "community": community,
                                 "lat": site.get("lat"), "lng": site.get("lng"), "disruptions": []}
                         grouped[canonical]["disruptions"].append(disruption)
             decisions.append(decision)
