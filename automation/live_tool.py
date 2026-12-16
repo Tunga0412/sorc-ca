@@ -1084,6 +1084,14 @@ def render_live_html(data: dict, template_path: Path | None = None) -> str:
     title = "SORCTracks Live"
     source = html.escape(data["source_url"], quote=True)
     frontend = Path(__file__).with_name("live_frontend_v8.js").read_text(encoding="utf-8")
+    # Shared date conventions belong beside the filters, not on every card.
+    # Keep the collected data untouched; this copy changes display text only.
+    from copy import deepcopy
+    display_data = deepcopy(data)
+    common_note = "Anticipated dates are forecasts. A date-only end uses local 00:00 as an analytical boundary unless the card prints a more specific clock; it is not a verified restoration time."
+    for item in [notice for site in display_data.get("sites", []) for notice in site.get("disruptions", [])] + display_data.get("unmapped_disruptions", []):
+        if item.get("timing_note"):
+            item["timing_note"] = item["timing_note"].replace(common_note, "").strip()
     observed = html.escape(_format_mt(data["source_fetched_at"]), quote=True)
     publisher_date = html.escape(data.get("source_publisher_updated") or "not stated", quote=True)
     template_styles = ""
@@ -1161,12 +1169,12 @@ def render_live_html(data: dict, template_path: Path | None = None) -> str:
   <div id="map" role="region" aria-label="Map of current Alberta service disruptions"></div>
   <main class="sidebar" id="sidebar" aria-label="Current service disruption data">
     <div class="panel-label">Live disruption notices</div>
-    <div class="search-panel"><input id="search" class="search-input" type="search" placeholder="Search site or service" aria-label="Search live disruptions" /><div class="live-filter-note">Status follows AHS postings and announced schedules; it is not a real-time confirmation of service availability. Grey notices need clarification. Future windows are forecasts.</div><div class="status-legend"><span class="status-key"><span class="status-dot now"></span> Active now</span><span class="status-key"><span class="status-dot scheduled"></span> Scheduled / recurring</span><span class="status-key"><span class="status-dot mixed"></span> Mixed</span><span class="status-key"><span class="status-dot unclear"></span> Status unclear</span></div><div id="resultCount" class="result-count"></div></div>
+    <div class="search-panel"><input id="search" class="search-input" type="search" placeholder="Search site or service" aria-label="Search live disruptions" /><div class="live-filter-note">Status follows AHS postings and announced schedules; it is not a real-time confirmation of service availability. Grey notices need clarification.</div><div class="live-filter-note" id="dateBoundaryNote"><strong>How dates are shown:</strong> Anticipated dates are forecasts. Date-only ends use local midnight unless a specific time is printed; this does not confirm service restoration.</div><div class="status-legend"><span class="status-key"><span class="status-dot now"></span> Active now</span><span class="status-key"><span class="status-dot scheduled"></span> Scheduled / recurring</span><span class="status-key"><span class="status-dot mixed"></span> Mixed</span><span class="status-key"><span class="status-dot unclear"></span> Status unclear</span></div><div id="resultCount" class="result-count"></div></div>
     <div id="list"></div>
   </main>
   <footer><div>Current AHS service-disruption notices &middot; SORC, 2026</div><div>Source: <a href="{source}" target="_blank" rel="noopener">AHS current service-disruption page</a> &middot; <a href="https://sorc.ca">sorc.ca</a></div></footer>
   <script>
-    const LIVE_DATA = {_js_json(data)};
+    const LIVE_DATA = {_js_json(display_data)};
 {frontend}
   </script>
 </body>
