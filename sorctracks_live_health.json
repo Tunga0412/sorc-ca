@@ -10,7 +10,7 @@
     "status": "ACCEPTED"
   },
   "latest_operation_failure": {
-    "at": "2026-12-16T10:13:02.147492+00:00",
+    "at": "2026-12-16T11:54:22.678234+00:00",
     "error_code": "PREPARATION_FAILED"
   },
   "publication_pending": false,
