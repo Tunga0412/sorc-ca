@@ -219,7 +219,10 @@ jobs:
                   raise ValueError("missing published completed-month boundary")
               cutoff = dt.datetime.fromisoformat(cutoff_text)
               if cutoff.tzinfo is None:
-                  raise ValueError("published boundary has no timezone")
+                  # Date-only bounds are local analytical midnights in the declared calendar.
+                  if cutoff_text != cutoff.strftime("%Y-%m-%d") or quality.get("reporting_window", {}).get("timezone") != "America/Edmonton":
+                      raise ValueError("published boundary has no declared Alberta timezone")
+                  cutoff = cutoff.replace(tzinfo=ZoneInfo("America/Edmonton"))
               cutoff = cutoff.astimezone(ZoneInfo("America/Edmonton"))
               if (cutoff.day, cutoff.hour, cutoff.minute, cutoff.second, cutoff.microsecond) != (1, 0, 0, 0, 0):
                   raise ValueError("published boundary is not an Alberta month start")
