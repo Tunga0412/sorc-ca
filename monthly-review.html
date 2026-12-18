@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SORCTracks monthly source review</title><style>
+:root{font:16px/1.5 system-ui,-apple-system,sans-serif;color:#17332f;background:#f4f6f2}*{box-sizing:border-box}
+body{margin:0}main{max-width:920px;margin:0 auto;padding:40px 22px 100px}header{margin-bottom:26px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;color:#557268}h1{font-size:36px;line-height:1.12;margin:12px 0}h2{font-size:21px;margin:8px 0}
+p{margin:10px 0}.muted{color:#526761}.notice{border:1px solid #d7cfae;background:#fffcf0;border-radius:12px;padding:16px;margin-top:22px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.stat{background:#e7eee7;border-radius:10px;padding:10px 16px}.stat strong{font-size:21px;margin-right:6px}
+.card{background:white;border:1px solid #d9e2db;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 3px 14px #12352a05}
+a{color:#12664d}details{margin:18px 0}summary{cursor:pointer;font-weight:650}pre{font:14px/1.55 system-ui;white-space:pre-wrap;max-height:360px;overflow:auto;background:#f4f6f2;padding:16px;border-radius:10px}
+label{display:block;font-size:14px;font-weight:650;margin-top:18px}input,select,textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid #b7c8bf;background:white;border-radius:7px;padding:10px;margin-top:6px}
+input[type=number]{max-width:220px}.window{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.window select{font-size:12px;padding:5px}.scope,.explanation{font-size:14px;color:#526761}
+button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#185d46;color:white}.quiet{background:#edf2ec;color:#235440;font-size:14px;margin-top:12px}
+.actions{display:flex;align-items:center;gap:12px;margin-top:24px}.error{color:#9d281d}.success{color:#185d46}#feedback{min-height:28px;margin-top:16px}
+footer{font-size:13px;color:#526761;margin-top:16px}@media(max-width:640px){h1{font-size:28px}.window{grid-template-columns:1fr}.card{padding:18px}.actions{flex-wrap:wrap}}
+
+.confirmation{display:flex;align-items:center;gap:10px}.confirmation input{width:auto;margin:0} .warning{padding:14px;background:#fffcf0;border:1px solid #d7cfae;border-radius:10px;margin:16px 0}
+[hidden]{display:none!important}</style><main><header><div class="eyebrow">SORCTRACKS · SOURCE REVIEW</div><h1>Review monthly flags</h1><p>Load the private review file attached to your monthly run. Your file stays in this browser. It is not uploaded to this website.</p><label>Private review file<input id="load-report" type="file" accept="application/json,.json"></label><button id="demo" class="quiet">Try an example</button><p id="load-feedback" role="status"></p></header><section id="review" hidden><p id="report-heading"></p><p>Read the saved notice, check the dates and times, then enter the hours you calculated. All times use Alberta time.</p><section id="cases" aria-label="Flagged cases"></section><label class="confirmation"><input id="keep-unresolved" type="checkbox">Proceed with the known subset and keep unresolved cases flagged</label><div class="actions"><button id="check">Check my entries</button><button id="submit">Submit decisions on GitHub</button><button id="download" class="quiet">Save review file</button></div><div id="feedback" role="status" aria-live="polite"></div><footer>Submission opens the private GitHub repository. Sign in and press Create to submit your decisions. The pipeline validates them before applying changes. Private December tests cannot authorize publication.</footer></section></main><script id="report-data" type="application/json">{}</script><script>window.startNoticeReview = function () {
+  'use strict';
+  const timezone = globalThis.NOTICE_REVIEW_TIMEZONE;
+  if (!timezone || !Array.isArray(timezone.segments)) throw Error('The report timezone is missing.');
+  function localLabel(seconds, offset) {
+    return new Date((seconds + offset) * 1000).toISOString().slice(0,16);
+  }
+  function offsetLabel(seconds) {
+    const n=Math.abs(seconds)/60;
+    return 'GMT'+(seconds<0?'-':'+')+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  }
+  function resolveLocal(value, choice = 'auto') {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value || '');
+    if (!m) throw Error('Enter a complete date and time.');
+    const n = m.slice(1).map(Number);
+    const wall = Date.UTC(n[0], n[1] - 1, n[2], n[3], n[4]);
+    const matches = timezone.segments.map(([a,b,offset])=>({a,b,offset:offsetLabel(offset),seconds:wall/1000-offset,shift:offset}))
+      .filter(x => x.seconds>=x.a && x.seconds<x.b && localLabel(x.seconds,x.shift)===value);
+    if (!matches.length) throw Error('This local time does not exist. Check the daylight-saving change.');
+    if (choice !== 'auto') {
+      const wanted = matches.find(x => x.offset === choice);
+      if (!wanted) throw Error('The selected UTC offset does not match this Alberta date.');
+      return wanted.seconds;
+    }
+    if (matches.length !== 1) throw Error('This local time occurs twice. Choose its UTC offset.');
+    return matches[0].seconds;
+  }
+  function validateIntervals(windows, enteredHours) {
+    if (!windows.length) throw Error('Add at least one interval.');
+    const intervals = windows.map(w => [resolveLocal(w.start, w.startOffset), resolveLocal(w.end, w.endOffset)])
+      .sort((a,b) => a[0] - b[0]);
+    intervals.forEach(([a,b],i) => {
+      if (a >= b) throw Error('Each end must be after its start.');
+      if (i && a < intervals[i-1][1]) throw Error('Intervals overlap. Count each hour once.');
+    });
+    const seconds = intervals.reduce((s,[a,b]) => s + b - a, 0);
+    const hours = Number(enteredHours);
+    if (String(enteredHours).trim() === '' || !Number.isFinite(hours) || hours <= 0)
+      throw Error('Enter the positive number of hours you calculated.');
+    if (Math.abs(hours * 3600 - seconds) > 0.001)
+      throw Error(`The dates and times give ${seconds / 3600} h. Check the hours or edit the interval.`);
+    return {intervals_UTC: intervals, elapsed_seconds: seconds, hours};
+  }
+  globalThis.NoticeReviewMath = {resolveLocal, validateIntervals};
+  if (typeof document === 'undefined') return;
+  const report = JSON.parse(document.getElementById('report-data').textContent);
+  const state = report.cases.map(c => ({case_id: c.case_id, decision: 'unresolved', note: '',
+    source_checked:false,scope:(c.allowed_scopes||['onsite_physician_absence'])[0],
+    reviewed_hours: c.proposed_hours === null ? '' : String(c.proposed_hours),
+    windows: c.proposed_windows.map(w => ({...w, startOffset:'auto', endOffset:'auto'}))}));
+  const draftKey = `sorctracks-review-preview:${report.manifest_sha256}`;
+  try {
+    const saved = JSON.parse(localStorage.getItem(draftKey) || 'null');
+    if (Array.isArray(saved) && saved.length === state.length && saved.every((x,i) => x.case_id === state[i].case_id))
+      saved.forEach((x,i) => Object.assign(state[i],x));
+  } catch (_) {}
+  function el(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text !== undefined) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function feedback(text, error = false) {
+    const e = document.getElementById('feedback'); e.textContent = text; e.className = error ? 'error' : 'success';
+  }
+  function save() {try {localStorage.setItem(draftKey,JSON.stringify(state));} catch (_) {}}
+  function offsetSelect(value, update) {
+    const select = el('select'); select.setAttribute('aria-label','UTC offset for a repeated local time');
+    [['auto','Alberta time'],['GMT-06:00','UTC −06:00'],['GMT-07:00','UTC −07:00']].forEach(([v,t]) => {
+      const o = el('option',t); o.value = v; select.append(o);
+    });
+    select.value = value; select.onchange = () => {update(select.value);save();}; return select;
+  }
+  report.cases.forEach((c,i) => {
+    const s = state[i]; const card = el('article',undefined,'card');
+    card.append(el('div',c.kind === 'source_unavailable' ? 'SOURCE UNAVAILABLE' : 'INTERVAL REVIEW','eyebrow'));
+    card.append(el('h2',c.title));
+    card.append(el('p',c.flag_explanation,'explanation'));
+    if (typeof c.source_url === 'string' && /^https:\/\/[^\s]+$/.test(c.source_url)) {
+      const link = el('a','Open AHS source ↗'); link.href = c.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link);
+    }
+    if (c.source_body) {
+      const details = el('details'); details.append(el('summary','Read saved notice'));
+      details.append(el('pre',c.source_body)); card.append(details);
+    }
+    const decisionLabel = el('label','Your decision'); const select = el('select');
+    const choices = c.kind === 'source_unavailable' ? [['unresolved','Keep flagged as unavailable']] :
+      [['unresolved','Leave unresolved'],['approve_intervals','Approve reviewed intervals'],['exclude','Not a qualifying restriction']];
+    choices.forEach(([v,t]) => {const o=el('option',t);o.value=v;select.append(o);});
+    select.value=s.decision; select.onchange=()=>{s.decision=select.value;save();}; decisionLabel.append(select); card.append(decisionLabel);
+    if(c.kind!=='source_unavailable') {
+      const scopeLabel=el('label','Restriction being reviewed');const scopes=el('select');
+      (c.allowed_scopes||['onsite_physician_absence']).forEach(v=>{const o=el('option',v==='full_ed_closure'?'Whole emergency department closure':'On-site physician absence');o.value=v;scopes.append(o);});
+      scopes.value=s.scope;scopes.onchange=()=>{s.scope=scopes.value;save();};scopeLabel.append(scopes);card.append(scopeLabel);
+      const confirm=el('label',undefined,'confirmation');const check=el('input');check.type='checkbox';check.checked=Boolean(s.source_checked);
+      check.onchange=()=>{s.source_checked=check.checked;save();};confirm.append(check,document.createTextNode(' I checked the saved AHS source.'));card.append(confirm);
+    }
+    if (c.kind !== 'source_unavailable') {
+      card.append(el('p',c.scope_label,'scope'));
+      const editor=el('div');
+      function drawWindows() {
+        editor.replaceChildren();
+        s.windows.forEach((w,j) => {
+          const row=el('div',undefined,'window');
+          for (const [key,label] of [['start','Start'],['end','End']]) {
+            const group=el('label',label);const input=el('input');input.type='datetime-local';input.value=w[key];
+            input.onchange=()=>{w[key]=input.value;save();};group.append(input);
+            group.append(offsetSelect(w[key+'Offset'],v=>w[key+'Offset']=v));row.append(group);
+          }
+          const remove=el('button','Remove','quiet');remove.onclick=()=>{s.windows.splice(j,1);drawWindows();save();};row.append(remove);editor.append(row);
+        });
+      }
+      drawWindows();card.append(editor);
+      const add=el('button','Add interval','quiet');add.onclick=()=>{s.windows.push({start:'',end:'',startOffset:'auto',endOffset:'auto'});drawWindows();save();};card.append(add);
+      const hoursLabel=el('label','Your calculated duration (h)');const hours=el('input');hours.type='number';hours.min='0';hours.step='any';hours.value=s.reviewed_hours;
+      hours.oninput=()=>{s.reviewed_hours=hours.value;save();};hoursLabel.append(hours);card.append(hoursLabel);
+    }
+    const noteLabel=el('label','Review note');const note=el('textarea');note.rows=2;note.value=s.note;
+    note.placeholder=c.kind==='source_unavailable'?'Optional note':'Explain a correction or exclusion';
+    note.oninput=()=>{s.note=note.value;save();};noteLabel.append(note);card.append(noteLabel);
+    if(report.schema==='SORCTRACKS_MONTHLY_OPERATOR_REVIEW_V1' && c.kind!=='source_unavailable') {
+      const submit=el('button','Submit this decision on GitHub','quiet');
+      submit.onclick=()=>{try {submitGitHub(buildReview(c.case_id));}catch(e){feedback(e.message,true);}};card.append(submit);
+    }
+    document.getElementById('cases').append(card);
+  });
+  function buildReview(onlyCase) {
+    return {schema:report.schema||'SORCTRACKS_PRIVATE_REVIEW_PREVIEW_V1', report_manifest_sha256:report.manifest_sha256,
+      run_id:report.run_id, month:report.month, timezone_authority:report.timezone_authority,
+      keep_unresolved:document.getElementById('keep-unresolved')?.checked===true,
+      reviewed_at_UTC:new Date().toISOString(),
+      automatically_applied:false,
+      decisions:state.map((s,i) => {
+        const c=report.cases[i];const out={case_id:c.case_id, decision:s.decision, note:s.note,
+          source_checked:s.source_checked,scope:s.scope,source_quote_sha256:c.source_body_sha256,
+          source_url:c.source_url, candidate_sha256:c.candidate_sha256,
+          source_record_sha256s:c.source_record_sha256s};
+        if(s.decision==='approve_intervals') {
+          try {Object.assign(out,validateIntervals(s.windows,s.reviewed_hours));}
+          catch(e){throw Error(`${c.title}: ${e.message}`);}
+          out.local_windows=s.windows;
+          if(!s.note.trim() && JSON.stringify(out.intervals_UTC)===JSON.stringify(c.proposed_intervals_UTC))
+            out.note='Confirmed the displayed posted intervals against the saved AHS source.';
+        }
+        if(s.decision!=='unresolved' && !s.source_checked)throw Error(`${c.title}: confirm that you checked the saved source.`);
+        if(s.decision!=='unresolved' && !out.note.trim())throw Error(`${c.title}: add a short note explaining your decision.`);
+        if(s.decision==='exclude' && !s.note.trim()) throw Error(`${c.title}: add a note explaining the exclusion.`);
+        return out;
+      }).filter(x=>!onlyCase || x.case_id===onlyCase)};
+  }
+  function submitGitHub(review) {
+    if(!review.decisions.some(x=>x.decision!=='unresolved') && !review.keep_unresolved)throw Error('Choose a decision or explicitly keep unresolved cases flagged.');
+    if(report.demo===true)throw Error('This example is for practice. Load a private run report to submit real decisions.');
+    if(report.review_repository!=='Tunga0412/sorctracks-runtime')throw Error('The private review destination is missing.');
+    const body='<!-- SORCTRACKS_OPERATOR_REVIEW_V1 -->\nPrepared from the private monthly review report. '+(report.publication_policy?.private_test?'December test publication remains blocked.':'The ordinary pipeline must validate this decision before publication.')+'\n\n```json\n'+JSON.stringify(review)+'\n```';
+    const target=new URL('https://github.com/'+report.review_repository+'/issues/new');
+    target.searchParams.set('title','SORCTracks monthly review: '+report.month+' · run '+report.run_id);
+    target.searchParams.set('body',body);window.open(target.toString(),'_blank','noopener,noreferrer');
+    feedback('The review is ready on GitHub. Press Create to submit it with your signed-in account.');
+  }
+  const submitAll=document.getElementById('submit');
+  if(submitAll)submitAll.onclick=()=>{try{submitGitHub(buildReview());}catch(e){feedback(e.message,true);}};
+  document.getElementById('check').onclick=()=>{
+    try {const x=buildReview();const n=x.decisions.filter(d=>d.decision!=='unresolved').length;
+      feedback(`${n} decision${n===1?'':'s'} ready to save. Unresolved cases will remain flagged.`);
+    } catch(e){feedback(e.message,true);}
+  };
+  document.getElementById('download').onclick=()=>{
+    try {
+      const x=buildReview(); const url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)+'\n'],{type:'application/json'}));
+      const a=el('a');a.href=url;a.download=`SORCTracks-review-${report.month}-${report.run_id}.json`;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);feedback('Review file saved. Submit it before the pipeline can apply your decisions.');
+    } catch(e){feedback(e.message,true);}
+  };
+};
+
+const reviewExample = {"schema": "SORCTRACKS_MONTHLY_OPERATOR_REVIEW_V1", "run_id": 0, "month": "2026-12", "demo": true, "review_repository": "Tunga0412/sorctracks-runtime", "manifest_sha256": "example-only-not-valid-for-submission", "timezone_authority": {"TZIF_sha256": "d52173b56a28205d8d6f792bcfa8bc07614ee0d269f7bf6e43ec91f68d410600", "browser_timezone_rules_used": false, "iana_version": "2026e", "segments": [[1735689600, 1741510800, -25200], [1741510800, 1762070400, -21600], [1762070400, 1772960400, -25200], [1772960400, 1830297600, -21600]], "window_UTC": [1735689600, 1830297600], "zone": "America/Edmonton"}, "publication_policy": {"private_test": true}, "cases": [{"case_id": "example", "kind": "finite_interval_review", "site": "Example facility", "title": "Practice example", "flag_explanation": "Demonstration only. This is not an AHS notice or a data correction.", "source_url": "#", "source_body": "Example: on-site physician unavailable from December 5 at 18:00 until December 6 at 06:00. This example is not AHS source evidence.", "source_body_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "candidate_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "source_record_sha256s": ["0000000000000000000000000000000000000000000000000000000000000000"], "allowed_scopes": ["onsite_physician_absence"], "proposed_hours": 12, "proposed_windows": [{"start": "2026-12-05T18:00", "end": "2026-12-06T06:00"}], "proposed_intervals_UTC": [[1796515200, 1796558400]], "scope_label": "Practice only. No publication or submission is permitted."}]};
+function loadReport(report) {
+ if(report.schema!=='SORCTRACKS_MONTHLY_OPERATOR_REVIEW_V1'||report.review_repository!=='Tunga0412/sorctracks-runtime'||!Array.isArray(report.cases)||report.timezone_authority?.TZIF_sha256!=='d52173b56a28205d8d6f792bcfa8bc07614ee0d269f7bf6e43ec91f68d410600')throw Error('Use Review_Form_Data.json from the private monthly report.');
+ document.getElementById('cases').replaceChildren();document.getElementById('report-data').textContent=JSON.stringify(report);
+ window.NOTICE_REVIEW_TIMEZONE=report.timezone_authority;
+ document.getElementById('report-heading').textContent=report.demo?'Practice example · no real source data':report.month+' · Run '+report.run_id+' · '+report.cases.length+' cases';
+ document.getElementById('review').hidden=false;window.startNoticeReview();
+}
+document.getElementById('demo').onclick=()=>{loadReport(reviewExample);document.getElementById('load-feedback').textContent='Example loaded. It cannot be submitted as real data.';};
+document.getElementById('load-report').onchange=async event=>{try{const file=event.target.files[0];if(!file)return;loadReport(JSON.parse(await file.text()));document.getElementById('load-feedback').textContent='Private report loaded locally. Nothing was uploaded.';}catch(error){document.getElementById('load-feedback').textContent=error.message;}};
+</script></html>
