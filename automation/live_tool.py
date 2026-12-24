@@ -125,6 +125,9 @@ def _resolve_site(row: dict, lookup: dict[str, str], sites: dict[str, dict]) -> 
     # Tofield1000176, ColdLake1000379, Hinton1000403. No fuzzy/locality match.
     received_captions = {
         _norm("Tofield Healthcare Centre"): _norm("Tofield Health Centre"),
+        # Exact current captions, same AHS facilities 1024251 and 1000360 / service1118601.
+        _norm("Boyle Healthcare Centre (Rural Critical Access Site)"): _norm("Boyle Healthcare Centre"),
+        _norm("Sylvan Lake Ambulatory Care Centre"): _norm("Sylvan Lake Advanced Ambulatory Care Centre"),
         _norm("Cold Lake Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Cold Lake Healthcare Centre"),
         _norm("Hinton Healthcare Centre (Rural Primary Stroke Centre)"): _norm("Hinton Healthcare Centre"),
         # Same official AHS facility1000734; exact current own caption, not locality/fuzzy matching.
@@ -1154,7 +1157,7 @@ def render_live_html(data: dict, template_path: Path | None = None) -> str:
   <header>
     <div class="sorc-header-title">
       <div class="title">SORCTracks <span class="live-badge">● LIVE</span></div>
-      <div class="subtitle">Current AHS disruption postings · status follows the posted schedule{' · <span class="demo-badge">sample fixture data</span>' if data.get('demo_fixture') else ''}<br><span id="sourceObserved">Last checked: {observed}</span><br><span id="sourcePublisher">AHS page updated: {publisher_date}</span><br><span id="liveClock">Current Alberta time loading…</span></div>
+      <div class="subtitle">{'<span class="demo-badge">sample fixture data</span><br>' if data.get('demo_fixture') else ''}<span id="sourceObserved">Last checked: {observed}</span><br><span id="sourcePublisher">AHS page updated: {publisher_date}</span><br><span id="liveClock">Current Alberta time loading…</span></div>
     </div>
     <nav class="sorc-mode-switch" aria-label="SORCTracks mode">
       <a href="sorctracks_tool.html">SORCTracks</a>
