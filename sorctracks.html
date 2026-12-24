@@ -534,7 +534,7 @@
     <h1 class="page-title">SORCTracks: A Visualization of Temporary Health Service Disruptions Across Alberta</h1>
     <div class="hero-rule"></div>
     <p class="page-intro">SORCTracks maps temporary health service disruptions reported by Alberta Health Services (AHS). Explore historical postings in the Archive or the latest available snapshot in Live.</p>
-    <p class="page-intro" style="margin-top: 1rem;">The Archive covers emergency departments, obstetrics, acute care, surgery and other services. It is updated monthly on the first of the month. Check the timestamp in Live for the latest successful source check. Live uses Mountain Time to distinguish active postings from scheduled restrictions.</p>
+    <p class="page-intro" style="margin-top: 1rem;">The Archive covers emergency departments, obstetrics, acute care, surgery and other services. Monthly processing begins on the first of the month. The Archive shows the latest published month after source checks and any required review. See <a href="methods.html" class="inline-link">how missing records and cutoff dates affect the hours</a>. Check the timestamp in Live for the latest successful source check. Live uses Mountain Time to distinguish active postings from scheduled restrictions.</p>
 
       <div class="changelog-wrap" style="margin-top: 2rem;">
       <div class="section-label" style="margin-bottom: 0.6rem;">Version History</div>
@@ -621,7 +621,42 @@
     </div>
 
     <div class="map-embed-wrap">
-      <iframe src="sorctracks_tool.html" class="map-embed" title="SORCTracks Tool"></iframe>
+      <iframe id="archive-frame" src="sorctracks_tool.html" class="map-embed" title="SORCTracks Tool"></iframe>
+      <script id="archive-presentation">
+      // Keep the verified monthly artifact intact. Apply display corrections on every Archive load.
+      (() => {
+        const frame = document.getElementById('archive-frame');
+        let bound;
+        function install() {
+          const doc = frame.contentDocument;
+          if (!doc || doc === bound) return;
+          const tool = frame.contentWindow;
+          const summary = doc.getElementById('summaryStats');
+          if (!summary || typeof tool.currentSearchSites !== 'function' ||
+              typeof tool.edPostedWordingTooltip !== 'function') return;
+          bound = doc;
+          function countLocations() {
+            const total = tool.currentSearchSites().length;
+            summary.title = total + (total === 1 ? ' location matches' : ' locations match') + ' the current search and filters.';
+          }
+          const original = tool.edPostedWordingTooltip;
+          tool.edPostedWordingTooltip = function(detail) {
+            const wording = detail?.posted_wording_seconds;
+            if (!wording || !Object.values(wording).includes(null)) return original(detail);
+            const lines = original(detail);
+            Object.entries(wording).forEach(([label, seconds], i) => {
+              if (seconds === null) lines[i + 1] = label + ': duration unknown';
+            });
+            return lines;
+          };
+          doc.addEventListener('input', countLocations);
+          doc.addEventListener('change', countLocations);
+          countLocations();
+        }
+        frame.addEventListener('load', install);
+        install();
+      })();
+      </script>
     </div>
 
     <hr class="divider">
