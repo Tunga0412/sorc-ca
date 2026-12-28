@@ -210,9 +210,7 @@
   </section>
   <details class="data-notes">
     <summary>Data notes</summary>
-    <p>Reports include anticipated and avoided shortages and may be revised. They do not measure local stock or patient impact.</p>
-    <p>Active shortages are those the source lists as actual and whose dates cover the day shown above. Tier 3 totals include all statuses.</p>
-    <p>The median includes completed and ongoing shortages. For ongoing shortages, we count days through the last observation. The median cannot predict when a shortage will end.</p>
+    <p>Tier 3 totals include all statuses.</p>
     <p id="quality-summary"></p>
   </details>
   <div class="section-title"><h2>Reports by month</h2><span class="section-note">Reporting intervals from March 2017. Latest month incomplete.</span></div>
@@ -221,9 +219,9 @@
     <div class="card"><div class="chart-caption">Reported starts by month</div><div class="chart-wrap"><canvas id="new-chart" aria-label="Reported starts by month"></canvas></div></div>
   </section>
 
-  <div class="section-title"><h2>Duration</h2></div>
+  <div class="section-title"><h2>Observed duration (days)</h2></div>
   <section class="grid single">
-    <div class="card"><div class="chart-caption">How many days were shortages observed?</div><div class="chart-wrap"><canvas id="duration-chart" aria-label="How many days were shortages observed?"></canvas></div></div>
+    <div class="card"><div class="chart-wrap"><canvas id="duration-chart" aria-label="Observed duration (days)"></canvas></div></div>
   </section>
 
   <div class="section-title"><h2>Ingredients and companies</h2><span class="section-note">Ranked by active reports. Select a name to filter.</span></div>
@@ -233,7 +231,7 @@
   </section>
 
   <div id="explorer-section" class="section-title report-section-title"><div><h2>Search reports</h2></div><button id="reset-filters" class="control-button" type="button">Clear filters</button></div>
-  <p class="scope-note">Filters apply only to this table. They leave charts and downloads unchanged.</p>
+  <p class="scope-note">Filters affect the table only.</p>
   <section class="filters" aria-label="Report filters">
     <label>Search<input id="search" type="search" placeholder="Drug, company, ingredient, DIN or report number"></label>
     <label>Report type<select id="type-filter"><option value="all">All reports</option><option value="shortage">Shortages</option><option value="discontinuation">Discontinuations</option></select></label>

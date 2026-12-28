@@ -489,10 +489,8 @@
     .page-header .section-label { margin-bottom:10px; }
     .page-intro { max-width:720px; font-size:1rem; line-height:1.55; font-weight:400; }
     .notice { max-width:920px; color:#19355c; border-left:3px solid #739ac5; background:#eef2f8; padding:11px 17px; font-size:.94rem; line-height:1.55; margin:18px 0 10px; }
-    .reading { color:var(--mid); font-size:.95rem; line-height:1.52; max-width:920px; }
-    .reading p { margin:.45rem 0; }
-    .reading summary, .history summary { cursor:pointer; color:#164e85; font-weight:400; padding:8px 0; }
-    .reading a, .tool-links a { color:#164e85; text-underline-offset:3px; }
+    .history summary { cursor:pointer; color:#164e85; font-weight:400; padding:8px 0; }
+    .tool-links a { color:#164e85; text-underline-offset:3px; }
     .tool-links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-top:8px; font-size:.93rem; }
     .map-embed-wrap { scroll-margin-top:68px; }
     .history { margin:1.4rem 0; }
@@ -583,13 +581,6 @@
     <h1 class="page-title">Hospital service disruptions in Alberta</h1>
     <p class="page-intro">Find a hospital and see when Alberta Health Services (AHS) reported a change in service. Choose <strong>Archive</strong> for past notices or <strong>Live</strong> for the latest postings we’ve checked.</p>
     <p class="notice"><strong>For research only.</strong> AHS notices may change between checks. Neither view confirms whether a service is available now. SORC is independent of AHS.</p>
-    <details class="reading">
-      <summary>How to read the map</summary>
-      <p><strong>Archive.</strong> We count hours once for each service at a facility, even when notices overlap. If two services are affected at the same time, each counts towards the total.</p>
-      <p>Emergency department hours cover full closures and periods without an on-site physician. Other services can include partial reductions in capacity.</p>
-      <p><strong>Nearby facilities.</strong> A listing in the AHS directory does not establish whether a facility was open or able to provide care at the time.</p>
-      <p><strong>Live.</strong> The time of our last check and the date AHS updated its page are shown separately. Status reflects posted schedules in Alberta time. Notices may be incomplete.</p>
-    </details>
     <div class="tool-links"><a href="methods.html">Methods and limitations</a><a href="#cite">How to cite</a></div>
   </div>
 
@@ -675,8 +666,9 @@
           if (find('#yearSelect')) {
             watch('#sidebar', root => {
               format(root, '.result-count', t => t.replace(/^1 matching locations$/, '1 matching location'));
-              format(root, '.hour-framework-scope-note', t => t.replace('Service-hours may overlap across layers.',
-                'If two services are affected at the same time, each counts towards the total.'));
+              root.querySelectorAll('.hour-framework-scope-note, .hour-breakdown[aria-label="Hour Breakdown"] > .hour-breakdown-note').forEach(note => {
+                note.hidden = true;
+              });
               format(root, '.stat-label, .rank-hours', t => t.replace('All-Year Hours', 'Hours across all years')
                 .replace('All-Year Service-Hours', 'Service-hours across all years')
                 .replace(' h all-year)', ' h across all years)'));
@@ -687,8 +679,7 @@
           label('#statusSelect option[value="active_now"]', 'Active by schedule');
           const key = find('.status-dot.now')?.nextSibling;
           if (key?.nodeType === 3) key.nodeValue = ' Active by schedule';
-          label('.live-filter-note:not(#dateBoundaryNote)', 'SORC interprets the schedules in AHS notices. An active notice cannot confirm current service availability. Grey indicates an unclear status.');
-          label('#dateBoundaryNote', 'AHS may give an estimated end date. When no time is listed, we use midnight in Alberta. The date alone cannot confirm that service resumed.');
+          doc.querySelectorAll('.search-panel > .live-filter-note').forEach(note => { note.hidden = true; });
           const count = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
           function liveLabels(root) {
             format(root, '.live-status', t => t.replace(/^Active now$/, 'SORC · Active by schedule')
