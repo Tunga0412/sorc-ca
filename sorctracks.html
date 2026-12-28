@@ -663,7 +663,44 @@
           label('.sorc-mode-switch a[href="sorctracks_tool.html"]', 'Archive');
           label('.sorc-mode-switch a[href="sorctracks_live.html"]', 'Live');
           if (find('#yearSelect')) {
+            watch('#map .legend', root => {
+              const note = root.querySelector('.legend-note');
+              if (note && /^(Examples recalculate for the selected year|Bubbles and examples are filtered)/.test(note.textContent)) {
+                note.hidden = true;
+              }
+            });
             watch('#sidebar', root => {
+              const view = root.querySelector('#provinceChartViewSelect, #siteChartViewSelect');
+              if (view) {
+                const title = view.selectedOptions[0]?.textContent;
+                root.querySelectorAll('.panel-label').forEach(el => {
+                  if (el.textContent === title) el.hidden = true;
+                });
+              }
+
+              const all = find('#serviceSelect')?.value === 'all';
+              format(root, '.nearest-service-burden', t => {
+                const value = t.match(/^.+ burden, .+?: (.+) h$/);
+                if (value) return value[1] + (all ? ' service-hours' : ' h');
+                return t.endsWith(': no posted disruption data') ? 'No posted disruption data' : t;
+              });
+              const note = [...root.querySelectorAll('.nearest-service-concurrent-note')].find(el =>
+                el.textContent.startsWith('Concurrent % is ') || el.textContent === 'Overlap unavailable for this selection.');
+              const overlaps = [...root.querySelectorAll('.nearest-service-concurrent')];
+              if (note && overlaps.length) {
+                const unavailable = overlaps.every(el => el.textContent === 'Concurrent: unavailable');
+                for (const el of overlaps) {
+                  el.hidden = unavailable;
+                  if (!unavailable && el.textContent.startsWith('Concurrent: ')) {
+                    el.textContent = el.textContent.replace('Concurrent: ', 'Overlap: ');
+                  }
+                }
+                note.hidden = !unavailable;
+                if (unavailable && note.textContent !== 'Overlap unavailable for this selection.') {
+                  note.textContent = 'Overlap unavailable for this selection.';
+                }
+              }
+
               format(root, '.result-count', t => t.replace(/^1 matching locations$/, '1 matching location'));
               root.querySelectorAll('.hour-framework-scope-note, .hour-breakdown[aria-label="Hour Breakdown"] > .hour-breakdown-note').forEach(note => {
                 note.hidden = true;
@@ -684,8 +721,18 @@
             format(root, '.live-status', t => t.replace(/^Active now$/, 'SORC · Active by schedule')
               .replace(/^(Scheduled \/ recurring|Status unclear)$/, 'SORC · $1'));
             format(root, '.live-card a', t => t.replace(/^Source notice$/, 'AHS notice'));
-            format(root, '.community, .popup-stat', t => t.replace(/^\s*·\s*/, '').replace(/(\d+) (matching )?notice\(s\)/g,
-              (_, n, match) => count(Number(n), (match || '') + 'notice')));
+            format(root, '.community, .popup-stat', t => t
+              .replace(/(^|\s*·\s*)1 (?:matching )?notice\(s\)(?=\s*·|$)/, '')
+              .replace(/^\s*·\s*/, '')
+              .replace(/(\d+) (?:matching )?notice\(s\)/g, (_, n) => count(Number(n), 'notice')));
+            root.querySelectorAll('.community, .popup-stat').forEach(el => { el.hidden = !el.textContent.trim(); });
+            // Retain notice-specific timing, mapping and status information.
+            root.querySelectorAll('.live-card.unclear .details').forEach(el => {
+              if (el.textContent === 'The posting is retained, but its current timing or service restriction needs clarification.' ||
+                  el.textContent === 'The current timing or service restriction needs clarification. Consult the source notice.') {
+                el.hidden = true;
+              }
+            });
           }
           watch('#list', liveLabels);
           watch('.leaflet-popup-pane', liveLabels);

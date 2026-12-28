@@ -396,7 +396,6 @@
     <h1 class="page-title">Methods</h1>
     <div class="hero-rule"></div>
     <p class="page-intro">SORCTracks measures the hours of service restrictions described in public notices from Alberta Health Services (AHS). These methods apply to version 1.5, released October 14, 2026.</p>
-    <p class="page-intro" style="margin-top:1rem">For example, if a hospital reports four hours of surgical restrictions and two hours of obstetric restrictions on the same afternoon, we count six service-hours, even if the periods overlap. The hospital may have remained open throughout.</p>
   </div>
 
   <div class="section">
@@ -417,7 +416,7 @@
         <div class="method-heading">Definitions</div>
         <div class="method-body">
           <p>A record is a notice from one source. We link repeated notices about the same restriction and keep the sources for each amendment.</p>
-          <p>A disruption interval is the period of a restriction or loss of service that a notice supports. We count overlapping hours once per facility, service group and reporting period. We then add the hours across service groups to calculate service-hours.</p>
+          <p>A disruption interval is the period of a restriction or loss of service that a notice supports.</p>
         </div>
       </div>
 
@@ -443,14 +442,15 @@
         <div class="method-heading">Overlap and Amendments</div>
         <div class="method-body">
           <p>Repeated snapshots and notices are compared using the facility, service restriction, wording and source-supported dates. A later record replaces an earlier one only if it amends the same restriction. Different restrictions may have different durations.</p>
-          <p>Overlapping intervals are merged within each facility and service group before reporting-period totals are calculated.</p>
+          <p>For each reporting period, we count overlapping restrictions once per facility and service group. We add the hours across groups to calculate service-hours. For example, four hours of surgical restrictions and two hours of obstetric restrictions add up to six service-hours, even if they overlap.</p>
+          <p>In Nearby Sites, the overlap percentage is the share of the selected facility’s disruption time when the other facility also had a posted disruption. We count each hour once for this comparison.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Documented Corrections</div>
         <div class="method-body">
-          <p>For each correction, we record the source, the reason for the change and the dates it affects. We check for overlaps so that we count each hour only once. Automated checks cannot replace a review of the original notice.</p>
+          <p>For each correction, we record the source, the reason for the change and the dates it affects. Automated checks cannot replace a review of the original notice.</p>
         </div>
       </div>
 
@@ -468,10 +468,9 @@
           <p>The timing categories and time-of-week groups add up to the total for the selected facility, service and reporting period. The same rules apply to supported subtype views.</p>
           <p><strong>Timing structure.</strong> Each restriction is classified using all the information that supports it. This is done before intervals are limited to the reporting period or overlaps between sources are merged.</p>
           <p><strong>Scheduled</strong> restrictions have an explicit recurring pattern. <strong>Sustained</strong> restrictions have evidence of a continuous period with defined boundaries lasting at least seven local calendar days. <strong>Intermittent</strong> restrictions cover other known periods with defined boundaries and no identified recurring pattern. Records with incomplete or conflicting classifications remain unclassified.</p>
-          <p>Overlapping time is counted once. This classification does not establish which source best reflects actual service availability.</p>
+          <p>This classification does not establish which source best reflects actual service availability.</p>
           <p><strong>Time of week</strong> follows Alberta local time. On weekdays, daytime runs from 07:00 to 17:00 and evening from 17:00 to 22:00. On weekends and statutory holidays, we group 07:00 to 22:00 together. Night runs from 22:00 to 07:00 every day. Holidays use Alberta Employment Standards general holidays. Optional holidays and public-service substitute days are excluded. Canada Day uses July 2 when July 1 falls on Sunday.</p>
           <p>Disruption duration is calculated in elapsed seconds in UTC, accounting for daylight-saving changes. The calendar time used for comparisons follows the local clock windows listed above.</p>
-          <p>When all services are selected, hours are added across service groups. Simultaneous restrictions in different groups at the same facility are counted separately. The total therefore measures service-hours.</p>
         </div>
       </div>
 

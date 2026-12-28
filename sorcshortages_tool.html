@@ -32,6 +32,9 @@
     .data-notes { margin:.9rem 0 1.25rem; color:var(--muted); font-size:.8rem; }
     .data-notes summary { width:fit-content; cursor:pointer; font-weight:600; color:var(--blue); }
     .data-notes[open] { padding-bottom:.8rem; border-bottom:1px solid var(--rule); }
+    #quality-summary { display:grid; grid-template-columns:auto auto; width:fit-content; max-width:100%; column-gap:1.25rem; row-gap:.25rem; margin-top:.6rem; }
+    #quality-summary dd { text-align:right; font-variant-numeric:tabular-nums; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     .data-notes p { max-width:90ch; margin:.6rem 0 0; }
     .eyebrow { font:400 .68rem/1.2 'Lato',sans-serif; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
     h1 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; letter-spacing:0; line-height:1.2; margin:0; max-width:720px; font-weight:600; color:var(--navy); }
@@ -63,7 +66,7 @@
     .pager { display:flex; gap:.35rem; align-items:center; }
     .pager button { min-height:2.25rem; border:1px solid var(--rule); background:#fff; color:var(--mid); padding:.35rem .65rem; border-radius:2px; font:400 .8rem 'Lato',sans-serif; cursor:pointer; }
     .pager button:disabled { color:#a6b1bf; cursor:not-allowed; background:#f7f8fa; }
-    .table-scroll { max-height:530px; overflow:auto; }
+    .table-scroll { position:relative; max-height:530px; overflow:auto; }
     table { width:100%; border-collapse:collapse; min-width:920px; }
     table.mini-table { min-width:0; }
     table.mini-table th { position:static; }
@@ -211,7 +214,13 @@
   <details class="data-notes">
     <summary>Data notes</summary>
     <p>Tier 3 totals include all statuses.</p>
-    <p id="quality-summary"></p>
+    <dl id="quality-summary">
+      <dt>Reports with a duration</dt><dd id="duration-count"></dd>
+      <dt>Ongoing at last observation</dt><dd id="ongoing-count"></dd>
+      <dt>End date before start date</dt><dd id="date-order-count"></dd>
+      <dt>Reports with unusable dates</dt><dd id="date-issue-count"></dd>
+      <dt>End date after data date</dt><dd id="later-end-count"></dd>
+    </dl>
   </details>
   <div class="section-title"><h2>Reports by month</h2><span class="section-note">Reporting intervals from March 2017. Latest month incomplete.</span></div>
   <section class="grid two">
@@ -255,12 +264,14 @@
     <section class="source-notes" aria-labelledby="source-notes-title"><h3 id="source-notes-title">Comments and mitigation</h3><p id="detail-notes-empty" class="empty-note" hidden>None reported.</p><div id="detail-notes-content"><div class="source-note"><h4 id="detail-company-label">Company comments</h4><p id="detail-description-text"></p></div><div class="source-note"><h4 id="detail-hc-label">Health Canada comments</h4><p id="detail-hc"></p></div><div class="source-note"><h4 id="detail-mitigation-label">Supply mitigation</h4><p id="detail-mitigation"></p></div></div></section>
   </section>
 
-  <footer class="foot"><strong>SORCShortages.</strong> Source: <a href="https://healthproductshortages.ca/" target="_blank" rel="noreferrer">Health Product Shortages Canada</a> · <span id="footer-snapshot">Latest snapshot: —</span> · <a href="sorcshortages-methods.html" target="_top">Methods</a> · <a href="sorcshortages.html#cite" target="_top">How to cite</a></footer>
+  <footer class="foot"><span id="footer-snapshot">Latest snapshot: —</span> · <a href="sorcshortages-methods.html" target="_top">Methods</a> · <a href="sorcshortages.html#cite" target="_top">How to cite</a></footer>
 </main>
 <script>
 let DATA = window.SORC_DATA || null, charts = [], tablePage = 0, selectedRecordKey = null;
 const PAGE_SIZE = 50;
 const $ = id => document.getElementById(id);
+// The enclosing SORC page already credits the source in its introduction and citation.
+if (window.frameElement?.classList.contains('map-embed')) document.querySelector('.masthead .dek').hidden=true;
 function fmt(n) { return n == null ? '—' : new Intl.NumberFormat().format(n); }
 function daysLabel(n) { return fmt(n)+(n===1?' day':' days'); }
 function chart(id, type, labels, values, color, opts={}) { if (!window.Chart) return; const doughnut=type==='doughnut'; const c = new Chart($(id), {type, data:{labels,datasets:[{data:values,backgroundColor:color,hoverBackgroundColor:color,borderColor:doughnut?'transparent':color,borderWidth:doughnut?0:2,offset:doughnut?[12,0]:0,hoverOffset:doughnut?8:0,fill:type==='line' && opts.fill!==false,tension:opts.stepped?0:.24,stepped:opts.stepped===true,pointRadius:type==='line'?0:2,pointHoverRadius:4}]}, options:{responsive:true,maintainAspectRatio:false,cutout:doughnut?'62%':undefined,interaction:{mode:'index',intersect:false},plugins:{legend:{display:doughnut,labels:{font:{family:'Lato',size:11}}},tooltip:{mode:'index',intersect:false}},scales:doughnut?{}:{x:{grid:{display:false},ticks:{font:{family:'Lato',size:10},autoSkip:true,autoSkipPadding:14,maxTicksLimit:8,maxRotation:0,minRotation:0}},y:{beginAtZero:true,grid:{color:'#D0D8E8'},ticks:{precision:0,font:{family:'Lato',size:10}}}},...opts}}); charts.push(c); }
@@ -279,7 +290,11 @@ function renderMetrics() {
   $('snapshot-label').textContent='Data as of '+label;
   $('active-label').textContent='Active on '+label;
   $('footer-snapshot').textContent='Data date: '+DATA.latest_snapshot;
-  $('quality-summary').textContent=fmt(s.duration_records)+' reports have a usable duration. '+fmt(s.right_censored_records)+' were ongoing when last recorded. '+fmt(s.date_order_issues)+' reports have an end date before their start date, '+fmt(s.date_plausibility_issues)+' contain unusable source dates, and '+fmt(s.end_after_snapshot_records)+' have a reported end after the data date. A date flag does not establish a reporting error. Withheld durations are excluded from the statistics.';
+  $('duration-count').textContent=fmt(s.duration_records);
+  $('ongoing-count').textContent=fmt(s.right_censored_records);
+  $('date-order-count').textContent=fmt(s.date_order_issues);
+  $('date-issue-count').textContent=fmt(s.date_plausibility_issues);
+  $('later-end-count').textContent=fmt(s.end_after_snapshot_records);
   if(DATA.provenance&&DATA.provenance.raw_snapshot_path) {
     $('download-source').href='data/'+DATA.provenance.raw_snapshot_path;
     $('download-source').hidden=false;
@@ -387,6 +402,9 @@ function setupFilters() {
   document.addEventListener('keydown',function(event) { if(event.key==='Escape'&&!$('detail-panel').hidden) { event.preventDefault(); closeRecord(); } });
 }
 function filteredRows() { const q=$('search').value.toLowerCase().trim(), type=$('type-filter').value, status=$('status-filter').value, tier=$('tier-filter').value; return DATA.records.filter(function(r) { const hay=[r.brand_name,r.common_name,r.company_name,r.active_ingredient,r.strength,r.route,r.packaging,r.din,r.report_id,r.dosage_form,r.atc_code,r.atc_description,r.reason,r.status].join(' ').toLowerCase(); return (!q||hay.includes(q))&&(type==='all'||r.type===type)&&(status==='all'||r.status===status)&&(tier==='all'||(tier==='yes'?r.tier_3:!r.tier_3)); }); }
+function discontinuationDash() {
+  return '<span aria-hidden="true" title="Not applicable to discontinuations">—</span><span class="sr-only">Not applicable to discontinuations</span>';
+}
 function renderTable() {
   const rows=filteredRows(), totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)); tablePage=Math.min(Math.max(0,tablePage),totalPages-1);
   const pageRows=rows.slice(tablePage*PAGE_SIZE,(tablePage+1)*PAGE_SIZE);
@@ -396,10 +414,11 @@ function renderTable() {
   $('prev-page').disabled=tablePage===0; $('next-page').disabled=tablePage>=totalPages-1; $('empty').hidden=rows.length>0;
   $('report-body').innerHTML=pageRows.map(function(r) {
     const key=rowKey(r), noDuration=r.duration_days==null, note=noDuration?durationNote(r):null;
+    const discontinuation=noDuration && r.type==='discontinuation' && note==='Not applicable: discontinuation report.';
     const endpoint=noDuration?(note.startsWith('Duration Withheld:')?'Not calculated':'Not applicable'):(r.censored?(r.last_seen_snapshot||DATA.latest_snapshot):(r.end_date||'Not reported'));
     const description=[r.active_ingredient,r.dosage_form].filter(Boolean).join(' · ');
     const badges='<span class="pill">'+reportTypeLabel(r.type)+'</span>'+(r.tier_3?'<span class="pill tier">Tier 3</span>':'')+(r.date_plausibility_issue?'<span class="pill warning">Unusable date</span>':'')+(r.date_order_issue?'<span class="pill warning">Dates out of order</span>':'')+(r.end_after_snapshot?'<span class="pill disc">End after data date</span>':'')+(r.present_in_latest_snapshot===false?'<span class="pill disc">Not in latest data</span>':'');
-    return '<tr><td><button type="button" class="record-link" aria-controls="detail-panel" aria-expanded="false" data-record-key="'+escapeHtml(key)+'">#'+escapeHtml(r.report_id||'Not reported')+'</button><div class="report-badges">'+badges+'</div></td><td><strong class="product-name">'+escapeHtml(r.brand_name||'Name not reported')+'</strong><span class="product-company">'+escapeHtml(r.company_name||'Company not reported')+'</span>'+(description?'<span class="product-description">'+escapeHtml(description)+'</span>':'')+'</td><td><span class="status-text">'+escapeHtml(statusLabel(r.status))+'</span></td><td class="date-cell">'+escapeHtml(r.start_date||'Not available')+(r.start_date_source?'<span class="cell-note">'+escapeHtml(dateBasisLabel(r.start_date_source))+'</span>':'')+'</td><td class="date-cell">'+escapeHtml(endpoint)+(r.censored?'<span class="cell-note">Last observation</span>':'')+'</td><td>'+(noDuration?'<span class="duration-note'+(note.startsWith('Duration Withheld:')?' withheld':'')+'">'+escapeHtml(note)+'</span>':'<span class="duration-value">'+daysLabel(r.duration_days)+'</span>')+(r.censored?'<span class="cell-note">Ongoing when last recorded</span>':'')+'</td><td>'+escapeHtml(r.atc_code||'Not reported')+'</td></tr>';
+    return '<tr><td><button type="button" class="record-link" aria-controls="detail-panel" aria-expanded="false" data-record-key="'+escapeHtml(key)+'">#'+escapeHtml(r.report_id||'Not reported')+'</button><div class="report-badges">'+badges+'</div></td><td><strong class="product-name">'+escapeHtml(r.brand_name||'Name not reported')+'</strong><span class="product-company">'+escapeHtml(r.company_name||'Company not reported')+'</span>'+(description?'<span class="product-description">'+escapeHtml(description)+'</span>':'')+'</td><td><span class="status-text">'+escapeHtml(statusLabel(r.status))+'</span></td><td class="date-cell">'+escapeHtml(r.start_date||'Not available')+(r.start_date_source?'<span class="cell-note">'+escapeHtml(dateBasisLabel(r.start_date_source))+'</span>':'')+'</td><td class="date-cell">'+(discontinuation?discontinuationDash():escapeHtml(endpoint))+(r.censored?'<span class="cell-note">Last observation</span>':'')+'</td><td>'+(discontinuation?discontinuationDash():noDuration?'<span class="duration-note'+(note.startsWith('Duration Withheld:')?' withheld':'')+'">'+escapeHtml(note)+'</span>':'<span class="duration-value">'+daysLabel(r.duration_days)+'</span>')+(r.censored?'<span class="cell-note">Ongoing when last recorded</span>':'')+'</td><td>'+escapeHtml(r.atc_code||'Not reported')+'</td></tr>';
   }).join('');
   bindRecordLinks();
 }
