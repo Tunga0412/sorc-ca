@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <script src="vendor/chart.umd.js"></script>
-  <script src="data/consolidated.js?v=duration-disclosure-20261116"></script>
   <style>
     :root { --navy:#0F2347; --navy2:#162E5A; --blue:#216B9E; --bg:#F8F9FC; --text:#0F2347; --mid:#1B3A6B; --muted:#5A6A85; --rule:#D0D8E8; --card:#fff; --gold:#B77A24; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -422,7 +421,105 @@ function renderTable() {
   }).join('');
   bindRecordLinks();
 }
-async function boot() { if(!DATA) { try { const response=await fetch('data/consolidated.json',{cache:'no-store'}); if(response.ok) DATA=await response.json(); } catch(e) {} } if(!DATA || DATA.schema_version!==2 || !DATA.source_audit || DATA.source_audit.passed!==true) { $('data-error').hidden=false; return; } renderMetrics(); renderCharts(); renderSignals(); setupFilters(); renderTable(); }
+// Optional transport only. Reports are fully restored before any controls become usable.
+function expandReportColumns(bundle) {
+  const {format, meta, keys, columns} = bundle;
+  const count = meta.summary.total_reports;
+  if (format !== 1 || meta.schema_version !== 2 || meta.source_audit.passed !== true ||
+      !Number.isSafeInteger(count) || count !== meta.source_audit.source_records ||
+      count !== meta.provenance.source_report_count) throw Error('Unexpected data format');
+  const rows = Array.from({length:count}, () => ({}));
+  function value(col,i) {
+    if (Object.hasOwn(col,'one')) return col.one;
+    if (col.values) return col.values[i];
+    if (col.from) return rows[i][col.from];
+    return col.pool[col.indices[i]];
+  }
+  for (const [name,col] of Object.entries(columns)) {
+    if (name==='__proto__') throw Error('Invalid field');
+    for(let i=0;i<count;i++) {
+      const v=col.singleHistory ? [{}] : value(col,i);
+      if (v===undefined) throw Error('Missing value');
+      rows[i][name]=v;
+    }
+  }
+  const fields=columns.history?.singleHistory;
+  if (fields) {
+    for (const [name,col] of Object.entries(fields)) {
+      for (let i=0;i<count;i++) {
+        const v=value(col,i);
+        if (v===undefined) throw Error('Missing history value');
+        rows[i].history[0][name]=v;
+      }
+    }
+  }
+  return Object.fromEntries(keys.map(key=>[key,key==='records' ? rows : meta[key]]));
+}
+
+// Abort a stalled request, while allowing a slow connection to keep making progress.
+async function fetchBytes(path, limit, idleTimeout, cache) {
+  const controller=new AbortController();
+  let timer;
+  function arm() {
+    clearTimeout(timer);
+    timer=setTimeout(()=>controller.abort(),idleTimeout);
+  }
+  try {
+    arm();
+    const response=await fetch(path,{signal:controller.signal,cache});
+    if (!response.ok) throw Error('Download unavailable');
+    const reader=response.body.getReader(), chunks=[];
+    let size=0;
+    while (true) {
+      const {done,value}=await reader.read();
+      if (done) break;
+      arm();
+      size+=value.byteLength;
+      if (size>limit) {
+        controller.abort();
+        throw Error('Unexpected download size');
+      }
+      chunks.push(value);
+    }
+    return new Uint8Array(await new Blob(chunks).arrayBuffer());
+  } finally {clearTimeout(timer);}
+}
+
+async function compactReports() {
+  const decoder=new TextDecoder();
+  const manifest=await fetchBytes('data/shortages-web-v1.json',2048,6000,'no-cache');
+  const info=JSON.parse(decoder.decode(manifest));
+  if (info.format!==1 || !/^[0-9a-f]{64}$/.test(info.sha) ||
+      !Number.isSafeInteger(info.length) || info.length<1 || info.length>64000000) {
+    throw Error('Invalid download reference');
+  }
+  let bytes=await fetchBytes('data/shortages-'+info.sha+'.json.gz',info.length,25000,'default');
+  // Some servers already decode the gzip response.
+  if (bytes[0]===31 && bytes[1]===139) {
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  if (bytes.length!==info.length) throw Error('Incomplete download');
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  if (Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')!==info.sha) throw Error('Wrong download');
+  const data=expandReportColumns(JSON.parse(decoder.decode(bytes)));
+  if (data.latest_snapshot!==info.snapshot || data.records.length!==info.records) throw Error('Snapshot mismatch');
+  return data;
+}
+
+async function readShortages() {
+  if (window.DecompressionStream && window.crypto?.subtle && window.ReadableStream && Object.hasOwn) {
+    try { return await compactReports(); } catch { /* Use the standard export below. */ }
+  }
+  return new Promise(resolve=>{
+    const script=document.createElement('script');
+    script.src='data/consolidated.js?v=duration-disclosure-20261116';
+    script.onload=()=>resolve(window.SORC_DATA || null);
+    script.onerror=()=>resolve(null);
+    document.head.append(script);
+  });
+}
+async function boot() { if(!DATA) DATA=await readShortages(); if(!DATA) { try { const response=await fetch('data/consolidated.json',{cache:'no-store'}); if(response.ok) DATA=await response.json(); } catch(e) {} } if(!DATA || DATA.schema_version!==2 || !DATA.source_audit || DATA.source_audit.passed!==true) { $('data-error').hidden=false; return; } window.SORC_DATA=DATA; renderMetrics(); renderCharts(); renderSignals(); setupFilters(); renderTable(); }
 boot();
 </script>
 </body>

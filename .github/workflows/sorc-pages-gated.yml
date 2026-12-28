@@ -49,6 +49,9 @@ jobs:
           python-version: '3.13.16'
       - name: Validate public exports and package unchanged website assets
         run: python automation/pages_gate.py --source . --output "$RUNNER_TEMP/validated-site"
+      - name: Prepare optional compact Shortages download
+        continue-on-error: true
+        run: timeout 90s python -B automation/shortages_web.py "$RUNNER_TEMP/validated-site"
       - name: Record the exact Shortages artifact for the hosted check
         id: proof
         run: |
