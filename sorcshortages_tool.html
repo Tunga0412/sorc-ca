@@ -15,16 +15,16 @@
     html, body { min-height:100%; }
     body { margin:0; color:var(--text); background:var(--bg); font-family:'Lato',sans-serif; font-weight:400; line-height:1.6; }
     .shell { max-width:none; margin:0; padding:0 1.5rem 2rem; }
-    .masthead { background:#fff; color:var(--text); margin:0 -1.5rem 1.25rem; padding:1.25rem 1.5rem 1rem; border-bottom:1px solid var(--rule); }
+    .masthead { background:#fff; color:var(--text); margin:0 -1.5rem 1.25rem; padding:1rem 1.5rem; border-bottom:1px solid var(--rule); }
     .masthead-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem 2rem; }
     .dataset-date { flex-shrink:0; text-align:right; color:var(--muted); font-size:.8rem; }
     .dataset-date p { font-weight:600; color:var(--mid); }
     .dataset-date span { font-size:.75rem; }
     .tool-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:1rem 0 .65rem; }
-    .tool-action { display:inline-flex; align-items:center; min-height:2.75rem; border:1px solid var(--rule); border-radius:2px; padding:.45rem .85rem; color:var(--navy); background:#fff; font-size:.82rem; font-weight:600; text-decoration:none; }
-    .tool-action.primary { color:#fff; background:var(--navy); border-color:var(--navy); }
+    .tool-action { display:inline-flex; align-items:center; justify-content:center; min-height:2.1rem; border:1px solid var(--mid); border-radius:5px; padding:.35rem .6rem; color:var(--mid); background:#fff; font-size:.82rem; font-weight:400; text-decoration:none; }
+    .tool-action.primary { color:#fff; background:var(--mid); border-color:var(--mid); }
     .tool-action:hover { background:#edf2f7; }
-    .tool-action.primary:hover { background:var(--mid); }
+    .tool-action.primary:hover { background:var(--navy); }
     .tool-links { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin-left:.5rem; font-size:.8rem; }
     .tool-links a, .dek a { color:var(--blue); text-underline-offset:.15em; }
     .scope-note { max-width:90ch; font-size:.78rem; color:var(--muted); }
@@ -34,8 +34,8 @@
     .data-notes[open] { padding-bottom:.8rem; border-bottom:1px solid var(--rule); }
     .data-notes p { max-width:90ch; margin:.6rem 0 0; }
     .eyebrow { font:400 .68rem/1.2 'Lato',sans-serif; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
-    h1 { font-family:'Cormorant Garamond',serif; font-size:1.9rem; letter-spacing:0; line-height:1.15; margin:0; max-width:720px; font-weight:600; color:var(--navy); }
-    .dek { font-size:.875rem; max-width:760px; margin:.35rem 0 0; color:var(--muted); }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; letter-spacing:0; line-height:1.2; margin:0; max-width:720px; font-weight:600; color:var(--navy); }
+    .dek { font-size:.78rem; max-width:760px; margin:.2rem 0 0; color:var(--muted); }
     .source { text-align:right; font-size:.78rem; line-height:1.45; color:var(--muted); max-width:300px; }
     .source a { color:var(--blue); font-weight:400; text-decoration:none; }
     .notice { margin:0 0 1rem; padding:.65rem .85rem; border:1px solid var(--rule); background:#fff; font-size:.74rem; line-height:1.45; color:var(--mid); }
@@ -166,6 +166,14 @@
     .empty-note { color:var(--muted); font-size:.82rem; }
     @media (max-width:700px) { .detail-sections { grid-template-columns:1fr; } .detail-section.wide { grid-column:auto; } .detail-section.wide .detail-list { grid-template-columns:1fr 1fr; } .detail-panel { padding:1rem; } .detail-head { align-items:flex-start; } }
     @media (max-width:620px) { .record-link, .rank-table .signal-link { min-height:2.75rem; } .report-section-title { align-items:flex-start; gap:.75rem; } .report-section-title h2 { margin-bottom:.2rem; } .table-toolbar { padding:.75rem; } .pager { gap:.35rem; } .detail-head { flex-direction:column; } .detail-head .detail-close { align-self:flex-end; } .detail-list, .detail-section.wide .detail-list { grid-template-columns:1fr; } }
+    @media (max-width:620px) {
+      .masthead { padding:.6rem 1rem; }
+      .tool-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.65rem 0 0; }
+      .tool-action { min-height:2.75rem; padding:.35rem .25rem; }
+      .tool-action.primary, .tool-links { grid-column:1 / -1; }
+      .tool-links { gap:0 1rem; margin-top:0; }
+      .tool-links [hidden] { display:none; }
+    }
   </style>
 </head>
 <body>
@@ -186,7 +194,6 @@
         <a id="download-source" hidden download>Original source (.gz)</a>
         <a href="data/source-audit.json" download>Data checks</a>
         <a href="shortages-data-guide.txt" target="_blank">Data guide</a>
-        <a href="sorcshortages.html#cite" target="_top">Methods and citation</a>
       </div>
     </nav>
   </header>
@@ -249,7 +256,7 @@
     <section class="source-notes" aria-labelledby="source-notes-title"><h3 id="source-notes-title">Comments and mitigation</h3><p id="detail-notes-empty" class="empty-note" hidden>None reported.</p><div id="detail-notes-content"><div class="source-note"><h4 id="detail-company-label">Company comments</h4><p id="detail-description-text"></p></div><div class="source-note"><h4 id="detail-hc-label">Health Canada comments</h4><p id="detail-hc"></p></div><div class="source-note"><h4 id="detail-mitigation-label">Supply mitigation</h4><p id="detail-mitigation"></p></div></div></section>
   </section>
 
-  <footer class="foot"><strong>SORCShortages.</strong> Source: <a href="https://healthproductshortages.ca/" target="_blank" rel="noreferrer">Health Product Shortages Canada</a> · <span id="footer-snapshot">Latest snapshot: —</span></footer>
+  <footer class="foot"><strong>SORCShortages.</strong> Source: <a href="https://healthproductshortages.ca/" target="_blank" rel="noreferrer">Health Product Shortages Canada</a> · <span id="footer-snapshot">Latest snapshot: —</span> · <a href="sorcshortages-methods.html" target="_top">Methods</a> · <a href="sorcshortages.html#cite" target="_top">How to cite</a></footer>
 </main>
 <script>
 let DATA = window.SORC_DATA || null, charts = [], tablePage = 0, selectedRecordKey = null;

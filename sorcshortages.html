@@ -286,28 +286,11 @@
     @media (max-width: 900px) { .map-embed { height: 700px; } }
     @media (max-width: 600px) { .map-embed { height: 1650px; } }
 
-    /* Supporting content */
-    .tool-content {
-      max-width: 860px;
-    }
-
-    .tool-content-section {
-      padding: 1.75rem 0;
+    .divider {
+      border: none;
       border-top: 1px solid var(--rule);
+      margin-bottom: 2.5rem;
     }
-
-    .tool-content-section h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600; font-size: 1.2rem;
-      color: var(--navy); margin-bottom: 0.9rem;
-    }
-
-    .tool-content-section p {
-      font-size: 0.875rem; color: var(--mid);
-      line-height: 1.8; margin-bottom: 0.75rem;
-    }
-
-    .tool-content-section p:last-child { margin-bottom: 0; }
 
     .inline-link {
       color: var(--blue); text-decoration: none;
@@ -347,7 +330,7 @@
     .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
     .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
     .footer-right a { color:#425878 !important; }
-    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    [id="versions"] { scroll-margin-top:72px; }
     a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
     @media (max-width:768px) {
       .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
@@ -424,10 +407,12 @@
     <p class="page-intro">Search by drug name, ingredient, company or drug identification number (DIN). Each result is one report from <a href="https://healthproductshortages.ca/" class="inline-link">Health Product Shortages Canada</a>.</p>
     <p class="notice"><strong>For research only.</strong> Some reports describe shortages that were anticipated or avoided. Reports cannot tell you what a pharmacy has in stock or how patients were affected. SORC is independent of Health Canada and Health Product Shortages Canada.</p>
     <details class="reading">
-      <summary>Which shortages count as active?</summary>
-      <p>We count a shortage as active when the source lists it as an actual shortage and the reported dates include the date shown in the tool. For ongoing shortages, we count days only through the last observation. An estimated end date cannot confirm that a shortage ended.</p>
+      <summary>How to read the reports</summary>
+      <p><strong>Active shortages.</strong> We count a shortage as active when the source lists it as an actual shortage and the reported dates include the date shown in the tool.</p>
+      <p><strong>Duration.</strong> For ongoing shortages, we count days only through the last observation. An estimated end date cannot confirm that a shortage ended.</p>
+      <p><strong>Search.</strong> Filters apply to the report table. The charts and downloads cover the full dataset.</p>
     </details>
-    <div class="tool-links"><a href="#cite">Methods and citation</a><a href="shortages-data-guide.txt">Data guide</a></div>
+    <div class="tool-links"><a href="sorcshortages-methods.html">Methods and limitations</a><a href="#cite">How to cite</a></div>
   </div>
 
   <div class="section">
@@ -462,38 +447,26 @@
       </div>
     </details>
 
-    <div class="tool-content" id="cite">
-      <div class="tool-content-section">
-        <div class="subsection-label">Citation</div>
-        <div class="subsection-title">How to Cite</div>
-        <div style="padding: 1.25rem 1.5rem; border: 1px solid var(--rule); background: white; margin-bottom: 1rem;">
-          <div style="font-size: 0.68rem; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.6rem;">Visualization Tool</div>
-          <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">Tung A. SORCShortages: A view of Canadian drug shortage and discontinuation reports [Internet]. Version 1.1. Edmonton: Systematic Outcomes Research Collaborative; 2026 Nov 16 [cited YYYY Mon DD]. Available from: https://sorc.ca/sorcshortages.html</p>
-        </div>
-        <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">Source: <a href="https://healthproductshortages.ca/" class="inline-link" target="_blank" rel="noopener">Health Product Shortages Canada</a>, Ottawa: Health Canada.</p>
-      </div>
+    <hr class="divider">
+    <div class="subsection-label" id="cite" style="scroll-margin-top:70px">Citation</div>
+    <div class="subsection-title">How to Cite</div>
 
-      <div class="tool-content-section">
-        <div class="subsection-label">Methodology</div>
-        <div class="subsection-title">How we count reports and days</div>
-
-        <p><strong>Reports.</strong> Each report counts once. We use the report type and Tier 3 designation from Health Product Shortages Canada. We count shortages and discontinuations separately.</p>
-        <p><strong>Dates.</strong> We use the actual start date if available and the anticipated date otherwise. We count a shortage as active only if the source lists it as actual and its dates cover the day shown in the tool. An anticipated shortage stays in that category until the source changes its status.</p>
-        <p><strong>Duration.</strong> We count days for resolved and actual shortages with usable dates. For an ongoing shortage, we stop at the last observation. An estimated end date does not confirm that a shortage ended. We exclude future starts, anticipated and avoided shortages, and discontinuations from duration estimates.</p>
-        <p>The median and chart include both ongoing and completed shortages. They cannot predict how long a shortage will last.</p>
-        <p><strong>Monthly charts.</strong> The charts begin in March 2017, when mandatory reporting began. You can still search earlier reports. The charts show when reported periods began and which months they overlapped, including periods that began before March 2017. They include anticipated and avoided shortages. Each period stops at the last observation.</p>
-        <p><strong>Data quality.</strong> We keep the original dates. We flag invalid dates, end dates before start dates and actual end dates after the last observation. A shortage avoided before its anticipated start is an exception. Missing optional fields remain blank.</p>
-        <p><strong>Updates.</strong> We update the data monthly. The date above the reports identifies the source records used for that edition.</p>
-        <p><strong>Research downloads.</strong> Download <a href="data/records.csv" class="inline-link" download>CSV records</a>, the <a href="data/consolidated.json" class="inline-link" download>full JSON</a>, the <a href="data/source-audit.json" class="inline-link">source audit</a> or the <a href="shortages-data-guide.txt" class="inline-link">data guide</a>. The dashboard also links to its original compressed snapshot. We have retained source files since version 1.1. They may miss revisions between updates. The data guide explains how to identify the file used for an analysis.</p>
-        <p>For media or research inquiries, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; max-width: 760px;">
+      <div style="padding: 1.25rem 1.5rem; border: 1px solid var(--rule); background: white;">
+        <div style="font-size: 0.68rem; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.6rem;">Visualization Tool</div>
+        <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">Tung A. SORCShortages: A view of Canadian drug shortage and discontinuation reports [Internet]. Version 1.1. Edmonton: Systematic Outcomes Research Collaborative; 2026 Nov 16 [cited YYYY Mon DD]. Available from: https://sorc.ca/sorcshortages.html</p>
       </div>
     </div>
+
+    <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">Source: <a href="https://healthproductshortages.ca/" class="inline-link" target="_blank" rel="noopener">Health Product Shortages Canada</a>, Ottawa: Health Canada.</p>
+
+    <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8; margin-top: 0.75rem;">For media or research inquiries, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
   </div>
 
   <footer>
     <div class="footer-left">© 2026 Systematic Outcomes Research Collaborative</div>
     <div class="footer-right">
-      <a href="standards.html" style="color: var(--muted); text-decoration: none; margin-right: 1.5rem;">Standards</a>sorc.ca · Evidence, systematically.
+      <a href="sorcshortages-methods.html" style="color: var(--muted); text-decoration: none; margin-right: 1.5rem;">Methods</a><a href="standards.html" style="color: var(--muted); text-decoration: none; margin-right: 1.5rem;">Standards</a>sorc.ca · Evidence, systematically.
     </div>
   </footer>
 
