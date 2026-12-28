@@ -187,19 +187,14 @@
       background:transparent;
       border:0;
       color:var(--mid);
-      font:400 .9rem/1.3 'Lato', sans-serif;
+      font:400 .84rem/1.3 'Lato', sans-serif;
     }
     .work-filters button:focus-visible { outline:2px solid #246598; outline-offset:3px; }
-    #group-filter { gap:0 1.6rem; border-bottom:1px solid var(--rule); margin-bottom:.9rem; }
-    #group-filter button { padding:9px 2px; border-bottom:2px solid transparent; }
-    #group-filter button:hover { color:#1d598d; border-color:#8aa9ca; }
-    #group-filter button[aria-pressed="true"] { color:var(--navy); border-color:var(--navy); }
     #work-filter { gap:8px; }
     #work-filter button {
       padding:7px 14px;
       border:1px solid #bbc9dc;
       border-radius:2px;
-      font-size:.84rem;
     }
     #work-filter button:hover { border-color:var(--navy); }
     #work-filter button[aria-pressed="true"] {
@@ -207,12 +202,9 @@
       background:var(--navy);
       border-color:var(--navy);
     }
-    .work-note { margin:12px 0 20px; color:#455a75; font-size:.9rem; line-height:1.5; }
     .pub-item[hidden] { display:none; }
     .pub-list { border-top:1px solid var(--rule); }
     @media (max-width:540px) {
-      #group-filter { gap:0 .6rem; justify-content:space-between; }
-      #group-filter button { min-height:44px; font-size:.86rem; }
       #work-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
       #work-filter button { min-height:42px; padding:6px 4px; }
     }
@@ -262,12 +254,6 @@
     .badge-sorc {
       background: var(--navy);
       color: white;
-    }
-
-    .badge-member {
-      background: transparent;
-      border: 1px solid var(--navy);
-      color: var(--navy);
     }
 
     .badge-soo {
@@ -601,11 +587,6 @@
   <div class="section">
     <h2 class="section-label">Research</h2>
     <div class="work-filters" hidden>
-      <div id="group-filter" role="group" aria-label="Research group">
-        <button type="button" value="sorc" aria-pressed="true" aria-controls="pub-list">SORC</button>
-        <button type="button" value="member" aria-pressed="false" aria-controls="pub-list">Members’ other work</button>
-        <button type="button" value="all" aria-pressed="false" aria-controls="pub-list">All groups</button>
-      </div>
       <div id="work-filter" role="group" aria-label="Type of work">
         <button type="button" value="all" aria-pressed="true" aria-controls="pub-list">All work</button>
         <button type="button" value="published" aria-pressed="false" aria-controls="pub-list">Published &amp; presented</button>
@@ -614,7 +595,6 @@
       </div>
     </div>
     <p class="visually-hidden" role="status" id="work-count"></p>
-    <p id="no-results" class="work-note" hidden>No matches. Try another group or category.</p>
     <div class="pub-list" id="pub-list">
 
       <!-- ── SORC Completed ──────────────────────────────────────── -->
@@ -820,126 +800,6 @@
         <div class="pub-year">2026</div>
       </div>
 
-      <!-- Member Works: Published -->
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1213/ANE.0000000000007965" target="_blank" rel="noopener">
-              Latent Threats Identified During In Situ Simulated Local Anesthetic Systemic Toxicity Crises in the Operating Room: Implications for System Safety
-            </a>
-          </div>
-          <div class="pub-authors">Armstrong BA, <strong>Tung A</strong>, Gronas R, Bloom I, Branton S, Nayee H, Fan M, Rock R, Wuyungerile W, Hemani T, Trbovich PL.</div>
-          <div class="pub-journal">Original Study. Anesthesia &amp; Analgesia. 2026 Feb 16.</div>
-        </div>
-        <div class="pub-year">2026</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.5817/OEJV2025-0267" target="_blank" rel="noopener">
-              Multi-Timescale Period Refinement of Four Luminous Blue Variables
-            </a>
-          </div>
-          <div class="pub-authors"><strong>Tung A</strong>.</div>
-          <div class="pub-journal">Research Article. Open European Journal on Variable Stars. 2025 Oct 22; 267.</div>
-        </div>
-        <div class="pub-year">2025</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1097/AS9.0000000000000558" target="_blank" rel="noopener">
-              Maximizing Surgical Success by Aligning Interventions to Outcomes: A Systematic Review
-            </a>
-          </div>
-          <div class="pub-authors">Armstrong BA, <strong>Tung A</strong>, Lo L, Abssy SS, Zulfiqar M, van Oost J, Wong J, Janevski J, Martyniuk J, Trbovich P.</div>
-          <div class="pub-journal">Systematic Review. Annals of Surgery Open. 2025 Mar 7; 6(1).<br>PROSPERO: CRD42023355257.</div>
-        </div>
-        <div class="pub-year">2025</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1017/cjn.2025.39" target="_blank" rel="noopener">
-              The Prevalence and Long-Term Outcomes of Headaches After Aneurysmal Subarachnoid Hemorrhage: A Systematic Review
-            </a>
-          </div>
-          <div class="pub-authors">Jung Y, Vasconcellos de Oliveira Souza N, Kishibe T, Ger Akarsu F, Wong E, Pontes Almeida EPR, <strong>Tung A</strong>, Kesserwan M, Ignacio KH, Cootauco Sy MC, Dimal N, Narvacan K, Li J, Lanuza PDT, Li JS, Tan Omar A, Mendes Pereira V, Spears J, Marotta TR, Zafar A, Vyas MV, Saposnik G, Bengzon Diestro JD.</div>
-          <div class="pub-journal">Systematic Review. Canadian Journal of Neurological Sciences. 2025 Mar 3.<br>PROSPERO: CRD42024509657.</div>
-        </div>
-        <div class="pub-year">2025</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1177/2327857923121031" target="_blank" rel="noopener">
-              Amplifiers and Dampeners of Patient Safety Risk in the Operating Room: Interim Analysis of Surgical Video Recorded with the Operating Room Black Box
-            </a>
-          </div>
-          <div class="pub-authors"><strong>Tung A</strong>, Fan M, Pinkney S, Armstrong BA, Catchpole K, Trbovich PL.</div>
-          <div class="pub-journal">Original Study. Proceedings of the International Symposium on Human Factors and Ergonomics in Health Care. 2023 Jun 7; 12(1).</div>
-        </div>
-        <div class="pub-year">2023</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1093/bjs/znad004" target="_blank" rel="noopener">
-              Cognitive Biases in Surgery: Systematic Review
-            </a>
-          </div>
-          <div class="pub-authors">Armstrong BA, Dutescu IA, <strong>Tung A</strong>, Carter DN, Trbovich PL, Wong S et al.</div>
-          <div class="pub-journal">Systematic Review. British Journal of Surgery. 2023 Feb 8; 110(6).<br>PROSPERO: CRD42021237937.</div>
-        </div>
-        <div class="pub-year">2023</div>
-      </div>
-
-      <div class="pub-item" data-affil="member" data-status="published">
-        <div>
-          <div class="pub-meta">
-            <span class="badge badge-member">Member publication</span>
-            <span class="badge badge-published">Published</span>
-          </div>
-          <div class="pub-title">
-            <a href="https://doi.org/10.1007/s00464-022-09799-2" target="_blank" rel="noopener">
-              Electroencephalography Can Provide Advance Warning of Technical Errors During Laparoscopic Surgery
-            </a>
-          </div>
-          <div class="pub-authors">Armstrong BA, Nemrodov D, <strong>Tung A</strong>, Graham SJ, Grantcharov T.</div>
-          <div class="pub-journal">Original Study. Surgical Endoscopy. 2022 Dec 7; 37.</div>
-        </div>
-        <div class="pub-year">2022</div>
-      </div>
-
     </div>
   </div>
 
@@ -952,22 +812,17 @@
     const filters = document.querySelector('.work-filters');
     const items = document.querySelectorAll('.pub-item');
     function showWork() {
-      const group = filters.querySelector('#group-filter [aria-pressed="true"]').value;
       const category = filters.querySelector('#work-filter [aria-pressed="true"]').value;
       let count = 0;
       items.forEach(item => {
         const status = item.dataset.status;
         const type = status === 'tool' ? 'tool'
           : ['submitted','inprogress'].includes(status) ? 'ongoing' : 'published';
-        const show = (group === 'all' || group === item.dataset.affil)
-          && (category === 'all' || category === type);
+        const show = category === 'all' || category === type;
         item.hidden = !show;
         if (show) count++;
       });
-      document.getElementById('no-results').hidden = count > 0;
-      document.getElementById('work-count').textContent = count
-        ? count + (count === 1 ? ' result' : ' results')
-        : 'No matches. Try another group or category.';
+      document.getElementById('work-count').textContent = count + (count === 1 ? ' result' : ' results');
     }
     filters.addEventListener('click', event => {
       const choice = event.target.closest('button');
