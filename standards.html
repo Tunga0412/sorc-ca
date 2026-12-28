@@ -308,11 +308,11 @@
   <nav>
     <a href="index.html" class="nav-logo">SORC</a>
     <ul class="nav-links">
-      <li><a href="index.html">Research</a></li>
+      <li><a href="index.html">Home</a></li>
       <li class="has-dropdown">
-        <a href="projects.html" class="dropdown-toggle">Projects</a>
-        <ul class="dropdown-menu">
-          <li><a href="projects.html">Projects</a></li>
+        <a href="projects.html" aria-controls="research-menu" class="dropdown-toggle">Research</a>
+        <ul id="research-menu" class="dropdown-menu">
+          <li><a href="projects.html">Studies and abstracts</a></li>
           <li><a href="sorctracks.html">SORCTracks</a></li>
           <li><a href="sorcshortages.html">SORCShortages</a></li>
           <li><a href="jip.html">Junior Investigator Program</a></li>
@@ -382,25 +382,46 @@
 
   <footer>
     <div class="footer-left">© 2026 Systematic Outcomes Research Collaborative</div>
-    <div class="footer-right">sorc.ca · Evidence, systematically.</div>
+    
   </footer>
 
 
 <script>
-// Mobile-friendly dropdown: tap to toggle
-document.querySelectorAll('.has-dropdown > .dropdown-toggle').forEach(toggle => {
-  toggle.addEventListener('click', e => {
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      e.preventDefault();
-      toggle.parentElement.classList.toggle('open');
-    }
-  });
-});
-document.addEventListener('click', e => {
-  if (!e.target.closest('.has-dropdown')) {
-    document.querySelectorAll('.has-dropdown.open').forEach(el => el.classList.remove('open'));
-  }
-});
+    (() => {
+      const trigger = document.querySelector('.has-dropdown > .dropdown-toggle');
+      const container = trigger.parentElement;
+      const narrow = window.matchMedia('(max-width: 768px)');
+      const update = open => {
+        container.classList.toggle('open', open);
+        if (narrow.matches) trigger.setAttribute('aria-expanded', String(open));
+        else trigger.removeAttribute('aria-expanded');
+      };
+      update(false);
+      narrow.addEventListener('change', () => update(false));
+      trigger.addEventListener('click', e => {
+        if (narrow.matches) {
+          e.preventDefault();
+          update(!container.classList.contains('open'));
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!container.contains(e.target)) update(false);
+      });
+      document.addEventListener('focusin', e => {
+        if (!container.contains(e.target)) update(false);
+      });
+      container.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          update(false);
+          trigger.focus();
+          container.classList.add('dismissed');
+        }
+      });
+      const reset = () => container.classList.remove('dismissed');
+      container.addEventListener('pointerenter', reset);
+      container.addEventListener('pointerdown', reset);
+      trigger.addEventListener('focus', reset);
+    })();
 </script>
 </body>
 </html>

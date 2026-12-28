@@ -46,8 +46,11 @@
   color: var(--navy);
 }
 .hero-sub, .page-intro, .paths a, .member-bio, .abstract-text, .method-body,
-.block-body, .block-body li, .page-header .notice, .reading, .reading p,
-.reading summary, .history summary, .page-header .tool-links, .jump, .citation-copy {
+.block-body, .block-body li, .page-header .notice, .reading, .reading p, .citation-copy {
+  font: 300 var(--type-body)/1.65 var(--type-sans);
+  letter-spacing: normal;
+}
+.reading summary, .history summary, .page-header .tool-links, .jump {
   font: 400 var(--type-body)/1.65 var(--type-sans);
   letter-spacing: normal;
 }
@@ -181,3 +184,55 @@ header .view-control select { width: 12rem; min-width: 0; min-height: 2rem; }
   header .control-pair .view-control { width: 100%; justify-content: space-between; }
   header .view-control select { width: min(12rem, 65%); }
 }
+
+/* Study index, registration links and cross-references */
+.study-heading {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .85rem;
+}
+.study-heading .section-label { margin: 0; }
+.study-heading a, .registry {
+  font-weight: 400;
+  color: #1d598d;
+  text-underline-offset: .18em;
+}
+.study-heading a { font-size: var(--type-small); }
+.pub-item { padding: 1rem 0; }
+.pub-meta { margin-bottom: .3rem; }
+.pub-year { font: 400 var(--type-small)/1.5 var(--type-sans); color: var(--type-detail); }
+.study-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.study-links li { border-bottom: 1px solid var(--rule); scroll-margin-top: 72px; }
+.study-links a {
+  display: block;
+  color: var(--navy);
+  padding: .9rem 0;
+  font: 600 var(--type-heading)/1.35 var(--type-serif);
+  text-decoration: none;
+}
+.study-links a:hover, .study-links a:focus-visible, .study-links li:target a {
+  color: #1d598d;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.project-card:target .project-title { color: #1d598d; }
+.registry { overflow-wrap: anywhere; }
+.nav-links .dropdown-menu { max-width: calc(100vw - 1rem); }
+@media (max-width: 520px) {
+  .nav-links .dropdown-menu { left: auto; right: -3.8rem; transform: none; }
+  .nav-links .dropdown-menu a { padding: .72rem 1rem; }
+}
+@media (max-width: 768px) {
+  .has-dropdown .dropdown-toggle[aria-expanded="false"] + .dropdown-menu { display: none; }
+  .has-dropdown.open .dropdown-menu { display: block; }
+}
+.has-dropdown.dismissed .dropdown-menu { display: none; }
+.has-dropdown:focus-within:not(.dismissed) .dropdown-toggle:not([aria-expanded]) + .dropdown-menu { display: block; }
