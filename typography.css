@@ -45,7 +45,8 @@
   font: 400 var(--type-small)/1.5 var(--type-sans);
   color: var(--navy);
 }
-.hero-sub, .page-intro, .paths a, .abstract-text, .member-bio {
+.hero-sub, .page-intro, .paths a, .abstract-text, .member-bio,
+.page-header .notice, .citation-copy {
   font: 300 .95rem/1.85 var(--type-sans);
   color: var(--mid);
   letter-spacing: normal;
@@ -62,8 +63,8 @@ footer .footer-right { row-gap: .875rem; }
   nav .nav-links { gap: 1rem; }
 }
 .method-body,
-.block-body, .block-body li, .page-header .notice, .reading, .reading p,
-.reading summary, .history summary, .page-header .tool-links, .jump, .citation-copy {
+.block-body, .block-body li, .reading, .reading p,
+.reading summary, .history summary, .page-header .tool-links, .jump {
   font: 400 var(--type-body)/1.65 var(--type-sans);
   letter-spacing: normal;
 }
