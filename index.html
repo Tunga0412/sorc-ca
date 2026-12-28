@@ -209,7 +209,7 @@
       #work-filter button { min-height:42px; padding:6px 4px; }
     }
 
-    /* ── Study list ────────────────────────────────────────── */
+    /* ── Publication list ────────────────────────────────────────── */
     .pub-list {
       display: flex;
       flex-direction: column;
@@ -288,6 +288,24 @@
     .pub-title a:hover {
       border-bottom-color: var(--blue);
       color: var(--blue);
+    }
+
+    .pub-authors {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      line-height: 1.5;
+    }
+
+    .pub-authors strong {
+      color: var(--mid);
+      font-weight: 400;
+    }
+
+    .pub-journal {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
     }
 
     .pub-year {
@@ -515,11 +533,11 @@
   <nav>
     <a href="index.html" class="nav-logo">SORC</a>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="index.html" class="active">Research</a></li>
       <li class="has-dropdown">
-        <a href="projects.html" aria-controls="research-menu" class="dropdown-toggle">Research</a>
-        <ul id="research-menu" class="dropdown-menu">
-          <li><a href="projects.html">Studies and abstracts</a></li>
+        <a href="projects.html" class="dropdown-toggle">Projects</a>
+        <ul class="dropdown-menu">
+          <li><a href="projects.html">Projects</a></li>
           <li><a href="sorctracks.html">SORCTracks</a></li>
           <li><a href="sorcshortages.html">SORCShortages</a></li>
           <li><a href="jip.html">Junior Investigator Program</a></li>
@@ -566,32 +584,68 @@
     <p class="hero-contact">Contact us at <a href="mailto:info@sorc.ca">info@sorc.ca</a></p>
   </div>
 
-  <!-- Studies -->
+  <!-- Publications -->
   <div class="section">
-    <div class="study-heading">
-      <h2 class="section-label">Studies</h2>
-      <a href="projects.html">All research and abstracts <span aria-hidden="true">→</span></a>
-    </div>
+    <h2 class="section-label">Research</h2>
     <div class="work-filters" hidden>
-      <div id="work-filter" role="group" aria-label="Study status">
-        <button type="button" value="published" aria-pressed="true" aria-controls="pub-list">Published &amp; presented</button>
+      <div id="work-filter" role="group" aria-label="Type of work">
+        <button type="button" value="all" aria-pressed="true" aria-controls="pub-list">All work</button>
+        <button type="button" value="published" aria-pressed="false" aria-controls="pub-list">Published &amp; presented</button>
         <button type="button" value="ongoing" aria-pressed="false" aria-controls="pub-list">Ongoing studies</button>
-
+        <button type="button" value="tool" aria-pressed="false" aria-controls="pub-list">Tools</button>
       </div>
     </div>
     <p class="visually-hidden" role="status" id="work-count"></p>
     <div class="pub-list" id="pub-list">
 
+      <!-- ── SORC Completed ──────────────────────────────────────── -->
+      <div class="pub-item" data-affil="sorc" data-status="tool">
+        <div>
+          <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
+            <span class="badge badge-tool">Interactive tool</span>
+          </div>
+          <div class="pub-title">
+            <a href="sorctracks.html">
+              SORCTracks: A Visualization of Temporary Health Service Disruptions Across Alberta
+            </a>
+          </div>
+          <div class="pub-authors"><strong>Tung A</strong>.</div>
+          <div class="pub-journal">Visualization Tool. Systematic Outcomes Research Collaborative. Version 1.5. 2026 Oct 14.</div>
+        </div>
+        <div class="pub-year">2026</div>
+      </div>
+
+      <div class="pub-item" data-affil="sorc" data-status="tool">
+        <div>
+          <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
+            <span class="badge badge-tool">Interactive tool</span>
+          </div>
+          <div class="pub-title">
+            <a href="sorcshortages.html">
+              SORCShortages: A View of Canadian Drug Shortage and Discontinuation Reports
+            </a>
+          </div>
+          <div class="pub-authors"><strong>Tung A</strong>.</div>
+          <div class="pub-journal">Visualization Tool. Systematic Outcomes Research Collaborative. Version 1.1. 2026 Nov 16.</div>
+        </div>
+        <div class="pub-year">2026</div>
+      </div>
+
       <div class="pub-item" data-affil="sorc" data-status="published">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
-            <a href="projects.html#debiasing-review">
+            <a href="https://doi.org/10.33137/utmj.v100i1.38937" target="_blank" rel="noopener">
               Debiasing and Educational Interventions in Medical Diagnosis: A Systematic Review
             </a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Melchiorre M</strong>.</div>
+          <div class="pub-journal">Systematic Review. University of Toronto Medical Journal. 2023 Feb 28; 100(1).<br>PROSPERO: CRD42022331128.</div>
         </div>
         <div class="pub-year">2023</div>
       </div>
@@ -599,6 +653,7 @@
       <div class="pub-item" data-affil="sorc" data-status="presented">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-presented">Presented</span>
           </div>
           <div class="pub-title">
@@ -606,6 +661,8 @@
               Geographic Context of Publicly Posted Complete Obstetric Service Unavailability in Alberta: A Retrospective Archive-Based Analysis
             </a>
           </div>
+          <div class="pub-authors"><strong>Nurmambetova E</strong>, <strong>Tung A</strong>, <strong>Zhang M</strong>.</div>
+          <div class="pub-journal">Original Study. Poster Presentation. Presented at the Federation of Medical Women of Canada Annual Meeting, 2026.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -613,6 +670,7 @@
       <div class="pub-item" data-affil="sorc" data-status="presented">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-presented">Presented</span>
           </div>
           <div class="pub-title">
@@ -620,6 +678,8 @@
               Prevention Messaging for Micromobility Lithium-Ion Battery Fires: A Comparison of Clinical and Grey Literature
             </a>
           </div>
+          <div class="pub-authors"><strong>Nurmambetova E</strong>, <strong>Tung A</strong>, <strong>Wolfman D</strong>, Wong JN, Rosenfield D, Rowe BH.</div>
+          <div class="pub-journal">Original Study. Presented at the 11th Annual Canadian Burn Conference, 2026.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -627,6 +687,7 @@
       <div class="pub-item" data-affil="sorc" data-status="presented">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-presented">Presented</span>
           </div>
           <div class="pub-title">
@@ -634,6 +695,8 @@
               Immersive Virtual Reality for Technical Surgical Skills Training: A Review of Evidence Maturity and Effectiveness
             </a>
           </div>
+          <div class="pub-authors"><strong>Zhu H</strong>, <strong>Nurmambetova E</strong>, <strong>Tung A</strong>, Zheng B, Armour A.</div>
+          <div class="pub-journal">Evidence Review. Poster Presentation. Presented at the Canadian Conference for the Advancement of Surgical Education (C-CASE), 2026.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -641,11 +704,14 @@
       <div class="pub-item" data-affil="sorc" data-status="submitted">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-submitted">Submitted</span>
           </div>
           <div class="pub-title">
             <a href="projects.html#rrmc-service-disruptions">Hospital Service Disruptions in Alberta, 2021–2026: Trends Across Clinical Services</a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Zhang M</strong>, Cross E, Beamish L.</div>
+          <div class="pub-journal">Original Study. Oral Presentation (Short Snapper). Submitted in 2026 to the 34th Annual Rural and Remote Medicine Conference, 2027.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -654,6 +720,7 @@
       <div class="pub-item" data-affil="sorc" data-status="submitted">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-submitted">Submitted</span>
           </div>
           <div class="pub-title">
@@ -661,6 +728,8 @@
               Thrombotic Microangiopathy Following Systemic Adeno-Associated Virus Gene Therapy: A Patient-Level Systematic Review
             </a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Wolfman D</strong>, <strong>Acharya S</strong>, Villarreal Andrade D, <strong>Melchiorre M</strong>, Kolski H, Sun HL.</div>
+          <div class="pub-journal">Systematic Review. Submitted to European Journal of Haematology. 2026.<br>PROSPERO: CRD420251150401.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -668,6 +737,7 @@
       <div class="pub-item" data-affil="sorc" data-status="inprogress">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-inprogress">In Preparation</span>
           </div>
           <div class="pub-title">
@@ -675,6 +745,8 @@
               Burn and Inhalation Injuries Associated with Electric Mobility Device Batteries: A Systematic Review
             </a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Thornton J</strong>, <strong>Melchiorre M</strong>, <strong>Wolfman D</strong>, Wong JN, Rosenfield D, Rowe BH.</div>
+          <div class="pub-journal">Systematic Review. 2026.<br>PROSPERO: CRD420261341238.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -682,13 +754,16 @@
       <div class="pub-item" data-affil="sorc" data-status="inprogress">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-inprogress">In Preparation</span>
           </div>
           <div class="pub-title">
-            <a href="projects.html#ed-disruptions">
+            <a href="sorctracks.html#ed-disruptions">
               Temporary Emergency Department Service Disruptions in Alberta from 2021 to 2026
             </a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Zhang M</strong>, <strong>Nguyen V</strong>, Cross E, Beamish L.</div>
+          <div class="pub-journal">Original Study.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -696,13 +771,16 @@
       <div class="pub-item" data-affil="sorc" data-status="inprogress">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-inprogress">In Preparation</span>
           </div>
           <div class="pub-title">
-            <a href="projects.html#rural-maternity">
+            <a href="sorctracks.html#rural-maternity">
               Maternity Service Disruptions at Alberta Facilities: A Retrospective Archive-Based Study of Public Postings
             </a>
           </div>
+          <div class="pub-authors"><strong>Tung A</strong>, <strong>Zhang M</strong>, <strong>Nurmambetova E</strong>, Kornelsen J.</div>
+          <div class="pub-journal">Original Study.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -710,6 +788,7 @@
       <div class="pub-item" data-affil="sorc" data-status="inprogress">
         <div>
           <div class="pub-meta">
+            <span class="badge badge-sorc">SORC</span>
             <span class="badge badge-inprogress">In Preparation</span>
           </div>
           <div class="pub-title">
@@ -717,6 +796,7 @@
               Maintaining Acute Care Access During Wildfire-Related Hospital Disruptions: A Systematic Review
             </a>
           </div>
+          <div class="pub-journal">Systematic Review.<br>PROSPERO: CRD420261386177.</div>
         </div>
         <div class="pub-year">2026</div>
       </div>
@@ -726,7 +806,7 @@
 
   <footer>
     <div class="footer-left">© 2026 Systematic Outcomes Research Collaborative</div>
-    <div class="footer-right"><a href="standards.html" style="color: var(--muted); text-decoration: none; margin-right: 0;">Standards</a></div>
+    <div class="footer-right"><a href="standards.html" style="color: var(--muted); text-decoration: none; margin-right: 1.5rem;">Standards</a>sorc.ca · Evidence, systematically.</div>
   </footer>
 
   <script>
@@ -737,8 +817,9 @@
       let count = 0;
       items.forEach(item => {
         const status = item.dataset.status;
-        const type = ['submitted','inprogress'].includes(status) ? 'ongoing' : 'published';
-        const show = category === type;
+        const type = status === 'tool' ? 'tool'
+          : ['submitted','inprogress'].includes(status) ? 'ongoing' : 'published';
+        const show = category === 'all' || category === type;
         item.hidden = !show;
         if (show) count++;
       });
@@ -758,41 +839,19 @@
 
 
 <script>
-    (() => {
-      const trigger = document.querySelector('.has-dropdown > .dropdown-toggle');
-      const container = trigger.parentElement;
-      const narrow = window.matchMedia('(max-width: 768px)');
-      const update = open => {
-        container.classList.toggle('open', open);
-        if (narrow.matches) trigger.setAttribute('aria-expanded', String(open));
-        else trigger.removeAttribute('aria-expanded');
-      };
-      update(false);
-      narrow.addEventListener('change', () => update(false));
-      trigger.addEventListener('click', e => {
-        if (narrow.matches) {
-          e.preventDefault();
-          update(!container.classList.contains('open'));
-        }
-      });
-      document.addEventListener('click', e => {
-        if (!container.contains(e.target)) update(false);
-      });
-      document.addEventListener('focusin', e => {
-        if (!container.contains(e.target)) update(false);
-      });
-      container.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          update(false);
-          trigger.focus();
-          container.classList.add('dismissed');
-        }
-      });
-      const reset = () => container.classList.remove('dismissed');
-      container.addEventListener('pointerenter', reset);
-      container.addEventListener('pointerdown', reset);
-      trigger.addEventListener('focus', reset);
-    })();
+document.querySelectorAll('.has-dropdown > .dropdown-toggle').forEach(toggle => {
+  toggle.addEventListener('click', e => {
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      e.preventDefault();
+      toggle.parentElement.classList.toggle('open');
+    }
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.has-dropdown')) {
+    document.querySelectorAll('.has-dropdown.open').forEach(el => el.classList.remove('open'));
+  }
+});
 </script>
 </body>
 </html>
