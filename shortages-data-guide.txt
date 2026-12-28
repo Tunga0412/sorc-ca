@@ -11,10 +11,10 @@ data/source-audit.json records the full source comparison and census changes fro
 The dashboard's Original source link identifies the exact retained source input at data/snapshots/<date>-<hash>.json.gz. The full SHA-256 of its decompressed bytes is in provenance.raw_snapshot_sha256. Keep this file and the calculation version/code revision with your analysis.
 
 Updates
-A new source capture is scheduled each month. Catch-up checks run twice daily and skip collection once that month has an accepted snapshot. Manual runs and changes to the publisher can request another capture. The displayed data date identifies the published snapshot; it is not advanced unless source collection and validation succeed. The deployment check also verifies that the public JSON matches the accepted artifact.
+We update the data monthly. The date on the dashboard identifies the source snapshot used for the published figures. Cite that date and your download date.
 
 Snapshot meaning
-The snapshot date uses America/Edmonton. UTC capture_started_at and capture_completed_at delimit the collection period. The public source can be revised during that period. A capture is not an atomic midnight census. Original snapshots are retained from version 1.1 onward. A record's history array describes retained observations used in that build. It is not the official source's complete revision history. Official report/history links can expose later corrections, including retroactive actual start dates. Use the source version appropriate to the analysis cutoff.
+The snapshot date uses America/Edmonton. UTC capture_started_at and capture_completed_at delimit the collection period. Reports are collected over a period of time, so the snapshot may include revisions made during collection. Original snapshots are retained from version 1.1 onward. A record's history array describes retained observations used in that build. It is not the official source's complete revision history. Official report/history links can expose later corrections, including retroactive actual start dates. Use the source version appropriate to the analysis cutoff.
 
 Record fields
 report_id: original report identifier, stored as text.
@@ -40,7 +40,7 @@ end_date: source actual end for shortages or source actual discontinuation date.
 future_start: the selected start is after the record's last observation.
 end_after_snapshot: a reported end is after the last observation.
 date_order_issue: end before start, excluding avoided-before-start reports.
-avoided_before_start: an avoided report was closed before its anticipated start. This is a normal reporting lifecycle and is not silently converted into a shortage.
+avoided_before_start: an avoided report was closed before its anticipated start. These reports remain classified as avoided.
 date_plausibility_issue and invalid_date_fields: invalid calendar dates or dates outside the supported 1900 to 2100 range in original source date fields. Flags are research review aids, not independent source verification.
 
 Calculated measures
@@ -59,8 +59,7 @@ The duration histogram and median mix completed durations and elapsed censored o
 Summary metrics and charts always describe the full snapshot. Explorer filters affect table results only. Downloads contain the full dataset.
 
 Verification and reproducibility
-The source audit compares every source report identity, 40 source fields, calculated date/status rules, summary counts, all chart months and duration bins against the retained original input using a checker that does not import the production normalizer. Separate test cases, with expected results specified from original reports, check how source errors and later report changes are handled. This establishes transformation consistency with the captured source, not the real-world accuracy or completeness of mandatory reporting.
-Every publication retains original inputs and the producer code hashes. The publication gate rejects mismatched JSON/JavaScript/CSV, missing original snapshots, failed source audits and datasets built with older producer code.
+The source audit compares reports and their fields, date and status calculations, totals and chart values with the retained source file. Agreement with that file cannot establish whether all shortages were reported or whether each report is accurate. Keep the source file and its identifier with your analysis.
 
 Citation
 Tung A. SORCShortages: A view of Canadian drug shortage and discontinuation reports [Internet]. Version 1.1. Edmonton: Systematic Outcomes Research Collaborative; 2026 Nov 16 [cited YYYY Mon DD]. Available from https://sorc.ca/sorcshortages.html

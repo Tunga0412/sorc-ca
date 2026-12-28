@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Meet SORC researchers and learn about the collaborative's systematic reviews and public-data studies in medicine and health.">
+  <meta name="description" content="Meet the members of SORC and learn about their work in medicine, engineering, data analysis and research.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | SORC</title>
     <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -380,18 +380,39 @@
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
 
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
   </style>
   <link rel="canonical" href="https://sorc.ca/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="About SORC | Systematic Outcomes Research Collaborative">
-  <meta property="og:description" content="Meet SORC researchers and learn about the collaborative's systematic reviews and public-data studies in medicine and health.">
+  <meta property="og:description" content="Meet the members of SORC and learn about their work in medicine, engineering, data analysis and research.">
   <meta property="og:url" content="https://sorc.ca/about.html">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About | SORC">
-  <meta name="twitter:description" content="Meet SORC researchers and learn about the collaborative's systematic reviews and public-data studies in medicine and health.">
+  <meta name="twitter:description" content="Meet the members of SORC and learn about their work in medicine, engineering, data analysis and research.">
   <meta name="twitter:url" content="https://sorc.ca/about.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -416,17 +437,17 @@
   </nav>
 
   <div class="page-header">
-    <div class="section-label">About</div>
-    <h1 class="page-title">Who We Are</h1>
+    <div class="section-label">Our history</div>
+    <h1 class="page-title">About SORC</h1>
     <div class="hero-rule"></div>
-    <p class="page-intro">SORC is an independent research collaborative conducting systematic reviews of published research and original studies using public data. We study questions in medicine and health that have received limited research attention. Junior researchers contribute throughout each project, with advice from experienced researchers and clinicians where needed. Read our <a href="standards.html" style="color: var(--blue); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s;">authorship and collaboration standards</a>.</p>
+    <p class="page-intro">Our <a href="projects.html#debiasing-review">first systematic review</a> asked whether teaching clinicians to recognize cognitive bias could improve diagnostic accuracy. We also study questions we can answer with public records, such as how often Alberta hospitals report changes in service.</p>
+    <p class="page-intro" style="margin-top:1rem">Students work with researchers and clinicians on study design, analysis and writing. Read our <a href="standards.html">authorship and collaboration standards</a>.</p>
     <p class="page-contact">Contact us at <a href="mailto:info@sorc.ca">info@sorc.ca</a></p>
   </div>
 
   <div class="section">
 
     <!-- Members -->
-    <div class="team-label">Team</div>
     <div class="team-sublabel">Members</div>
 
     <div class="members-grid">
@@ -434,70 +455,70 @@
       <div class="member-card">
         <div class="member-initials">AT</div>
         <div class="member-name">Arthur Tung</div>
-        <div class="member-bio">Arthur is a Research Analyst at North York General Hospital and MD student at the University of Alberta, with six years of research experience in patient safety, human factors, and simulation. He founded SORC to pursue independent research. His work includes systematic reviews, original studies, and astronomical research under the Starry Overhead Observatory (SOO).</div>
+        <div class="member-bio">Arthur founded SORC to pursue independent research. He studies medicine at the University of Alberta and works as a research analyst at North York General Hospital. His research spans patient safety, human factors and simulation. He also studies astronomy through the Starry Overhead Observatory.</div>
         <div class="member-affil">University of Alberta · North York General Hospital</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">MM</div>
         <div class="member-name">Michael Melchiorre</div>
-        <div class="member-bio">Michael co-authored SORC's first systematic review on debiasing and educational interventions in medical diagnosis and continues to help with manuscripts and peer review. He is an educational clinician with a background in cognitive and learning science.</div>
+        <div class="member-bio">Michael co-authored SORC’s first systematic review on cognitive bias in medical diagnosis. He is an educational clinician with a background in cognitive and learning science and helps write and review manuscripts.</div>
         <div class="member-affil">University of Guelph</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">JT</div>
         <div class="member-name">Jack Thornton</div>
-        <div class="member-bio">Jack is an MASc student in Electrical and Computer Engineering at McMaster University, where he studies electric vehicles and energy systems. He contributes to SORC's systematic review of injuries associated with lithium-ion battery fires.</div>
+        <div class="member-bio">Jack studies electric vehicles and energy systems as an MASc student in Electrical and Computer Engineering at McMaster University. At SORC, he’s reviewing injuries associated with lithium-ion battery fires.</div>
         <div class="member-affil">McMaster University</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">DW</div>
         <div class="member-name">Daniel Wolfman</div>
-        <div class="member-bio">Dan is an MD student at the University of Alberta with three years of research experience focused on concussion and alcohol use disorders. His interests include acute care clinical research and medical education. He contributes to ongoing SORC projects through study selection and critical appraisal.</div>
+        <div class="member-bio">Dan’s research has focused on concussion and alcohol use disorders. A medical student interested in acute care and medical education, he screens and appraises studies for SORC.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">SA</div>
         <div class="member-name">Saurav Acharya</div>
-        <div class="member-bio">Saurav is an MD student at the University of Alberta with a background in financial technology. His interests include health technology, clinical research and medical education. He contributes to data collection and analysis for SORC projects.</div>
+        <div class="member-bio">Saurav collects and analyzes data for SORC. He has a background in financial technology and studies medicine at the University of Alberta. His interests include health technology, clinical research and medical education.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">VN</div>
         <div class="member-name">Vinh Nguyen</div>
-        <div class="member-bio">Vinh does data analysis and quality control for SORC projects. He is an MD student at the University of Alberta and previously worked in data visualization and analytics in the oil and gas sector. He is interested in the business aspects of medicine.</div>
+        <div class="member-bio">Vinh checks and analyzes data for SORC. Before medical school at the University of Alberta, he worked in data visualization and analytics in the oil and gas industry. He’s interested in the business side of medicine.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">EN</div>
         <div class="member-name">Elvira Nurmambetova</div>
-        <div class="member-bio">Elvira is an MD student at the University of Alberta with prior research experience in health informatics and surgery. She is interested in clinical research and evidence-based medicine. She contributes to ongoing SORC projects through quality assessment and critical appraisal.</div>
+        <div class="member-bio">Elvira is a medical student with research experience in health informatics and surgery. She assesses the quality of studies included in SORC reviews.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">AT</div>
         <div class="member-name">Alice Tung</div>
-        <div class="member-bio">Alice is a sociology student at the University of Toronto and Managing Editor of The Society, an academic journal in sociology and criminology. As a writer and editor, she contributes manuscript editing and writing support to SORC projects.</div>
+        <div class="member-bio">Alice writes and edits manuscripts with the research team. She studies sociology at the University of Toronto and is managing editor of The Society, a journal of sociology and criminology.</div>
         <div class="member-affil">University of Toronto</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">MZ</div>
         <div class="member-name">Mike Zhang</div>
-        <div class="member-bio">Mike is a University of Alberta medical student with research experience in relationship psychology and quality assurance in the Department of Psychiatry. His interests include rural medicine. He contributes to SORC through data quality assurance.</div>
+        <div class="member-bio">Mike is a medical student interested in rural medicine. He checks the quality of SORC’s data and has worked in relationship psychology and quality assurance in the Department of Psychiatry.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 
       <div class="member-card">
         <div class="member-initials">HZ</div>
         <div class="member-name">Harold Zhu</div>
-        <div class="member-bio">Harold is an MD student at the University of Alberta researching acute frostbite treatment and reconstructive outcomes using clinical registries. His background includes neuroscience, neuroimaging and stroke rehabilitation, with co-authored publications in brain genetics and structural network analysis. He contributes to SORC through peer review and manuscript development.</div>
+        <div class="member-bio">Alongside his medical studies, Harold uses clinical registries to study acute frostbite treatment and reconstructive outcomes. He helps write and review SORC manuscripts. His earlier work includes neuroscience, neuroimaging and stroke rehabilitation. He has co-authored papers on brain genetics and structural network analysis.</div>
         <div class="member-affil">University of Alberta</div>
       </div>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Data sources, definitions, and analytical methods for the SORCTracks Alberta health service disruption dataset, reconstructed from archived Alberta Health Services public postings.">
+  <meta name="description" content="How SORCTracks uses Alberta Health Services notices to calculate service-hours, account for overlaps and interpret gaps in the archive.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SORCTracks Methods | SORC</title>
   <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -334,18 +334,39 @@
       .dropdown-menu { min-width: 200px; padding: 0.25rem 0; }
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
   </style>
   <link rel="canonical" href="https://sorc.ca/methods.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="SORCTracks Methods | Alberta Health Service Disruption Dataset">
-  <meta property="og:description" content="Full methodology for the SORCTracks Alberta health service disruption dataset: data sources, definitions, interval reconstruction, and limitations.">
+  <meta property="og:description" content="How SORCTracks uses Alberta Health Services notices to calculate service-hours, account for overlaps and interpret gaps in the archive.">
   <meta property="og:url" content="https://sorc.ca/methods.html">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SORCTracks Methods | SORC">
-  <meta name="twitter:description" content="Data sources, definitions, and analytical methods for the SORCTracks Alberta health service disruption dataset, reconstructed from archived Alberta Health Services public postings.">
+  <meta name="twitter:description" content="How SORCTracks uses Alberta Health Services notices to calculate service-hours, account for overlaps and interpret gaps in the archive.">
   <meta name="twitter:url" content="https://sorc.ca/methods.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -373,8 +394,8 @@
     <div class="section-label">SORCTracks</div>
     <h1 class="page-title">Methods</h1>
     <div class="hero-rule"></div>
-    <p class="page-intro">SORCTracks reconstructs temporary service restrictions from public AHS records. See the <a href="sorctracks.html" class="inline-link">SORCTracks page</a> for the map and a short guide to interpreting it.</p>
-    <p class="page-intro" style="margin-top: 1rem;">These methods apply across the service layers in Version 1.5, released October 14, 2026.</p>
+    <p class="page-intro">SORCTracks measures the hours of service restrictions described in public notices from Alberta Health Services (AHS). These methods apply to version 1.5, released October 14, 2026.</p>
+    <p class="page-intro" style="margin-top:1rem">For example, if a hospital reports four hours of surgical restrictions and two hours of obstetric restrictions on the same afternoon, we count six service-hours, even if the periods overlap. The hospital may have remained open throughout.</p>
   </div>
 
   <div class="section">
@@ -386,8 +407,7 @@
       <div class="method-section">
         <div class="method-heading">Data Sources</div>
         <div class="method-body">
-          <p>Data are drawn from two public Alberta Health Services (AHS) sources: archived snapshots of active temporary service disruptions and the AHS notice/news archive.</p>
-          <p>The snapshots show disruptions listed as active on particular dates. The notice archive helps identify disruptions that the snapshots missed or described incompletely.</p>
+          <p>We use archived lists of active service disruptions and the AHS news and notice archive. Each list shows the restrictions posted on a particular date. News releases and notices sometimes fill gaps in those lists.</p>
           <p>When an <a href="https://www.albertahealthservices.ca/br/Page17634.aspx" class="inline-link">archived AHS listing</a> omits details, we count only the hours another source supports. Gaps in the record do not tell us whether care was available.</p>
         </div>
       </div>
@@ -395,16 +415,15 @@
       <div class="method-section">
         <div class="method-heading">Definitions</div>
         <div class="method-body">
-          <p>A raw record captures a notice from one source. Repeated records describing the same restriction are reconciled. Separate restrictions and amendments keep links to their original sources.</p>
-          <p>A disruption interval is a period of posted service unavailability or restriction supported by a source. To calculate unioned hours, overlapping time is counted once within each facility, service group and reporting period. Totals across service groups are service-hours.</p>
-          <p>Each documented correction records its source, why it was included, and the evidence for its dates and times. Corrections are checked for overlap and add only time that has not already been counted.</p>
+          <p>A record is a notice from one source. We link repeated notices about the same restriction and keep the sources for each amendment.</p>
+          <p>A disruption interval is the period of a restriction or loss of service that a notice supports. We count overlapping hours once per facility, service group and reporting period. We then add the hours across service groups to calculate service-hours.</p>
         </div>
       </div>
 
       <div class="method-section">
         <div class="method-heading">Inclusion and Exclusion Criteria</div>
         <div class="method-body">
-          <p>The ED layer includes full ED closure or unavailable onsite physician coverage. Partial ED treatment-space loss alone is excluded. Non-ED layers include posted service, physician, operative-capability, admissions, and partial-capacity restrictions during the reporting window.</p>
+          <p>For emergency departments (EDs), we count full closures and periods without an on-site physician. A reduction in treatment spaces alone does not qualify. For other services, we include posted limits on services, physician coverage, surgery, admissions or capacity during the reporting period.</p>
           <p>Non-ED hours measure how long a service group at a facility was under a posted restriction. They do not measure lost bed-hours or time when the whole hospital was closed. General shortage statements or warnings of a possible restriction do not establish countable hours without evidence of a restriction. Unrelated service losses and events outside the reporting period are also excluded.</p>
           <p>Records remain flagged when it is unclear what a restriction covers, which year or facility it refers to, or when it applies. Hours are counted only when supported by the sources.</p>
         </div>
@@ -430,7 +449,7 @@
       <div class="method-section">
         <div class="method-heading">Documented Corrections</div>
         <div class="method-body">
-          <p>Each correction links to its source and records how it was interpreted and which restriction or dates it affects. Software checks look for overlap and calculation errors. These checks do not replace independent human validation.</p>
+          <p>For each correction, we record the source, the reason for the change and the dates it affects. We check for overlaps so that we count each hour only once. Automated checks cannot replace a review of the original notice.</p>
         </div>
       </div>
 
@@ -438,8 +457,7 @@
       <div class="method-section">
         <div class="method-heading">Update Schedule</div>
         <div class="method-body">
-          <p>The dataset can be updated when new AHS snapshots or notices become available. Saved records can be reprocessed if parsing rules or manual interpretations change. Adding new AHS records requires collecting the new source data.</p>
-          <p>Each release displays its publication date and coverage period in the tool. The release history on the <a href="sorctracks.html" class="inline-link">SORCTracks page</a> records the software version and release notes.</p>
+          <p>We update the Archive monthly. The <a href="sorctracks.html#explore" class="inline-link">map</a> shows the period covered. The <a href="sorctracks.html#versions" class="inline-link">version history</a> lists changes to the tool.</p>
         </div>
       </div>
 
@@ -450,7 +468,7 @@
           <p><strong>Timing structure.</strong> Each restriction is classified using all the information that supports it. This is done before intervals are limited to the reporting period or overlaps between sources are merged.</p>
           <p><strong>Scheduled</strong> restrictions have an explicit recurring pattern. <strong>Sustained</strong> restrictions have evidence of a continuous period with defined boundaries lasting at least seven local calendar days. <strong>Intermittent</strong> restrictions cover other known periods with defined boundaries and no identified recurring pattern. Records with incomplete or conflicting classifications remain unclassified.</p>
           <p>Overlapping time is counted once. This classification does not establish which source best reflects actual service availability.</p>
-          <p><strong>Time of week</strong> uses Alberta local dates and clocks: weekday daytime 07:00 to 17:00, weekday evening 17:00 to 22:00, weekend or statutory holiday 07:00 to 22:00, and every night 22:00 to 07:00. Holidays use Alberta Employment Standards general holidays. Optional holidays and public-service substitute days are excluded. Canada Day uses July 2 when July 1 falls on Sunday.</p>
+          <p><strong>Time of week</strong> follows Alberta local time. On weekdays, daytime runs from 07:00 to 17:00 and evening from 17:00 to 22:00. On weekends and statutory holidays, we group 07:00 to 22:00 together. Night runs from 22:00 to 07:00 every day. Holidays use Alberta Employment Standards general holidays. Optional holidays and public-service substitute days are excluded. Canada Day uses July 2 when July 1 falls on Sunday.</p>
           <p>Disruption duration is calculated in elapsed seconds in UTC, accounting for daylight-saving changes. The calendar time used for comparisons follows the local clock windows listed above.</p>
           <p>When all services are selected, hours are added across service groups. Simultaneous restrictions in different groups at the same facility are counted separately. The total therefore measures service-hours.</p>
         </div>

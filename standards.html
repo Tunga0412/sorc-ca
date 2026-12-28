@@ -265,6 +265,27 @@
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
 
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
   </style>
   <link rel="canonical" href="https://sorc.ca/standards.html">
   <meta property="og:type" content="website">
@@ -331,7 +352,7 @@
       <div class="block-body">
         <p>Systematic reviews use methods appropriate to the research question and study designs, drawing on Cochrane or JBI guidance as applicable, and are reported in accordance with PRISMA 2020. Eligible systematic reviews are registered in PROSPERO before data extraction. Registration details and any exceptions are reported with each review.</p>
         <p>All SORC original studies are reported in accordance with the applicable reporting guideline for the study design (STROBE, RECORD, or equivalent). Where publicly archived data is used, the source and access date are documented.</p>
-        <p>Screening and data extraction are performed independently by at least two reviewers on all SORC systematic reviews. Conflicts are resolved by discussion or by a third reviewer when consensus cannot be reached.</p>
+        <p>For every systematic review, at least two reviewers independently screen studies and extract data. If they disagree, they discuss the decision. If they cannot agree, a third reviewer helps resolve the disagreement.</p>
         <p>SORC's archive-based studies of hospital service disruptions use public postings and do not use patient records. Research based exclusively on publicly available information does not require research ethics board (REB) review when the criteria of <a href="https://ethics.gc.ca/eng/tcps2-eptc2_2022_chapter2-chapitre2.html" style="color: var(--blue);">TCPS 2 (2022), Article 2.2</a> are met. REB review is sought when required, and the relevant REB is consulted when eligibility for exemption is uncertain.</p>
       </div>
     </div>
@@ -349,7 +370,7 @@
       <div class="block-num">04</div>
       <div class="block-title">Working together</div>
       <div class="block-body">
-        <p>Our <a href="contributor-guide.html" style="color: var(--blue);">contributor guide</a> explains project roles, participation, authorship arrangements, leaving a project and resolving disagreements. It applies to members, junior investigators and expert collaborators.</p>
+        <p>Our <a href="contributor-guide.html">contributor guide</a> describes the roles of members, junior investigators and expert collaborators.</p>
         <p>For questions about these standards, email <a href="mailto:info@sorc.ca" style="color: var(--blue);">info@sorc.ca</a>.</p>
       </div>
     </div>

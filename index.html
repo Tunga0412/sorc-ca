@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="SORC is an independent research collaborative producing systematic reviews of published research and original studies using publicly available Canadian health data.">
+  <meta name="description" content="SORC is an independent group that conducts systematic reviews in medicine and studies health care in Canada using public records.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SORC | Systematic Outcomes Research Collaborative</title>
     <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -180,33 +180,15 @@
     }
 
     /* ── Filter bar ──────────────────────────────────────────────── */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      font-family: 'Lato', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.85rem;
-      border: 1px solid var(--rule);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      border-radius: 2px;
-      transition: all 0.18s;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--navy);
-      color: white;
-      border-color: var(--navy);
+    .work-filters { display:flex; flex-wrap:wrap; gap:12px 20px; }
+    .work-filters label { color:var(--mid); font-size:.93rem; }
+    .work-filters select { display:block; margin-top:4px; padding:9px 12px; border:1px solid #9aaec6; border-radius:3px; color:var(--navy); font:400 .95rem Lato,sans-serif; background:white; }
+    .work-note { margin:12px 0 20px; color:#455a75; font-size:.9rem; line-height:1.5; }
+    .pub-item[hidden] { display:none; }
+    .pub-list { border-top:1px solid var(--rule); }
+    @media (max-width:540px) {
+      .work-filters { gap:8px; }
+      .work-filters label, .work-filters select { width:100%; }
     }
 
     /* ── Publication list ────────────────────────────────────────── */
@@ -227,7 +209,7 @@
       animation: fadeUp 0.4s ease both;
     }
 
-    .pub-item:first-child { border-top: 1px solid var(--rule); }
+
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -460,18 +442,56 @@
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
 
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
+
+    .hero { padding-top:88px; padding-bottom:28px; }
+    .hero-logo { margin:0 0 1rem; }
+    .hero-logo svg { max-width:395px; width:100%; height:auto; }
+    .hero-sub { max-width:680px; font-size:1rem; line-height:1.57; font-weight:400; }
+    .paths { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; margin-top:22px; }
+    .paths a { border-top:1px solid #8aa9ca; display:block; padding:12px 0; text-decoration:none; color:var(--navy); font-size:1rem; line-height:1.45; font-weight:400; }
+    .paths b { display:block; color:#1d598d; font:600 1.65rem/1.25 'Cormorant Garamond',Georgia,serif; margin-bottom:4px; }
+    .paths a:is(:hover,:focus-visible) b { text-decoration:underline; text-underline-offset:4px; }
+    .section-label { margin-bottom:12px; }
+    @media (max-width:768px) {
+      .hero { padding-top:78px; }
+      .hero-logo { width:89%; margin-bottom:12px; }
+      .paths { grid-template-columns:1fr; gap:8px; margin-top:18px; }
+      .paths a { padding:9px 0; }
+      .pub-item { gap:.6rem; }
+    }
   </style>
   <link rel="canonical" href="https://sorc.ca/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="Systematic Outcomes Research Collaborative">
-  <meta property="og:description" content="Independent health research collaborative producing systematic reviews of published research and original studies using publicly available Canadian health data.">
+  <meta property="og:description" content="SORC is an independent group that conducts systematic reviews in medicine and studies health care in Canada using public records.">
   <meta property="og:url" content="https://sorc.ca/">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Systematic Outcomes Research Collaborative">
-  <meta name="twitter:description" content="Independent health research collaborative producing systematic reviews of published research and original studies using publicly available Canadian health data.">
+  <meta name="twitter:description" content="SORC is an independent group that conducts systematic reviews in medicine and studies health care in Canada using public records.">
   <meta name="twitter:url" content="https://sorc.ca/">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
 <script type="application/ld+json">
@@ -483,7 +503,7 @@
     "alternateName": "SORC",
     "url": "https://sorc.ca",
     "email": "info@sorc.ca",
-    "description": "An independent research collaborative producing systematic reviews of published research and original studies using publicly available Canadian health data."
+    "description": "SORC is an independent group that conducts systematic reviews in medicine and studies health care in Canada using public records."
   },
   {
     "@context": "https://schema.org",
@@ -543,33 +563,44 @@
     </div>
     <h1 class="visually-hidden">Systematic Outcomes Research Collaborative</h1>
 
-    <div class="hero-rule"></div>
-
-    <p class="hero-sub">An independent research collaborative producing systematic reviews of published research and original studies using publicly available Canadian health data. Junior researchers take part in study design, analysis and writing.</p>
-    <p class="hero-sub" style="margin-top: 0.6rem;">Works tagged <strong>SORC</strong> come from the collaborative. <strong>Select Member Works</strong> are peer-reviewed publications by members working with other research groups.</p>
+    <p class="hero-sub">We’re an independent research group. We conduct systematic reviews in medicine and use public records to study health care in Canada.</p>
+    <div class="paths">
+      <a href="sorctracks.html"><b>SORCTracks <span aria-hidden="true">→</span></b>Look up service disruptions at Alberta hospitals.</a>
+      <a href="sorcshortages.html"><b>SORCShortages <span aria-hidden="true">→</span></b>Search Canadian drug shortage and discontinuation reports.</a>
+    </div>
     <p class="hero-contact">Contact us at <a href="mailto:info@sorc.ca">info@sorc.ca</a></p>
   </div>
 
   <!-- Publications -->
   <div class="section">
-    <div class="section-label">Publications &amp; Works</div>
-
-    <div class="filter-bar">
-      <button class="filter-btn" data-filter="all">All</button>
-      <button class="filter-btn active" data-filter="sorc">SORC</button>
-      <button class="filter-btn" data-filter="member">Select Member Works</button>
-      <button class="filter-btn" data-filter="published">Published &amp; Presented</button>
-      <button class="filter-btn" data-filter="inprogress">Ongoing &amp; Under Review</button>
+    <h2 class="section-label">Research</h2>
+    <div class="work-filters">
+      <label>Group
+        <select id="group-filter" aria-controls="pub-list">
+          <option value="sorc">SORC</option>
+          <option value="member">Members’ other work</option>
+          <option value="all">All groups</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="work-filter" aria-controls="pub-list">
+          <option value="all">All work</option>
+          <option value="published">Published and presented</option>
+          <option value="ongoing">Ongoing studies</option>
+          <option value="tool">Interactive tools</option>
+        </select>
+      </label>
     </div>
-
+    <p class="work-note">Members’ other work includes selected papers published with other research groups.</p>
+    <p id="no-results" class="work-note" role="status" hidden>No matches. Try another group or category.</p>
     <div class="pub-list" id="pub-list">
 
       <!-- ── SORC Completed ──────────────────────────────────────── -->
-      <div class="pub-item" data-affil="sorc" data-status="published">
+      <div class="pub-item" data-affil="sorc" data-status="tool">
         <div>
           <div class="pub-meta">
             <span class="badge badge-sorc">SORC</span>
-            <span class="badge badge-tool">Tool Launched</span>
+            <span class="badge badge-tool">Interactive tool</span>
           </div>
           <div class="pub-title">
             <a href="sorctracks.html">
@@ -582,11 +613,11 @@
         <div class="pub-year">2026</div>
       </div>
 
-      <div class="pub-item" data-affil="sorc" data-status="published">
+      <div class="pub-item" data-affil="sorc" data-status="tool">
         <div>
           <div class="pub-meta">
             <span class="badge badge-sorc">SORC</span>
-            <span class="badge badge-tool">Tool Launched</span>
+            <span class="badge badge-tool">Interactive tool</span>
           </div>
           <div class="pub-title">
             <a href="sorcshortages.html">
@@ -616,7 +647,7 @@
         <div class="pub-year">2023</div>
       </div>
 
-      <div class="pub-item" data-affil="sorc" data-status="published">
+      <div class="pub-item" data-affil="sorc" data-status="presented">
         <div>
           <div class="pub-meta">
             <span class="badge badge-sorc">SORC</span>
@@ -771,7 +802,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -788,7 +819,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -805,7 +836,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -822,7 +853,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -839,7 +870,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -856,7 +887,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -873,7 +904,7 @@
       <div class="pub-item" data-affil="member" data-status="published">
         <div>
           <div class="pub-meta">
-            <span class="badge badge-member">Select Member Work</span>
+            <span class="badge badge-member">Member publication</span>
             <span class="badge badge-published">Published</span>
           </div>
           <div class="pub-title">
@@ -896,34 +927,26 @@
   </footer>
 
   <script>
-    const btns = document.querySelectorAll('.filter-btn');
+    const group = document.getElementById('group-filter');
+    const category = document.getElementById('work-filter');
     const items = document.querySelectorAll('.pub-item');
-
-    function applyFilter(f) {
+    function showWork() {
+      let count = 0;
       items.forEach(item => {
-        const affil  = item.dataset.affil;
         const status = item.dataset.status;
-        const show =
-          f === 'all'        ? true :
-          f === 'sorc'       ? affil  === 'sorc' :
-          f === 'member'     ? affil  === 'member' :
-          f === 'published'  ? (status === 'published' || status === 'presented') :
-          f === 'inprogress' ? (status === 'inprogress' || status === 'submitted') :
-          false;
-        item.style.display = show ? 'grid' : 'none';
+        const type = status === 'tool' ? 'tool'
+          : ['submitted','inprogress'].includes(status) ? 'ongoing' : 'published';
+        const show = (group.value === 'all' || group.value === item.dataset.affil)
+          && (category.value === 'all' || category.value === type);
+        item.hidden = !show;
+        if (show) count++;
       });
+      document.getElementById('no-results').hidden = count > 0;
     }
-
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        applyFilter(btn.dataset.filter);
-      });
-    });
-
-    // Default to SORC filter on load
-    applyFilter('sorc');
+    group.addEventListener('change', showWork);
+    category.addEventListener('change', showWork);
+    window.addEventListener('pageshow', showWork);
+    showWork();
   </script>
 
 

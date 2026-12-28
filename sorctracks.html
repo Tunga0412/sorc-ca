@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="SORCTracks maps a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions for research and public information.">
+  <meta name="description" content="Explore hospital service disruptions reported by Alberta Health Services. Compare past notices by hospital and service or see the latest notices SORC checked.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SORCTracks | Alberta Service Disruptions</title>
   <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -461,18 +461,65 @@
       .dropdown-menu { min-width: 200px; padding: 0.25rem 0; }
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
+
+    .page-header { padding-top:92px; padding-bottom:18px; }
+    .page-title { margin:0 0 15px; }
+    .page-header .section-label { margin-bottom:10px; }
+    .page-intro { max-width:720px; font-size:1rem; line-height:1.55; font-weight:400; }
+    .notice { max-width:920px; color:#19355c; border-left:3px solid #739ac5; background:#eef2f8; padding:11px 17px; font-size:.94rem; line-height:1.55; margin:18px 0 10px; }
+    .reading { color:var(--mid); font-size:.95rem; line-height:1.52; max-width:920px; }
+    .reading p { margin:.45rem 0; }
+    .reading summary, .history summary { cursor:pointer; color:#164e85; font-weight:400; padding:8px 0; }
+    .reading a, .tool-links a { color:#164e85; text-underline-offset:3px; }
+    .tool-links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-top:8px; font-size:.93rem; }
+    .map-embed-wrap { scroll-margin-top:68px; }
+    .history { margin:1.4rem 0; }
+    .history .changelog-wrap { overflow-x:auto; }
+    .history table { min-width:0; }
+    .history .changelog-table td:not(:last-child) { white-space:normal; }
+    .history .changelog-table td { white-space:normal; overflow-wrap:anywhere; }
+    @media (max-width:768px) {
+      .page-header { padding-top:82px; }
+      .page-title { font-size:1.94rem; margin-bottom:12px; }
+      .notice { padding:10px 13px; margin-top:14px; font-size:.91rem; }
+      .page-intro { font-size:.96rem; }
+      .history .changelog-table :is(td,th) { padding:8px 4px; font-size:.82rem; white-space:normal; }
+      .history col:nth-child(1) { width:22% !important; }
+      .history col:nth-child(2) { width:25% !important; }
+    }
   </style>
   <link rel="canonical" href="https://sorc.ca/sorctracks.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="SORCTracks | Alberta Health Service Disruption Map">
-  <meta property="og:description" content="Interactive map of a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions across five analyzed service layers.">
+  <meta property="og:description" content="Explore hospital service disruptions reported by Alberta Health Services. Compare past notices by hospital and service or see the latest notices SORC checked.">
   <meta property="og:url" content="https://sorc.ca/sorctracks.html">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SORCTracks | Alberta Service Disruptions">
-  <meta name="twitter:description" content="SORCTracks maps a reconstructed subset of publicly posted Alberta Health Services temporary service disruptions for research and public information.">
+  <meta name="twitter:description" content="Explore hospital service disruptions reported by Alberta Health Services. Compare past notices by hospital and service or see the latest notices SORC checked.">
   <meta name="twitter:url" content="https://sorc.ca/sorctracks.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -481,7 +528,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "SORCTracks: Alberta Health Service Disruption Dataset",
-  "description": "A public-record reconstruction of temporary health service disruptions across Alberta, derived from publicly archived Alberta Health Services postings. Covers all analyzed service layers (Emergency Department, Obstetrics, Acute Care, Surgery/Operative Capability, and Other Services) beginning in August 2021. See the Archive for the latest published month.",
+  "description": "Explore hospital service disruptions reported by Alberta Health Services. Compare past notices by hospital and service or see the latest notices SORC checked.",
   "creator": {
     "@type": "Organization",
     "name": "Systematic Outcomes Research Collaborative",
@@ -531,96 +578,22 @@
 
   <div class="page-header">
     <div class="section-label">SORCTracks</div>
-    <h1 class="page-title">SORCTracks: A Visualization of Temporary Health Service Disruptions Across Alberta</h1>
-    <div class="hero-rule"></div>
-    <p class="page-intro">SORCTracks maps temporary health service disruptions reported by Alberta Health Services (AHS). Explore historical postings in the Archive or the latest available snapshot in Live.</p>
-    <p class="page-intro" style="margin-top: 1rem;">The Archive covers emergency departments, obstetrics, acute care, surgery and other services. Monthly processing begins on the first of the month. The Archive shows the latest published month after source checks and any required review. See <a href="methods.html" class="inline-link">how missing records and cutoff dates affect the hours</a>. Check the timestamp in Live for the latest successful source check. Live uses Mountain Time to distinguish active postings from scheduled restrictions.</p>
-
-      <div class="changelog-wrap" style="margin-top: 2rem;">
-      <div class="section-label" style="margin-bottom: 0.6rem;">Version History</div>
-      <table class="changelog-table">
-        <colgroup>
-          <col style="width: 90px;">
-          <col style="width: 110px;">
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Version</th>
-            <th>Released</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Version 1.5</td>
-            <td>Oct 14, 2026</td>
-            <td>Parser upgrade. Obstetrics, Acute Care, Surgery, and Other Services layers reviewed and corrected.</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Version 1.4</td>
-            <td>Aug 9, 2026</td>
-            <td>SORCTracks Live added. Displays the latest available snapshot of active AHS service disruption postings</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Version 1.3</td>
-            <td>Aug 2, 2026</td>
-            <td>July data refresh. Updated timing structure and time-of-week summaries, nearest-site data, and service-directory validation</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Version 1.2</td>
-            <td>Jul 24, 2026</td>
-            <td>Hour Breakdown panel added (timing structure and time of week). Site statistics updated to focus on disruption hours</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Version 1.1</td>
-            <td>Jun 22, 2026</td>
-            <td>UI overhaul. Nearby Sites feature added to visualize distance to nearest centre with selected service available</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Version 1.0</td>
-            <td>Jun 16, 2026</td>
-            <td>Official public launch. All analyzed service layers included</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Beta v0.4</td>
-            <td>Jun 12, 2026</td>
-            <td>Acute Care and Surgery/Operative Capability layers added</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Beta v0.3</td>
-            <td>May 31, 2026</td>
-            <td>Obstetrics layer added. Parser upgrades for improved capture accuracy</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Beta v0.2</td>
-            <td>May 18, 2026</td>
-            <td>Parser upgrade. Corrected undercapture of 2026 Barrhead Healthcare Centre and 2023 Coronation Community Health Centre hours</td>
-          </tr>
-          <tr class="changelog-history" style="display:none;">
-            <td>Beta v0.1</td>
-            <td>May 10, 2026</td>
-            <td>Initial public release. Emergency Department layer</td>
-          </tr>
-        </tbody>
-      </table>
-      <button class="changelog-toggle" onclick="toggleChangelog(this)">Show version history</button>
-    </div>
+    <h1 class="page-title">Hospital service disruptions in Alberta</h1>
+    <p class="page-intro">Find a hospital and see when Alberta Health Services (AHS) reported a change in service. Choose <strong>Archive</strong> for past notices or <strong>Live</strong> for the latest postings we’ve checked.</p>
+    <p class="notice"><strong>For research only.</strong> AHS notices may change between checks. Neither view confirms whether a service is available now. SORC is independent of AHS.</p>
+    <details class="reading">
+      <summary>How to read the map</summary>
+      <p><strong>Archive.</strong> We count hours once for each service at a facility, even when notices overlap. If two services are affected at the same time, each counts towards the total.</p>
+      <p>Emergency department hours cover full closures and periods without an on-site physician. Other services can include partial reductions in capacity.</p>
+      <p><strong>Nearby facilities.</strong> A listing in the AHS directory does not establish whether a facility was open or able to provide care at the time.</p>
+      <p><strong>Live.</strong> The time of our last check and the date AHS updated its page are shown separately. Status reflects posted schedules in Alberta time. Notices may be incomplete.</p>
+    </details>
+    <div class="tool-links"><a href="methods.html">Methods and limitations</a><a href="#cite">How to cite</a></div>
   </div>
 
   <div class="section">
-    <div class="caution-box">
-      <div class="caution-box-title">Before using the map</div>
-      <ul>
-        <li>These records describe public notices and may be incomplete. Live may miss changes between source checks. Neither view confirms actual service availability.</li>
-        <li>Hours measure posted service restrictions. ED hours cover full closures or unavailable onsite physician coverage. Other service hours can include partial reductions in capacity or services. Overlaps within a facility and service are counted once. Totals across services can include simultaneous restrictions.</li>
-        <li>Nearby facilities are identified from the AHS directory. Their listing does not confirm that they were open or able to provide care during a disruption.</li>
-        <li>SORCTracks is independently maintained and is not affiliated with AHS. It is intended for research, not clinical or operational decisions.</li>
-      </ul>
-      <p>Read the <a href="methods.html" class="inline-link">methods and limitations</a> for data sources and calculation rules.</p>
-    </div>
-
-    <div class="map-embed-wrap">
+    <div class="map-embed-wrap" id="explore">
+      <p id="map-progress" role="status" hidden style="padding:12px">Loading notices and totals…</p>
       <iframe id="archive-frame" src="sorctracks_tool.html" class="map-embed" title="SORCTracks Tool"></iframe>
       <script id="archive-presentation">
       // Keep the verified monthly artifact intact. Apply display corrections on every Archive load.
@@ -657,10 +630,176 @@
         install();
       })();
       </script>
+      <script id="map-labels">
+      // Format the map controls and counts without altering source text or data.
+      (() => {
+        const frame = document.getElementById('archive-frame');
+        const wait = document.getElementById('map-progress');
+        let current, timeout;
+        function reveal() {
+          clearTimeout(timeout);
+          frame.style.visibility = '';
+          wait.hidden = true;
+        }
+        function loading() {
+          frame.style.visibility = 'hidden';
+          wait.hidden = false;
+          // Keep the tool accessible even if an external resource stalls.
+          clearTimeout(timeout);
+          timeout = setTimeout(reveal, 8000);
+        }
+        function installLabels() {
+          const doc = frame.contentDocument;
+          if (!doc || doc.URL === 'about:blank' || doc === current) return;
+          current = doc;
+          reveal();
+          frame.contentWindow.addEventListener('pagehide', loading, {once:true});
+          frame.contentWindow.addEventListener('pageshow', reveal);
+          const find = selector => doc.querySelector(selector);
+          const label = (selector, text) => {
+            const el = find(selector);
+            if (el && el.textContent !== text) el.textContent = text;
+          };
+          function watch(selector, update) {
+            const root = find(selector);
+            if (!root) return;
+            const refresh = () => update(root);
+            new MutationObserver(refresh).observe(root, {childList:true, subtree:true});
+            refresh();
+          }
+          function format(root, selector, convert) {
+            root.querySelectorAll(selector).forEach(el => {
+              const text = convert(el.textContent);
+              if (el.textContent !== text) el.textContent = text;
+            });
+          }
+          label('.sorc-mode-switch a[href="sorctracks_tool.html"]', 'Archive');
+          label('.sorc-mode-switch a[href="sorctracks_live.html"]', 'Live');
+          if (find('#yearSelect')) {
+            watch('#sidebar', root => {
+              format(root, '.result-count', t => t.replace(/^1 matching locations$/, '1 matching location'));
+              format(root, '.hour-framework-scope-note', t => t.replace('Service-hours may overlap across layers.',
+                'If two services are affected at the same time, each counts towards the total.'));
+              format(root, '.stat-label, .rank-hours', t => t.replace('All-Year Hours', 'Hours across all years')
+                .replace('All-Year Service-Hours', 'Service-hours across all years')
+                .replace(' h all-year)', ' h across all years)'));
+            });
+            return;
+          }
+          if (!find('#statusSelect')) return;
+          label('#statusSelect option[value="active_now"]', 'Active by schedule');
+          const key = find('.status-dot.now')?.nextSibling;
+          if (key?.nodeType === 3) key.nodeValue = ' Active by schedule';
+          label('.live-filter-note:not(#dateBoundaryNote)', 'SORC interprets the schedules in AHS notices. An active notice cannot confirm current service availability. Grey indicates an unclear status.');
+          label('#dateBoundaryNote', 'AHS may give an estimated end date. When no time is listed, we use midnight in Alberta. The date alone cannot confirm that service resumed.');
+          const count = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
+          function liveLabels(root) {
+            format(root, '.live-status', t => t.replace(/^Active now$/, 'SORC · Active by schedule')
+              .replace(/^(Scheduled \/ recurring|Status unclear)$/, 'SORC · $1'));
+            format(root, '.live-card a', t => t.replace(/^Source notice$/, 'AHS notice'));
+            format(root, '.community, .popup-stat', t => t.replace(/^\s*·\s*/, '').replace(/(\d+) (matching )?notice\(s\)/g,
+              (_, n, match) => count(Number(n), (match || '') + 'notice')));
+          }
+          watch('#list', liveLabels);
+          watch('.leaflet-popup-pane', liveLabels);
+          watch('#summaryStats', el => {
+            const text = el.textContent.replace(' active now', ' active by schedule')
+              .replace(/\b1 mapped sites\b/, '1 mapped site')
+              .replace(/(\d+) unmapped notice\(s\)/, (_, n) => count(Number(n), 'unmapped notice'));
+            if (text !== el.textContent) el.textContent = text;
+          });
+          watch('#resultCount', el => {
+            const parts = /^(\d+) notice\(s\) at (\d+) mapped site\(s\)(?: \+ (\d+) unmapped notice\(s\))?$/.exec(el.textContent);
+            if (!parts) return;
+            const unmapped = Number(parts[3] || 0);
+            const mapped = Number(parts[1]) - unmapped;
+            if (mapped < 0) return;
+            const results = [];
+            if (mapped) results.push(count(mapped,'notice') + ' at ' + count(Number(parts[2]),'mapped site'));
+            if (unmapped) results.push(count(unmapped,'unmapped notice'));
+            el.textContent = results.join(' · ');
+          });
+        }
+        loading();
+        frame.addEventListener('load', installLabels);
+        if (frame.contentDocument?.readyState === 'complete') installLabels();
+      })();
+      </script>
     </div>
+    <details id="versions" class="history">
+      <summary>Version history</summary>
+      <div class="changelog-wrap">
+      <table class="changelog-table">
+        <colgroup>
+          <col style="width: 90px;">
+          <col style="width: 110px;">
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Released</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Version 1.5</td>
+            <td>Oct 14, 2026</td>
+            <td>Revised estimates for obstetrics, acute care, surgery and other services.</td>
+          </tr>
+          <tr>
+            <td>Version 1.4</td>
+            <td>Aug 9, 2026</td>
+            <td>Added Live for the latest AHS notices.</td>
+          </tr>
+          <tr>
+            <td>Version 1.3</td>
+            <td>Aug 2, 2026</td>
+            <td>Updated July data, timing summaries and nearby facility listings.</td>
+          </tr>
+          <tr>
+            <td>Version 1.2</td>
+            <td>Jul 24, 2026</td>
+            <td>Added a breakdown of hours by schedule and time of week.</td>
+          </tr>
+          <tr>
+            <td>Version 1.1</td>
+            <td>Jun 22, 2026</td>
+            <td>Added distances to nearby facilities listed in the AHS directory.</td>
+          </tr>
+          <tr>
+            <td>Version 1.0</td>
+            <td>Jun 16, 2026</td>
+            <td>Released the map with all five service groups.</td>
+          </tr>
+          <tr>
+            <td>Beta v0.4</td>
+            <td>Jun 12, 2026</td>
+            <td>Added acute care and surgery.</td>
+          </tr>
+          <tr>
+            <td>Beta v0.3</td>
+            <td>May 31, 2026</td>
+            <td>Added obstetrics.</td>
+          </tr>
+          <tr>
+            <td>Beta v0.2</td>
+            <td>May 18, 2026</td>
+            <td>Revised historical hour estimates.</td>
+          </tr>
+          <tr>
+            <td>Beta v0.1</td>
+            <td>May 10, 2026</td>
+            <td>Released the first emergency department map.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
 
     <hr class="divider">
-    <div class="subsection-label">Citation</div>
+    <div class="subsection-label" id="cite" style="scroll-margin-top:70px">Citation</div>
     <div class="subsection-title">How to Cite</div>
 
     <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; max-width: 760px;">
@@ -822,13 +961,6 @@
   </footer>
 
   <script>
-    function toggleChangelog(btn) {
-      const rows = document.querySelectorAll('.changelog-history');
-      const hidden = rows[0].style.display === 'none';
-      rows.forEach(r => r.style.display = hidden ? '' : 'none');
-      btn.textContent = hidden ? 'Hide version history' : 'Show version history';
-    }
-
     document.querySelectorAll('.has-dropdown > .dropdown-toggle').forEach(toggle => {
       toggle.addEventListener('click', e => {
         if (window.matchMedia('(max-width: 768px)').matches) {

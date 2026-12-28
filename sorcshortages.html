@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SORCShortages is a research tool for exploring Canadian drug shortage and discontinuation reports from Health Product Shortages Canada.">
+  <meta name="description" content="Search Canadian drug shortage and discontinuation reports by product, ingredient, company or drug identification number.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://sorc.ca/sorcshortages.html">
   <title>SORCShortages | Canadian Drug Shortages</title>
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="SORC_LOGO.png">
 
   <meta property="og:title" content="SORCShortages | Canadian Drug Shortage and Discontinuation Reports">
-  <meta property="og:description" content="A research tool for exploring Canadian drug shortage and discontinuation reports by duration, status, product, and time.">
+  <meta property="og:description" content="Search Canadian drug shortage and discontinuation reports by product, ingredient, company or drug identification number.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sorc.ca/sorcshortages.html">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
@@ -22,7 +22,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SORCShortages Tool",
-    "description": "A research tool for exploring Canadian drug shortage and discontinuation reports from Health Product Shortages Canada.",
+    "description": "Search Canadian drug shortage and discontinuation reports by product, ingredient, company or drug identification number.",
     "creator": {
       "@type": "Organization",
       "name": "Systematic Outcomes Research Collaborative",
@@ -342,12 +342,59 @@
       nav, .page-header, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
       footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
     }
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
+
+    .page-header { padding-top:92px; padding-bottom:18px; }
+    .page-title { margin:0 0 15px; }
+    .page-header .section-label { margin-bottom:10px; }
+    .page-intro { max-width:720px; font-size:1rem; line-height:1.55; font-weight:400; }
+    .notice { max-width:920px; color:#19355c; border-left:3px solid #739ac5; background:#eef2f8; padding:11px 17px; font-size:.94rem; line-height:1.55; margin:18px 0 10px; }
+    .reading { color:var(--mid); font-size:.95rem; line-height:1.52; max-width:920px; }
+    .reading p { margin:.45rem 0; }
+    .reading summary, .history summary { cursor:pointer; color:#164e85; font-weight:400; padding:8px 0; }
+    .reading a, .tool-links a { color:#164e85; text-underline-offset:3px; }
+    .tool-links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-top:8px; font-size:.93rem; }
+    .map-embed-wrap { scroll-margin-top:68px; }
+    .history { margin:1.4rem 0; }
+    .history .changelog-wrap { overflow-x:auto; }
+    .history table { min-width:0; }
+    .history .changelog-table td:not(:last-child) { white-space:normal; }
+    .history .changelog-table td { white-space:normal; overflow-wrap:anywhere; }
+    @media (max-width:768px) {
+      .page-header { padding-top:82px; }
+      .page-title { font-size:1.94rem; margin-bottom:12px; }
+      .notice { padding:10px 13px; margin-top:14px; font-size:.91rem; }
+      .page-intro { font-size:.96rem; }
+      .history .changelog-table :is(td,th) { padding:8px 4px; font-size:.82rem; white-space:normal; }
+      .history col:nth-child(1) { width:22% !important; }
+      .history col:nth-child(2) { width:25% !important; }
+    }
   </style>
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SORCShortages | Canadian Drug Shortages">
-  <meta name="twitter:description" content="SORCShortages is a research tool for exploring Canadian drug shortage and discontinuation reports from Health Product Shortages Canada.">
+  <meta name="twitter:description" content="Search Canadian drug shortage and discontinuation reports by product, ingredient, company or drug identification number.">
   <meta name="twitter:url" content="https://sorc.ca/sorcshortages.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -373,15 +420,23 @@
 
   <div class="page-header">
     <div class="section-label">SORCShortages</div>
-    <h1 class="page-title">SORCShortages: A View of Canadian Drug Shortage and Discontinuation Reports</h1>
-    <div class="hero-rule"></div>
+    <h1 class="page-title">Drug shortages and discontinuations in Canada</h1>
+    <p class="page-intro">Search by drug name, ingredient, company or drug identification number (DIN). Each result is one report from <a href="https://healthproductshortages.ca/" class="inline-link">Health Product Shortages Canada</a>.</p>
+    <p class="notice"><strong>For research only.</strong> Some reports describe shortages that were anticipated or avoided. Reports cannot tell you what a pharmacy has in stock or how patients were affected. SORC is independent of Health Canada and Health Product Shortages Canada.</p>
+    <details class="reading">
+      <summary>Which shortages count as active?</summary>
+      <p>We count a shortage as active when the source lists it as an actual shortage and the reported dates include the date shown in the tool. For ongoing shortages, we count days only through the last observation. An estimated end date cannot confirm that a shortage ended.</p>
+    </details>
+    <div class="tool-links"><a href="#cite">Methods and citation</a><a href="shortages-data-guide.txt">Data guide</a></div>
+  </div>
 
-    <p class="page-intro">Search and compare Canadian drug shortage and discontinuation reports.</p>
-
-    <p class="page-intro" style="margin-top: 1rem;">SORCShortages uses dated snapshots from <a href="https://healthproductshortages.ca/" class="inline-link" target="_blank" rel="noopener">Health Product Shortages Canada</a>. Each report is kept as one episode. Monthly updates are scheduled from the first of each month, with catch-up checks if a run is missed. The tool shows the date of the latest published data.</p>
-
-    <div class="changelog-wrap" style="margin-top: 2rem;">
-      <div class="section-label" style="margin-bottom: 0.6rem;">Version History</div>
+  <div class="section">
+    <div class="map-embed-wrap" id="explore">
+      <iframe src="sorcshortages_tool.html" class="map-embed" title="SORCShortages Tool"></iframe>
+    </div>
+    <details id="versions" class="history">
+      <summary>Version history</summary>
+      <div class="changelog-wrap">
       <table class="changelog-table">
         <colgroup>
           <col style="width: 100px;">
@@ -396,32 +451,18 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Version 1.1</td><td>Nov 16, 2026</td><td>Source audit, snapshot boundaries, duration corrections, retained original snapshots and research downloads</td></tr>
+          <tr><td>Version 1.1</td><td>Nov 16, 2026</td><td>Revised duration calculations and added research downloads and dated source records.</td></tr>
           <tr>
             <td>Version 1.0</td>
             <td>Aug 11, 2026</td>
-            <td>Initial public release</td>
+            <td>First public release.</td>
           </tr>
         </tbody>
       </table>
-    </div>
-  </div>
+      </div>
+    </details>
 
-  <div class="section">
-    <div class="caution-box">
-      <div class="caution-box-title">Before using the data</div>
-      <ul>
-        <li>Reports can be anticipated, avoided or revised. A report does not confirm a shortage occurred or establish local stock levels or patient impact.</li>
-        <li>Durations for ongoing actual shortages end at the snapshot date. Estimated end dates do not confirm resolution.</li>
-        <li>SORCShortages is not affiliated with Health Canada or Health Product Shortages Canada. It is intended for research, not clinical or operational decisions.</li>
-      </ul>
-    </div>
-
-    <div class="map-embed-wrap">
-      <iframe src="sorcshortages_tool.html" class="map-embed" title="SORCShortages Tool"></iframe>
-    </div>
-
-    <div class="tool-content">
+    <div class="tool-content" id="cite">
       <div class="tool-content-section">
         <div class="subsection-label">Citation</div>
         <div class="subsection-title">How to Cite</div>
@@ -434,29 +475,16 @@
 
       <div class="tool-content-section">
         <div class="subsection-label">Methodology</div>
-        <div class="subsection-title">Data and Episode Construction</div>
+        <div class="subsection-title">How we count reports and days</div>
 
-        <p><strong>Source.</strong> The dashboard shows the number of reports and the date of the latest source snapshot.</p>
-
-        <p><strong>Episodes and start dates.</strong> Each report is kept as one episode. The start date is the actual date when available, otherwise the anticipated date.</p>
-
-        <p><strong>Active shortages.</strong> A report counts as active only if the source labels it as an actual shortage and its dates cover the snapshot date. An anticipated shortage does not become actual simply because its start date has passed.</p>
-
-        <p><strong>Duration.</strong> Duration is calculated for resolved and actual shortages with usable dates. For ongoing shortages, the calculation stops at the snapshot date. Anticipated shortages, avoided shortages, discontinuations and reports with future start dates have no observed shortage duration. Actual end dates after the snapshot are kept and flagged. Estimated end dates are not treated as confirmation that a shortage ended.</p>
-
-        <p><strong>Report types.</strong> Shortages and discontinuations follow the source classifications and are counted separately.</p>
-
-        <p><strong>Tier 3.</strong> Tier 3 labels come directly from the source.</p>
-
-        <p><strong>Charts.</strong> The chart starts in March 2017, when mandatory reporting began. Earlier records remain searchable. It includes valid reporting periods for actual, anticipated and avoided shortages that overlap the chart period, including reports that started earlier. It shows reporting activity, not confirmed shortages experienced by patients. No reporting period extends beyond its source observation date.</p>
-
-        <p>The duration median and histogram include both completed and ongoing observations. They do not estimate how long a shortage will take to resolve.</p>
-
-        <p><strong>Data checks.</strong> Original dates are kept in the records or original snapshot. Invalid dates, end dates before start dates, and actual end dates after the snapshot are flagged. The dashboard shows the number of flags. A shortage avoided before its anticipated start is an expected reporting pattern. Missing optional information is not filled in.</p>
-
-        <p><strong>Update schedule.</strong> A new snapshot is collected on the first of each month.</p>
-
-        <p><strong>Research downloads.</strong> Download <a href="data/records.csv" class="inline-link" download>CSV records</a>, the <a href="data/consolidated.json" class="inline-link" download>full JSON</a>, the <a href="data/source-audit.json" class="inline-link">source audit</a> or the <a href="shortages-data-guide.txt" class="inline-link">data guide</a>. The dashboard also links to its original compressed snapshot. Snapshots have been retained since version 1.1 and do not capture every source revision. Keep the dated snapshot and its hash with your analysis.</p>
+        <p><strong>Reports.</strong> Each report counts once. We use the report type and Tier 3 designation from Health Product Shortages Canada. We count shortages and discontinuations separately.</p>
+        <p><strong>Dates.</strong> We use the actual start date if available and the anticipated date otherwise. We count a shortage as active only if the source lists it as actual and its dates cover the day shown in the tool. An anticipated shortage stays in that category until the source changes its status.</p>
+        <p><strong>Duration.</strong> We count days for resolved and actual shortages with usable dates. For an ongoing shortage, we stop at the last observation. An estimated end date does not confirm that a shortage ended. We exclude future starts, anticipated and avoided shortages, and discontinuations from duration estimates.</p>
+        <p>The median and chart include both ongoing and completed shortages. They cannot predict how long a shortage will last.</p>
+        <p><strong>Monthly charts.</strong> The charts begin in March 2017, when mandatory reporting began. You can still search earlier reports. The charts show when reported periods began and which months they overlapped, including periods that began before March 2017. They include anticipated and avoided shortages. Each period stops at the last observation.</p>
+        <p><strong>Data quality.</strong> We keep the original dates. We flag invalid dates, end dates before start dates and actual end dates after the last observation. A shortage avoided before its anticipated start is an exception. Missing optional fields remain blank.</p>
+        <p><strong>Updates.</strong> We update the data monthly. The date above the reports identifies the source records used for that edition.</p>
+        <p><strong>Research downloads.</strong> Download <a href="data/records.csv" class="inline-link" download>CSV records</a>, the <a href="data/consolidated.json" class="inline-link" download>full JSON</a>, the <a href="data/source-audit.json" class="inline-link">source audit</a> or the <a href="shortages-data-guide.txt" class="inline-link">data guide</a>. The dashboard also links to its original compressed snapshot. We have retained source files since version 1.1. They may miss revisions between updates. The data guide explains how to identify the file used for an analysis.</p>
         <p>For media or research inquiries, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
       </div>
     </div>

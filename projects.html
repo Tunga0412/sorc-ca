@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Completed and ongoing SORC systematic reviews and public-data studies in health service disruptions, burn injury, and emergency preparedness.">
+  <meta name="description" content="Explore SORC’s research tools, published and presented studies, and ongoing research in medicine and health care.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | SORC</title>
     <link rel="icon" type="image/png" href="SORC_LOGO.png">
@@ -415,18 +415,44 @@
       .dropdown-menu a { padding: 0.5rem 1rem; font-size: 0.7rem; }
     }
 
+  
+    .section-label, .team-label, .subsection-label, .page-intro a, .page-contact a,
+    .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
+    .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
+    .footer-right a { color:#425878 !important; }
+    .project-card, .tool-content, [id="versions"] { scroll-margin-top:72px; }
+    a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    @media (max-width:768px) {
+      .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
+      .page-header { padding-top:84px; padding-bottom:26px; }
+      .hero-rule { margin:1rem 0; }
+      .page-header .section-label { margin-bottom:10px; }
+      .page-intro { line-height:1.6; }
+      .project-title, .pub-title { overflow-wrap:anywhere; }
+    }
+    @media (max-width:375px) {
+      nav { padding:0 14px; }
+      .nav-links { gap:12px; }
+      .nav-links a { font-size:.68rem; letter-spacing:.035em; }
+      .hero, .page-header, .section { padding-left:16px; padding-right:16px; }
+    }
+
+    .jump { display:flex; gap:.55rem 1.35rem; flex-wrap:wrap; margin-top:1.2rem; }
+    .jump a { color:#1d598d; text-underline-offset:4px; }
+    .subsection-title { scroll-margin-top:74px; }
+    .page-header { padding-bottom:30px; }
   </style>
   <link rel="canonical" href="https://sorc.ca/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Systematic Outcomes Research Collaborative">
   <meta property="og:title" content="Projects | SORC">
-  <meta property="og:description" content="Completed and ongoing SORC systematic reviews and public-data studies in health service disruptions, burn injury, and emergency preparedness.">
+  <meta property="og:description" content="Explore SORC’s research tools, published and presented studies, and ongoing research in medicine and health care.">
   <meta property="og:url" content="https://sorc.ca/projects.html">
   <meta property="og:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta property="og:image:alt" content="SORC logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Projects | SORC">
-  <meta name="twitter:description" content="Completed and ongoing SORC systematic reviews and public-data studies in health service disruptions, burn injury, and emergency preparedness.">
+  <meta name="twitter:description" content="Explore SORC’s research tools, published and presented studies, and ongoing research in medicine and health care.">
   <meta name="twitter:url" content="https://sorc.ca/projects.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
@@ -452,79 +478,43 @@
 
   <div class="page-header">
     <div class="section-label">Projects</div>
-    <h1 class="page-title">Completed and ongoing research</h1>
-    <div class="hero-rule"></div>
+    <h1 class="page-title">Research and tools</h1>
+    <div class="jump"><a href="#tools">Tools</a><a href="#completed">Published and presented</a><a href="#ongoing">Ongoing studies</a></div>
   </div>
 
   <div class="section">
 
-    <div class="subsection-title">Completed Projects</div>
+    <h2 class="subsection-title" id="tools">Research tools</h2>
 
     <div class="project-list">
 
       <div class="project-card" id="sorctracks-work">
         <div class="project-meta">
           <span class="badge badge-sorc">SORC</span>
-          <span class="badge badge-tool">Tool Launched</span>
+          <span class="badge badge-tool">Interactive tool</span>
         </div>
         <div class="project-title"><a href="sorctracks.html">SORCTracks: A Visualization of Temporary Health Service Disruptions Across Alberta</a></div>
         <div class="project-authors"><strong>Tung A</strong>.</div>
         <div class="project-status">Visualization Tool. Systematic Outcomes Research Collaborative. Version 1.5. 2026 Oct 14.</div>
 
-        <div class="abstract-label">Tool overview</div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Background</div>
-          <div class="abstract-text">Temporary changes in health service availability are posted in many places and are difficult to compare across Alberta.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Methods</div>
-          <div class="abstract-text">SORCTracks reconstructs Alberta Health Services temporary service-disruption postings from archived service-listing snapshots and related news or notice records. Source records are standardized by site, service, and date, duplicate captures are reconciled, recurring schedules are expanded, and overlapping intervals are merged within the site-level summaries. The archive begins in August 2021 and is refreshed through the latest completed month across the analyzed Emergency Department, Obstetrics, Acute Care, Surgery or Operative Capability, and Other Services layers. A separate Live view shows the latest available snapshot of public postings.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Results</div>
-          <div class="abstract-text">SORCTracks presents searchable site-level records and summaries of publicly posted disruption hours, episodes, timing, stated reasons, and geographic context. Users can inspect individual source-supported intervals and compare the documented burden across sites, service layers, years, and time-of-week patterns.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Conclusion</div>
-          <div class="abstract-text">SORCTracks puts these records in one searchable place. It describes what Alberta Health Services posted and does not show whether a service was actually unavailable, how far patients travelled, or what happened to them. The historical archive and Live view are independent public-data tools and are not Alberta Health Services products.</div>
-        </div>
+        <p class="abstract-text">Compare hospital service disruptions across Alberta or look up a notice from Alberta Health Services. When two notices cover the same hours at the same facility for the same service, SORCTracks counts those hours once.</p>
       </div>
 
       <div class="project-card" id="sorcshortages-work">
         <div class="project-meta">
           <span class="badge badge-sorc">SORC</span>
-          <span class="badge badge-tool">Tool Launched</span>
+          <span class="badge badge-tool">Interactive tool</span>
         </div>
         <div class="project-title"><a href="sorcshortages.html">SORCShortages: A View of Canadian Drug Shortage and Discontinuation Reports</a></div>
         <div class="project-authors"><strong>Tung A</strong>.</div>
         <div class="project-status">Visualization Tool. Systematic Outcomes Research Collaborative. Version 1.1. 2026 Nov 16.</div>
 
-        <div class="abstract-label">Tool overview</div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Background</div>
-          <div class="abstract-text">Canadian drug shortage and discontinuation reports are public, but they are not organized for easy comparison across products, report types, and time.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Methods</div>
-          <div class="abstract-text">SORCShortages uses the public Health Product Shortages Canada source and organizes individual reports into comparable episodes. Each report is retained as one episode. Start dates use the actual date when available and otherwise the anticipated date. Observed end dates are used when available, ongoing episodes are right-censored at the dated source snapshot, and estimated end dates are not treated as observed resolution. Shortage and discontinuation reports remain separate, and source-reported Tier 3 status is not reclassified by SORC.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Results</div>
-          <div class="abstract-text">Users can search and compare reports by report type, active status, product, duration, tier, and time. Source-date flags and missing optional fields are retained so that data limitations remain visible.</div>
-        </div>
-
-        <div class="abstract-section">
-          <div class="abstract-heading">Conclusion</div>
-          <div class="abstract-text">SORCShortages is updated monthly. Researchers and the public can use it to compare Canadian shortage and discontinuation reports. Reported episodes are not a census of unmet patient need, patient harm, or local inventory status. The tool is not affiliated with Health Canada and is not intended for clinical or operational decision-making.</div>
-        </div>
+        <p class="abstract-text">Search Canadian drug shortage and discontinuation reports and follow each report back to its source. When both dates are available, you can compare the estimated end of a shortage with its reported end date.</p>
       </div>
+    </div>
+
+    <h2 class="subsection-title" id="completed">Published and presented studies</h2>
+    <div class="project-list">
 
       <div class="project-card" id="debiasing-review">
         <div class="project-meta">
@@ -659,7 +649,7 @@
 
     </div>
 
-    <div class="subsection-title">Ongoing Projects</div>
+    <h2 class="subsection-title" id="ongoing">Ongoing studies</h2>
 
     <div class="project-list">
 
