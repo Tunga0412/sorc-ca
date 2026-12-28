@@ -180,15 +180,41 @@
     }
 
     /* ── Filter bar ──────────────────────────────────────────────── */
-    .work-filters { display:flex; flex-wrap:wrap; gap:12px 20px; }
-    .work-filters label { color:var(--mid); font-size:.93rem; }
-    .work-filters select { display:block; margin-top:4px; padding:9px 12px; border:1px solid #9aaec6; border-radius:3px; color:var(--navy); font:400 .95rem Lato,sans-serif; background:white; }
+    .work-filters { margin:0 0 1rem; }
+    .work-filters [role="group"] { display:flex; flex-wrap:wrap; align-items:stretch; }
+    .work-filters button {
+      cursor:pointer;
+      background:transparent;
+      border:0;
+      color:var(--mid);
+      font:400 .9rem/1.3 'Lato', sans-serif;
+    }
+    .work-filters button:focus-visible { outline:2px solid #246598; outline-offset:3px; }
+    #group-filter { gap:0 1.6rem; border-bottom:1px solid var(--rule); margin-bottom:.9rem; }
+    #group-filter button { padding:9px 2px; border-bottom:2px solid transparent; }
+    #group-filter button:hover { color:#1d598d; border-color:#8aa9ca; }
+    #group-filter button[aria-pressed="true"] { color:var(--navy); border-color:var(--navy); }
+    #work-filter { gap:8px; }
+    #work-filter button {
+      padding:7px 14px;
+      border:1px solid #bbc9dc;
+      border-radius:2px;
+      font-size:.84rem;
+    }
+    #work-filter button:hover { border-color:var(--navy); }
+    #work-filter button[aria-pressed="true"] {
+      color:white;
+      background:var(--navy);
+      border-color:var(--navy);
+    }
     .work-note { margin:12px 0 20px; color:#455a75; font-size:.9rem; line-height:1.5; }
     .pub-item[hidden] { display:none; }
     .pub-list { border-top:1px solid var(--rule); }
     @media (max-width:540px) {
-      .work-filters { gap:8px; }
-      .work-filters label, .work-filters select { width:100%; }
+      #group-filter { gap:0 .6rem; justify-content:space-between; }
+      #group-filter button { min-height:44px; font-size:.86rem; }
+      #work-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #work-filter button { min-height:42px; padding:6px 4px; }
     }
 
     /* ── Publication list ────────────────────────────────────────── */
@@ -574,25 +600,21 @@
   <!-- Publications -->
   <div class="section">
     <h2 class="section-label">Research</h2>
-    <div class="work-filters">
-      <label>Group
-        <select id="group-filter" aria-controls="pub-list">
-          <option value="sorc">SORC</option>
-          <option value="member">Members’ other work</option>
-          <option value="all">All groups</option>
-        </select>
-      </label>
-      <label>Category
-        <select id="work-filter" aria-controls="pub-list">
-          <option value="all">All work</option>
-          <option value="published">Published and presented</option>
-          <option value="ongoing">Ongoing studies</option>
-          <option value="tool">Interactive tools</option>
-        </select>
-      </label>
+    <div class="work-filters" hidden>
+      <div id="group-filter" role="group" aria-label="Research group">
+        <button type="button" value="sorc" aria-pressed="true" aria-controls="pub-list">SORC</button>
+        <button type="button" value="member" aria-pressed="false" aria-controls="pub-list">Members’ other work</button>
+        <button type="button" value="all" aria-pressed="false" aria-controls="pub-list">All groups</button>
+      </div>
+      <div id="work-filter" role="group" aria-label="Type of work">
+        <button type="button" value="all" aria-pressed="true" aria-controls="pub-list">All work</button>
+        <button type="button" value="published" aria-pressed="false" aria-controls="pub-list">Published &amp; presented</button>
+        <button type="button" value="ongoing" aria-pressed="false" aria-controls="pub-list">Ongoing studies</button>
+        <button type="button" value="tool" aria-pressed="false" aria-controls="pub-list">Tools</button>
+      </div>
     </div>
-    <p class="work-note">Members’ other work includes selected papers published with other research groups.</p>
-    <p id="no-results" class="work-note" role="status" hidden>No matches. Try another group or category.</p>
+    <p class="visually-hidden" role="status" id="work-count"></p>
+    <p id="no-results" class="work-note" hidden>No matches. Try another group or category.</p>
     <div class="pub-list" id="pub-list">
 
       <!-- ── SORC Completed ──────────────────────────────────────── -->
@@ -927,26 +949,36 @@
   </footer>
 
   <script>
-    const group = document.getElementById('group-filter');
-    const category = document.getElementById('work-filter');
+    const filters = document.querySelector('.work-filters');
     const items = document.querySelectorAll('.pub-item');
     function showWork() {
+      const group = filters.querySelector('#group-filter [aria-pressed="true"]').value;
+      const category = filters.querySelector('#work-filter [aria-pressed="true"]').value;
       let count = 0;
       items.forEach(item => {
         const status = item.dataset.status;
         const type = status === 'tool' ? 'tool'
           : ['submitted','inprogress'].includes(status) ? 'ongoing' : 'published';
-        const show = (group.value === 'all' || group.value === item.dataset.affil)
-          && (category.value === 'all' || category.value === type);
+        const show = (group === 'all' || group === item.dataset.affil)
+          && (category === 'all' || category === type);
         item.hidden = !show;
         if (show) count++;
       });
       document.getElementById('no-results').hidden = count > 0;
+      document.getElementById('work-count').textContent = count
+        ? count + (count === 1 ? ' result' : ' results')
+        : 'No matches. Try another group or category.';
     }
-    group.addEventListener('change', showWork);
-    category.addEventListener('change', showWork);
-    window.addEventListener('pageshow', showWork);
+    filters.addEventListener('click', event => {
+      const choice = event.target.closest('button');
+      if (!choice) return;
+      choice.parentElement.querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === choice));
+      });
+      showWork();
+    });
     showWork();
+    filters.hidden = false;
   </script>
 
 
