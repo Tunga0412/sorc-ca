@@ -1,0 +1,183 @@
+/* Shared typography for SORC pages and embedded tools. */
+:root {
+  --type-sans: 'Lato', sans-serif;
+  --type-serif: 'Cormorant Garamond', serif;
+  --type-title: clamp(2rem, 4vw, 3rem);
+  --type-section: 1.4rem;
+  --type-heading: 1.1875rem;
+  --type-body: 1rem;
+  --type-small: .875rem;
+  --type-label: .7rem;
+  --type-detail: #455a75;
+}
+
+/* Navigation and page hierarchy */
+.nav-logo {
+  font: 700 1.35rem/1.7 var(--type-serif);
+  letter-spacing: -.02em;
+}
+.nav-links a {
+  font: 400 .8rem/1.7 var(--type-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nav-links .dropdown-menu a {
+  font-size: .74rem;
+  letter-spacing: .08em;
+}
+.page-title { font: 400 var(--type-title)/1.2 var(--type-serif); }
+.section-label, .subsection-label, .abstract-label, .citation-label {
+  font: 400 var(--type-label)/1.7 var(--type-sans);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: #1d598d;
+}
+.subsection-title, .team-sublabel {
+  font: 400 var(--type-section)/1.7 var(--type-serif);
+  color: var(--navy);
+}
+.pub-title, .project-title, .member-name, .method-heading, .block-title {
+  font: 600 var(--type-heading)/1.35 var(--type-serif);
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.abstract-heading {
+  font: 400 var(--type-small)/1.5 var(--type-sans);
+  color: var(--navy);
+}
+.hero-sub, .page-intro, .paths a, .member-bio, .abstract-text, .method-body,
+.block-body, .block-body li, .page-header .notice, .reading, .reading p,
+.reading summary, .history summary, .page-header .tool-links, .jump, .citation-copy {
+  font: 400 var(--type-body)/1.65 var(--type-sans);
+  letter-spacing: normal;
+}
+.page-header .page-intro { max-width: 680px; }
+.hero-contact, .page-contact, .contact-note, .project-status, .pub-authors,
+.project-authors, .pub-journal, .member-affil, .version-note, .back-link,
+.footer-left, .footer-right, .history .changelog-table :is(td, th) {
+  font: 400 var(--type-small)/1.5 var(--type-sans);
+  color: var(--type-detail);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pub-authors strong, .project-authors strong { color: var(--navy); }
+.back-link { color: #1d598d; }
+.badge {
+  font: 400 .62rem/1.7 var(--type-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#work-filter button { font: 400 var(--type-small)/1.3 var(--type-sans); }
+
+@media (max-width: 600px) {
+  .nav-logo { font-size: 1.15rem; }
+  .nav-links a { font-size: .72rem; letter-spacing: .06em; }
+  .nav-links .dropdown-menu a { font-size: .7rem; }
+}
+@media (max-width: 570px) {
+  #work-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #work-filter button { min-height: 42px; padding: 6px 4px; }
+}
+@media (max-width: 375px) {
+  .nav-links a { font-size: .68rem; letter-spacing: .035em; }
+}
+
+/* Archive, Live and Shortages share the same compact tool header and controls. */
+#map ~ footer, .shell .foot {
+  font: 400 var(--type-small)/1.5 var(--type-sans);
+  color: var(--type-detail);
+}
+#map .legend, #map .legend-note, #map .leaflet-tooltip, #map .leaflet-popup-content {
+  font: 400 .75rem/1.4 var(--type-sans);
+}
+#map .legend-title {
+  font: 400 .75rem/1.4 var(--type-sans);
+  letter-spacing: .08em;
+}
+#map .popup-title { font: 600 var(--type-heading)/1.35 var(--type-serif); }
+#map .popup-stat { font: 400 var(--type-small)/1.45 var(--type-sans); }
+.sorc-header-title .title, .masthead h1 {
+  font: 600 1.5rem/1.2 var(--type-serif);
+  letter-spacing: normal;
+  color: var(--navy);
+}
+.sorc-header-title .subtitle, .masthead .dek, .dataset-date, .dataset-date span {
+  font: 400 var(--type-small)/1.5 var(--type-sans);
+  letter-spacing: normal;
+  color: var(--type-detail);
+}
+.sorc-mode-switch a, .tool-actions .tool-action, .tool-actions .tool-links,
+.control-button, .pager button, .detail-close, .back-btn, .site-detail-view-btn {
+  font: 400 var(--type-small)/1.35 var(--type-sans);
+}
+.total-stat, .live-summary, .sidebar .search-note, .sidebar .result-count, .live-filter-note,
+.live-health, .live-card .details, .live-card .service, .live-card a,
+.shell .data-notes, .shell .section-note, .shell .table-toolbar,
+.chart-caption, .chart-data-table, .shell .chart-caption, .shell .table-help,
+.shell .source-notes, .shell .source-note p, .shell .metric .label, .shell .scope-note,
+.shell .detail-list dd, .shell .detail-meta, .shell .detail-source-links, .shell .detail-section-note,
+.shell .product-company, .shell .cell-note, .shell .product-description, .shell .status-text,
+.sidebar .period-note, .sidebar .community, .sidebar .hour-framework-scope-note,
+.sidebar .hour-breakdown-row, .sidebar .hour-breakdown-note, .sidebar .hour-breakdown-comparison,
+.sidebar .nearest-service-row, .sidebar .nearest-service-concurrent, .sidebar .nearest-service-source,
+.sidebar .nearest-service-concurrent-note, .sidebar .nearest-service-burden {
+  font: 400 var(--type-small)/1.45 var(--type-sans);
+}
+.total-stat strong, .live-summary strong, .stat-block .stat-value, .shell .metric .value {
+  font: 600 var(--type-heading)/1.35 var(--type-serif);
+  font-variant-numeric: tabular-nums;
+}
+.shell h2, .sidebar .site-name { font: 600 var(--type-section)/1.3 var(--type-serif); }
+.shell .detail-section h3, .shell .source-notes h3 { font: 600 var(--type-heading)/1.35 var(--type-serif); }
+.view-control label, .shell .filters label, .sidebar .panel-label {
+  font: 400 .75rem/1.4 var(--type-sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #1d598d;
+}
+header .toggle-control label {
+  font: 400 var(--type-small)/1.45 var(--type-sans);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--mid);
+}
+.shell .filters :is(input, select), .sidebar .search-input, header .view-control select, .chart-view-select {
+  font: 400 var(--type-small)/1.35 var(--type-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+header .control-pair { flex-wrap: wrap; }
+header .view-control select { width: 12rem; min-width: 0; min-height: 2rem; }
+.shell .filters input, .sidebar .search-input { font-size: var(--type-body); }
+.shell .report-table :is(th, td), .shell .record-link, .shell .product-name, .sidebar .rank-row {
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+.sidebar .rank-row { font-weight: 400; }
+.sidebar .stat-label, .sidebar .status-legend, .shell .detail-list dt, .shell .detail-label,
+.shell .source-note h4, .shell .pill, .shell #result-range, .sidebar .live-status {
+  font: 400 .75rem/1.4 var(--type-sans);
+}
+.shell .mini-table :is(td, th), .shell .rank-table .signal-link {
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+.shell .rank-table .signal-link { overflow-wrap: anywhere; max-width: 100%; }
+@media (max-width: 480px) {
+  .shell .grid.two .card { padding-inline: .55rem; }
+  .shell .mini-table :is(td, th) { padding-inline: .28rem; }
+  .shell .mini-table th { font-size: .75rem; }
+  .shell .pager button { padding-inline: .5rem; }
+  .shell .pager { flex-wrap: wrap; }
+}
+@media (max-width: 350px) {
+  .sidebar .search-input::placeholder { font-size: var(--type-small); }
+  .shell .filters { grid-template-columns: minmax(0, 1fr); }
+  .shell .detail-list, .shell .detail-section.wide .detail-list { grid-template-columns: minmax(0, 1fr); }
+  .shell .mini-table :is(td, th) { padding-inline: .15rem; }
+}
+@media (max-width: 400px) {
+  header .control-pair { width: 100%; }
+  header .control-pair .view-control { width: 100%; justify-content: space-between; }
+  header .view-control select { width: min(12rem, 65%); }
+}

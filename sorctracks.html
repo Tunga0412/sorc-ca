@@ -556,6 +556,7 @@
   "isBasedOn": "https://www.albertahealthservices.ca/br/Page17634.aspx"
 }
 </script>
+  <link id="sorc-type" rel="stylesheet" href="typography.css">
 </head>
 <body>
 
@@ -652,6 +653,10 @@
           const doc = frame.contentDocument;
           if (!doc || doc.URL === 'about:blank' || doc === current) return;
           current = doc;
+          // Apply the same type styles when switching between Archive and Live.
+          if (doc.querySelector('.sorc-header-title') && !doc.getElementById('sorc-type')) {
+            doc.head.appendChild(document.getElementById('sorc-type').cloneNode());
+          }
           reveal();
           frame.contentWindow.addEventListener('pagehide', loading, {once:true});
           frame.contentWindow.addEventListener('pageshow', reveal);
@@ -804,12 +809,12 @@
 
     <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; max-width: 760px;">
       <div style="padding: 1.25rem 1.5rem; border: 1px solid var(--rule); background: white;">
-        <div style="font-size: 0.68rem; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.6rem;">Visualization Tool</div>
-        <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">Tung A. SORCTracks: A visualization of temporary health service disruptions across Alberta [Internet]. Version 1.5. Edmonton: Systematic Outcomes Research Collaborative; 2026 Oct 14 [cited YYYY Mon DD]. Available from: https://sorc.ca/sorctracks.html</p>
+        <div class="citation-label" style="margin-bottom: 0.6rem;">Visualization Tool</div>
+        <p class="citation-copy">Tung A. SORCTracks: A visualization of temporary health service disruptions across Alberta [Internet]. Version 1.5. Edmonton: Systematic Outcomes Research Collaborative; 2026 Oct 14 [cited YYYY Mon DD]. Available from: https://sorc.ca/sorctracks.html</p>
       </div>
     </div>
 
-    <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8; margin-top: 0.75rem;">To report an error in a facility name, date or hour count, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a> with the facility name, date, and relevant public source if available.</p>
+    <p class="contact-note" style="margin-top: 0.75rem;">To report an error in a facility name, date or hour count, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a> with the facility name, date, and relevant public source if available.</p>
 
     <hr class="divider" style="margin-top: 2rem;">
     <div class="subsection-label">Studies</div>
@@ -949,7 +954,7 @@
 
     </div>
 
-    <p style="font-size: 0.875rem; color: var(--mid); line-height: 1.8;">For media or research inquiries about SORCTracks, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
+    <p class="contact-note">For media or research inquiries about SORCTracks, contact <a href="mailto:info@sorc.ca" class="inline-link">info@sorc.ca</a>.</p>
 
   </div>
 
