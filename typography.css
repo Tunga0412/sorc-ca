@@ -186,6 +186,19 @@ footer .footer-right { row-gap: .875rem; }
 .sidebar .nearest-service-concurrent-note, .sidebar .nearest-service-burden {
   font: 400 var(--type-small)/1.45 var(--type-sans);
 }
+/* Distance belongs below the facility name in the narrow map sidebar. */
+.sidebar .nearest-service-row {
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  row-gap: .18rem;
+}
+.sidebar .nearest-service-name { overflow-wrap: normal; }
+.sidebar .nearest-service-meta,
+.sidebar .nearest-service-burden,
+.sidebar .nearest-service-concurrent {
+  grid-column: 2;
+  text-align: left;
+  white-space: normal;
+}
 .total-stat strong, .live-summary strong, .stat-block .stat-value, .shell .metric .value {
   font: 600 var(--type-heading)/1.35 var(--type-serif);
   font-variant-numeric: tabular-nums;

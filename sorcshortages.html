@@ -66,7 +66,7 @@
       --rule:  #D0D8E8;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 
     body {
       font-family: 'Lato', sans-serif;
@@ -330,7 +330,6 @@
     .hero-contact a, .inline-link, .block-body a, .section a.inline-link { color: #1d598d !important; }
     .footer-right { display:flex; align-items:baseline; flex-wrap:wrap; row-gap:6px; }
     .footer-right a { color:#425878 !important; }
-    [id="versions"] { scroll-margin-top:72px; }
     a:focus-visible, summary:focus-visible, select:focus-visible { outline:2px solid #246598; outline-offset:3px; }
     @media (max-width:768px) {
       .hero, .page-header, .section { padding-left:24px; padding-right:24px; }
@@ -355,7 +354,6 @@
     .history summary { cursor:pointer; color:#164e85; font-weight:400; padding:8px 0; }
     .tool-links a { color:#164e85; text-underline-offset:3px; }
     .tool-links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-top:8px; font-size:.93rem; }
-    .map-embed-wrap { scroll-margin-top:68px; }
     .history { margin:1.4rem 0; }
     .history .changelog-wrap { overflow-x:auto; }
     .history table { min-width:0; }
@@ -379,7 +377,7 @@
   <meta name="twitter:url" content="https://sorc.ca/sorcshortages.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
-  <link id="sorc-type" rel="stylesheet" href="typography.css?v=299654a19e">
+  <link id="sorc-type" rel="stylesheet" href="typography.css?v=3d6b42a900">
 </head>
 <body>
 
@@ -450,12 +448,10 @@
     </details>
 
     <hr class="divider">
-    <div class="subsection-label" id="cite" style="scroll-margin-top:70px">Citation</div>
-    <div class="subsection-title">How to Cite</div>
+    <h2 class="subsection-title" id="cite">How to cite</h2>
 
     <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; max-width: 760px;">
       <div style="padding: 1.25rem 1.5rem; border: 1px solid var(--rule); background: white;">
-        <div class="citation-label" style="margin-bottom: 0.6rem;">Visualization Tool</div>
         <p class="citation-copy">Tung A. SORCShortages: A view of Canadian drug shortage and discontinuation reports [Internet]. Version 1.1. Edmonton: Systematic Outcomes Research Collaborative; 2026 Nov 16 [cited YYYY Mon DD]. Available from: https://sorc.ca/sorcshortages.html</p>
       </div>
     </div>
