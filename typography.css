@@ -45,7 +45,23 @@
   font: 400 var(--type-small)/1.5 var(--type-sans);
   color: var(--navy);
 }
-.hero-sub, .page-intro, .paths a, .member-bio, .abstract-text, .method-body,
+.hero-sub, .page-intro, .paths a, .abstract-text, .member-bio {
+  font: 300 .95rem/1.85 var(--type-sans);
+  color: var(--mid);
+  letter-spacing: normal;
+}
+.hero-sub { line-height: 1.7; letter-spacing: .01em; }
+.abstract-text { font-size: .875rem; line-height: 1.8; }
+.member-bio { font-size: .865rem; line-height: 1.8; }
+.member-name { margin-bottom: .75rem; }
+.page-contact { margin-top: 1rem; }
+.page-header .jump, .page-header .tool-links { gap: 1rem 1.75rem; }
+.page-header .tool-links { margin-top: .875rem; }
+footer .footer-right { row-gap: .875rem; }
+@media (max-width: 375px) {
+  nav .nav-links { gap: 1rem; }
+}
+.method-body,
 .block-body, .block-body li, .page-header .notice, .reading, .reading p,
 .reading summary, .history summary, .page-header .tool-links, .jump, .citation-copy {
   font: 400 var(--type-body)/1.65 var(--type-sans);
