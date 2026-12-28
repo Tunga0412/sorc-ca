@@ -62,7 +62,7 @@ footer .footer-right { row-gap: .875rem; }
 @media (max-width: 375px) {
   nav .nav-links { gap: 1rem; }
 }
-.method-body,
+.method-body { font: 300 .9rem/1.9 var(--type-sans); }
 .block-body, .block-body li, .reading, .reading p,
 .reading summary, .history summary, .page-header .tool-links, .jump {
   font: 400 var(--type-body)/1.65 var(--type-sans);
@@ -98,6 +98,52 @@ footer .footer-right { row-gap: .875rem; }
 @media (max-width: 375px) {
   .nav-links a { font-size: .68rem; letter-spacing: .035em; }
 }
+
+/* Keep the frame sized while its document and controls load. */
+.map-embed-wrap { position: relative; }
+.tool-wait:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: white;
+  text-align: center;
+}
+.tool-wait:not([hidden]) ~ .map-embed { opacity: 0; pointer-events: none; }
+.tool-wait-panel {
+  position: sticky;
+  top: 18vh;
+  padding: clamp(2rem, 7vh, 4rem) 1rem;
+  font: 300 .95rem/1.85 var(--type-sans);
+  color: var(--mid);
+}
+.tool-wait-panel [role=status] { margin: 0; }
+.tool-wait:not([data-state="error"]) .tool-wait-panel::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin: 0 auto .7rem;
+  border: 2px solid var(--rule);
+  border-top-color: #1d598d;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-wait-panel::before { animation: sorc-loading .9s linear infinite; }
+  @keyframes sorc-loading { to { transform: rotate(1turn); } }
+}
+.tool-wait button {
+  font: 400 .875rem/1.5 var(--type-sans);
+  border: 1px solid #8aa9ca;
+  background: white;
+  color: var(--navy);
+  margin: .75rem .4rem 0;
+  border-radius: 2px;
+  min-height: 42px;
+  padding: .5rem 1rem;
+  cursor: pointer;
+}
+.tool-wait button:is(:hover,:focus-visible) { border-color: var(--navy); }
 
 /* Archive, Live and Shortages share the same compact tool header and controls. */
 #map ~ footer, .shell .foot {

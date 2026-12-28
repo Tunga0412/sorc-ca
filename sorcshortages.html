@@ -381,7 +381,7 @@
   <meta name="twitter:url" content="https://sorc.ca/sorcshortages.html">
   <meta name="twitter:image" content="https://sorc.ca/SORC_LOGO.png">
   <meta name="twitter:image:alt" content="SORC logo">
-  <link id="sorc-type" rel="stylesheet" href="typography.css">
+  <link id="sorc-type" rel="stylesheet" href="typography.css?v=299654a19e">
 </head>
 <body>
 
@@ -418,7 +418,16 @@
 
   <div class="section">
     <div class="map-embed-wrap" id="explore">
+      <div id="map-progress" class="tool-wait">
+        <div class="tool-wait-panel">
+          <p role="status">Loading SORCShortages…</p>
+          <button type="button" hidden>Try again</button>
+          <button type="button" data-archive hidden>Back to Archive</button>
+        </div>
+      </div>
+      <noscript><style>#map-progress, #explore iframe { display:none; }</style><p>Enable JavaScript to use SORCShortages.</p></noscript>
       <iframe src="sorcshortages_tool.html" class="map-embed" title="SORCShortages Tool"></iframe>
+      <script defer src="tool-loading.js" onerror="document.getElementById('map-progress').hidden=true"></script>
     </div>
     <details id="versions" class="history">
       <summary>Version history</summary>
