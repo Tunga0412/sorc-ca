@@ -5,11 +5,14 @@
     "source_observed_at": "2026-12-29T23:18:24.032628+00:00"
   },
   "latest_collection_attempt": {
-    "at": "2026-12-29T23:18:31.744763+00:00",
+    "at": "2026-12-30T12:18:46.277300+00:00",
     "error_code": null,
     "status": "ACCEPTED"
   },
-  "latest_operation_failure": null,
-  "publication_pending": false,
+  "latest_operation_failure": {
+    "at": "2026-12-30T12:22:06.966251+00:00",
+    "error_code": "CONTROLLER_STEP_FAILED"
+  },
+  "publication_pending": true,
   "schema": "SORCTRACKS_LIVE_OPERATIONAL_HEALTH_V1"
 }
