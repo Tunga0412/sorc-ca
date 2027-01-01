@@ -1,11 +1,11 @@
 {
   "last_verified_publication": {
-    "html_sha256": "e3ddc54169459b1f80687c0f7aaba0381600736925f63f841dd54c3e38d55640",
-    "public_commit": "29bb8546405b28aa82beb10b9b1d9a2d5f40f8a5",
-    "source_observed_at": "2026-12-31T12:18:33.008739+00:00"
+    "html_sha256": "b93de06b070ffadb6a865a6522b39994c2bab55d84f65c8580dc3b41027f7381",
+    "public_commit": "80a42f67c8152cfc2b5e445f4d3221ffcf2dd37e",
+    "source_observed_at": "2027-01-01T12:18:34.486400+00:00"
   },
   "latest_collection_attempt": {
-    "at": "2026-12-31T12:18:42.870992+00:00",
+    "at": "2027-01-01T12:18:42.871826+00:00",
     "error_code": null,
     "status": "ACCEPTED"
   },
