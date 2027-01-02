@@ -718,8 +718,7 @@
           doc.querySelectorAll('.search-panel > .live-filter-note').forEach(note => { note.hidden = true; });
           const count = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
           function liveLabels(root) {
-            format(root, '.live-status', t => t.replace(/^Active now$/, 'SORC · Active by schedule')
-              .replace(/^(Scheduled \/ recurring|Status unclear)$/, 'SORC · $1'));
+            format(root, '.live-status', t => t.replace(/^Active now$/, 'Active by schedule'));
             format(root, '.live-card a', t => t.replace(/^Source notice$/, 'AHS notice'));
             format(root, '.community, .popup-stat', t => t
               .replace(/(^|\s*·\s*)1 (?:matching )?notice\(s\)(?=\s*·|$)/, '')
